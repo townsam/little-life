@@ -11,3 +11,6 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;now+=dt;
 {const [tx,ty]=camTarget();cam.x=tx;cam.y=ty}
 hud();requestAnimationFrame(frame);
 toast(`Meet ${S.name}. Click the fridge, bed, TV or wardrobe.`);
+// The office day isn't saved. Closing mid-shift counts as walking out.
+if(S.shiftOpen){S.shiftOpen=0;if(S.job)S.job.perf=clamp(S.job.perf-5);toast(`${S.name} walked out mid-shift last time (performance −5). Finish the workday before closing the game.`)}
+addEventListener('beforeunload',e=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}if(S.shiftOpen){e.preventDefault();e.returnValue=''}});

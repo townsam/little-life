@@ -106,5 +106,5 @@ canvas{touch-action:none;display:block;width:100%;height:auto;aspect-ratio:320/1
 .tog input{width:20px;height:20px;accent-color:var(--acc)}
 @keyframes blink{50%{opacity:.35}}@keyframes in{from{transform:translateY(-4px);opacity:0}}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.hud{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
-@media(max-width:600px){.console{border-radius:12px 12px 12px 28px}.toast{font-size:17px}}
+@media(max-width:600px){.console{border-radius:12px 12px 12px 28px}.toast{font-size:15px;padding:2px 8px}.toasts{left:8px;top:8px;right:8px;gap:4px}.toasts .toast:nth-last-child(n+3){display:none}.work{padding:6px}.wmain{padding:10px;gap:10px}.inbox{grid-template-columns:minmax(0,1fr)!important}.task{font-size:17px;min-height:44px;padding:6px}.wbar{padding:8px 10px}.wbar .btn{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
