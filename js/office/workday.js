@@ -35,18 +35,18 @@ function officeTick(gm,before,d){if(!day)return;const t=S.min,f=day.flags,once=(
   if(day.cake&&once('cake',t>=15*60)){day.cakeOut=1;toast(`It’s ${npc(day.cakeFor).name}’s birthday! There’s cake in the break room.`)}
   if(day.cake&&once('cakeGone',t>=16.5*60))day.cakeGone=1;
   if(day.drill&&once('drill',t>=14*60)){day.drillOn=1;toast('FIRE DRILL! Everyone out to the parking lot.');if(S.free){cancelAll();const a=acts.walk(21,22);a.auto=1;queue.push(a)}}
-  if(day.drillOn){if(tileOf()[1]>=21)day.drillOK=1;if(t>=14.5*60){day.drillOn=0;if(day.drillOK)toast('Drill over. Back inside, everyone.');else{bumpPerf(-3);toast('You ignored the fire drill (performance −3).')}}}
+  if(day.drillOn){if(tileOf()[1]>=21)day.drillOK=1;if(t>=14.75*60){day.drillOn=0;if(day.drillOK)toast('Drill over. Back inside, everyone.');else{bumpPerf(-3);toast('You ignored the fire drill (performance −3).')}}}
   if(once('five',t>=17*60))toast('It’s 5 PM. Head to your car to go home.');
   if(guy.pose&&guy.pose.busy&&!guy.pose.end){day.busy+=gm;if(day.busy>=40){day.busy-=40;if(day.busyPerf<4){day.busyPerf++;bumpPerf(1)}}}
   const b=npc('boss');if(b&&(b.state=='round'||(b.state=='walk'&&b.next&&b.next.state=='round'))&&!day.inspected){const [bx,by]=tileN(b);if(Math.abs(bx-14)+Math.abs(by-14)<=2){day.inspected=1;inspect()}}}
 function officeOverlay(){const p=guy.pose;
   if(p&&p.talk){const n=p.talk,who=(now*1.2|0)%2?n.head:HEAD;if(who){const [x,y]=who;P(x+3,y-12,12,8,'#1a0d20');P(x+4,y-11,10,6,'#fff');P(x+4,y-5,2,2,'#fff');for(let i=0;i<3;i++)P(x+6+i*3,y-9,1,1,i==((now*4|0)%3)?'#9b6fc9':'#c9bfa9')}}}
-function arriveOffice(late){setScene('office');S.worked=S.day;const t=drive.leave+30+late;applyDecay(t-S.min);S.min=t;newDay();
+function arriveOffice(late){setScene('office');S.worked=S.day;S.shiftOpen=S.day;const t=drive.leave+30+late;applyDecay(t-S.min);S.min=t;newDay();
   queue=[];guy.pose=null;guy.carry=null;guy.path=[];mode='arrive';drive={phase:'arrive1',hx:-60,hy:24*T-12,v:130,cx:100,cy:360};cam.follow=true;
   const [cx,cy]=camTarget();cam.x=cx;cam.y=cy;
   if(day.cake)toast(`Psst: it’s ${npc(day.cakeFor).name}’s birthday today.`);if(day.pizza)toast('It’s Friday. Pizza at lunch!')}
 function startLeave(game){mode='out';drive={phase:'leave1',hx:6*T,hy:22*T,v:30,game,cx:6*T+24,cy:22*T+16}}
-function finishHome(late){applyDecay(30+late);S.min+=30+late;setScene('home');day=null;npcs=[];mode='play';drive={phase:null};
+function finishHome(late){S.shiftOpen=0;applyDecay(30+late);S.min+=30+late;setScene('home');day=null;npcs=[];mode='play';drive={phase:null};
   queue=[];guy.pose=null;guy.carry=null;guy.path=[];guy.x=21*T+8;guy.y=4*T+12;guy.dir='right';cam.follow=true;const [cx,cy]=camTarget();cam.x=cx;cam.y=cy;toast(`${S.name} is home.`)}
 function updateDrive(dt){
   if(mode=='out'||mode=='arrive'){const d=drive;

@@ -23,6 +23,10 @@ python3 -m http.server 8000
 
 Leo has six needs: hunger, energy, fun, hygiene, bladder and social. Money comes from the job (find one on the bedroom computer). Groceries, seeds, vending snacks and desk decorations cost money.
 
+## Saving
+
+The game autosaves to your browser (localStorage) every few seconds. The office day isn't saved, so closing the game mid-shift counts as walking out (−5 performance), and the browser warns you first.
+
 ## Project layout
 
 Everything is plain JavaScript loaded as classic `<script>` tags in order (see the bottom of `index.html`). The files share one global scope, so **order matters**: a file can only run top-level code that uses things defined in earlier files. Functions can be called from anywhere at runtime.
