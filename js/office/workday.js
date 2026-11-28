@@ -41,12 +41,12 @@ function officeTick(gm,before,d){if(!day)return;const t=S.min,f=day.flags,once=(
   const b=npc('boss');if(b&&(b.state=='round'||(b.state=='walk'&&b.next&&b.next.state=='round'))&&!day.inspected){const [bx,by]=tileN(b);if(Math.abs(bx-14)+Math.abs(by-14)<=2){day.inspected=1;inspect()}}}
 function officeOverlay(){const p=guy.pose;
   if(p&&p.talk){const n=p.talk,who=(now*1.2|0)%2?n.head:HEAD;if(who){const [x,y]=who;P(x+3,y-12,12,8,'#1a0d20');P(x+4,y-11,10,6,'#fff');P(x+4,y-5,2,2,'#fff');for(let i=0;i<3;i++)P(x+6+i*3,y-9,1,1,i==((now*4|0)%3)?'#9b6fc9':'#c9bfa9')}}}
-function arriveOffice(late){setScene('office');S.worked=S.day;S.shiftOpen=S.day;const t=drive.leave+30+late;applyDecay(t-S.min);S.min=t;newDay();
+function arriveOffice(late){setScene('office');S.worked=S.day;S.shiftOpen=S.day;const t=drive.leave+commute()+late;applyDecay(t-S.min);S.min=t;newDay();
   queue=[];guy.pose=null;guy.carry=null;guy.path=[];mode='arrive';drive={phase:'arrive1',hx:-60,hy:24*T-12,v:130,cx:100,cy:360};cam.follow=true;
   const [cx,cy]=camTarget();cam.x=cx;cam.y=cy;
   if(day.cake)toast(`Psst: it’s ${npc(day.cakeFor).name}’s birthday today.`);if(day.pizza)toast('It’s Friday. Pizza at lunch!')}
 function startLeave(game){mode='out';drive={phase:'leave1',hx:6*T,hy:22*T,v:30,game,cx:6*T+24,cy:22*T+16}}
-function finishHome(late){S.shiftOpen=0;applyDecay(30+late);S.min+=30+late;setScene('home');day=null;npcs=[];mode='play';drive={phase:null};
+function finishHome(late){S.shiftOpen=0;applyDecay(commute()+late);S.min+=commute()+late;if(UP('car'))S.need.fun=clamp(S.need.fun+5);setScene('home');day=null;npcs=[];mode='play';drive={phase:null};
   queue=[];guy.pose=null;guy.carry=null;guy.path=[];guy.x=21*T+8;guy.y=4*T+12;guy.dir='right';cam.follow=true;const [cx,cy]=camTarget();cam.x=cx;cam.y=cy;toast(`${S.name} is home.`)}
 function updateDrive(dt){
   if(mode=='out'||mode=='arrive'){const d=drive;
@@ -69,7 +69,7 @@ function drawCut(){const t=cut.t,home=cut.dir=='home',d=dark();G=X0;X0.setTransf
   P(0,140,320,9,'#cfcac1');P(0,147,320,2,'#a39d93');P(0,149,320,43,'#4b4b55');
   for(let i=0;i<8;i++){const x=((i*48-t*210)%384+384)%384-48;P(x,169,24,3,'#e8c547')}
   const cx=116,cy=146+((t*10|0)%2);
-  P(cx+2,cy+24,62,4,'rgba(0,0,0,.3)');P(cx,cy+6,64,14,'#d8433a');P(cx,cy+6,64,2,'#f06a5c');P(cx+14,cy-6,34,13,'#d8433a');
+  P(cx+2,cy+24,62,4,'rgba(0,0,0,.3)');const [cc,,cl]=carCols();P(cx,cy+6,64,14,cc);P(cx,cy+6,64,2,cl);P(cx+14,cy-6,34,13,cc);
   P(cx+17,cy-4,13,9,'#9fd3f0');P(cx+33,cy-4,12,9,'#9fd3f0');P(cx+35,cy-2,6,6,SKIN);P(cx+35,cy-3,6,2,HAIR);P(cx+34,cy-2,1,4,HAIR);
   P(cx+60,cy+8,4,3,'#fff7c0');P(cx,cy+8,3,3,'#ff7a6a');P(cx+30,cy+11,6,1,'#a93029');
   for(const wx of [cx+8,cx+44]){P(wx,cy+15,12,12,'#222');P(wx+4,cy+19,4,4,'#aaa')}

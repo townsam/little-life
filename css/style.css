@@ -79,6 +79,10 @@ canvas{touch-action:none;display:block;width:100%;height:auto;aspect-ratio:320/1
 .person{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:10px;align-items:center;margin:8px 0}.person small{display:block;color:var(--soft);font-size:16px}
 .todo{margin:0;padding:0;list-style:none}.todo li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed #5d3a6a;font-size:18px}.todo small{color:var(--soft);white-space:nowrap;font-size:16px}
 .todo li.done span{color:#7be08a}.todo li.miss span{color:#ff8a8a;text-decoration:line-through}
+.tabs{display:flex;gap:8px;padding:12px 14px 0;flex-wrap:wrap}.tabs .btn[aria-selected=true]{background:var(--acc);color:#2a1830}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:14px}
+.item{background:#fbf7ee;color:#24182a;border:3px solid var(--edge);padding:12px;display:grid;gap:6px;align-content:space-between}.item b{font-size:21px;font-weight:400}.item p{margin:0;font-size:18px;color:#5b4a60}
+.item.own{opacity:.75}.tag{background:#7be08a;color:#1a3a1f;padding:2px 8px}.shopnote{padding:0 14px 14px;margin:0}
 .hud{display:grid;gap:16px}
 .card{background:var(--panel);border:3px solid var(--edge);box-shadow:4px 4px 0 var(--edge);padding:14px}
 .card h2{font-family:'Press Start 2P',monospace;font-size:13px;font-weight:400;color:var(--acc);margin:0 0 10px}

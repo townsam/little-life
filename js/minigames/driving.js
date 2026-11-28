@@ -16,7 +16,7 @@ function drawDG(){const g=dg;G=X0;X0.setTransform(1,0,0,1,0,0);const off=(g.t*g.
   P(92,0,4,192,'#cfcac1');P(224,0,4,192,'#cfcac1');P(96,0,128,192,'#4b4b55');P(98,0,2,192,'#fff');P(220,0,2,192,'#fff');
   for(let i=-1;i<7;i++){const y=i*32+off;P(139,y,2,16,'#e8c547');P(179,y,2,16,'#e8c547')}
   for(const o of g.obs){const x=LANES[o.lane];if(o.hit&&o.k=='cup')continue;if(o.k=='car')carV(x,o.y,o.c);else if(o.k=='cone'){P(x-4,o.y+5,8,3,'#ff7b2e');P(x-3,o.y+2,6,3,'#ff9b4e');P(x-1,o.y,2,2,'#fff')}else{P(x-3,o.y,6,8,'#fff');P(x-3,o.y,6,2,'#6b3e1e');P(x+3,o.y+3,2,3,'#fff')}}
-  if(!(g.inv&&(g.t*10|0)%2))carV(g.x,144,'#d8433a');
+  if(!(g.inv&&(g.t*10|0)%2))carV(g.x,144,carCols()[0]);
   P(10,8,300,6,'#1a0d20');P(11,9,298*Math.min(1,g.t/g.len),4,'#ffd23f');
   X0.font='8px "Press Start 2P", monospace';X0.fillStyle='#fff';X0.textAlign='left';X0.fillText(`Bonks: ${g.crash}  Coffee: ${g.cups}`,10,28);
   X0.textAlign='center';if(g.t<3)X0.fillText('Left/Right or tap a side to steer',160,52);if(g.msgT>0)X0.fillText(g.msg,160,96);if(g.done)X0.fillText(g.dir=='to'?'Made it to work!':'Home sweet home!',160,96);X0.textAlign='left'}

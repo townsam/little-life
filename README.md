@@ -23,6 +23,8 @@ python3 -m http.server 8000
 
 Leo has six needs: hunger, energy, fun, hygiene, bladder and social. Money comes from the job (find one on the bedroom computer). Groceries, seeds, vending snacks and desk decorations cost money.
 
+**Shop and bills:** the **Shop** button (at home) sells upgrades (better bed, TV, couch, PC, stove, fridge, shower), new things (aquarium, espresso machine, arcade cabinet, hot tub) and a sports car. Bills arrive in the mailbox every Monday starting in week 2: $300 rent plus utilities, which go up $6 for each thing you own. They're due Thursday. Late bills get a $25 fee, and three days after that the power goes out (no TV, computer or stove) until you pay at the mailbox.
+
 ## Saving
 
 The game autosaves to your browser (localStorage) every few seconds. The office day isn't saved, so closing the game mid-shift counts as walking out (−5 performance), and the browser warns you first.
@@ -49,6 +51,7 @@ js/office/actions.js     office actions and office free will
 js/office/workday.js     daily tasks, events, arriving/leaving, drive animations
 js/office/popups.js      standup quiz, paper jam, day report
 js/office/sidepanel.js   "Today at Gridline" checklist and coworker list
+js/home/shop.js          shop, upgrades, new furniture, bills and the power shutoff
 js/minigames/driving.js      commute driving game
 js/minigames/workstation.js  GridWorks (spreadsheet + formula engine) and Scribe (typing)
 js/main.js               starts the game loop
