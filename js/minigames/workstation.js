@@ -23,7 +23,7 @@ const fmtV=v=>typeof v=='number'?(isFinite(v)?String(Number.isInteger(v)?v:+v.to
 /* ---- workstation ---- */
 const inboxList=()=>day.tasks.filter(k=>k.digital&&k.arrived);
 function openWS(){mode='work';pop.hidden=false;popin.className='desk';
-  popin.innerHTML=`<div class="wbar"><b>Gridline Corp</b><span>${esc(S.name)} · ${CAREER[S.job.lvl].t}</span><div class="wclock"><span>${fmtTime(S.min)}</span></div><button class="btn" id="wauto">Autopilot the inbox</button><button class="btn primary" id="wclose">Back to the office</button></div><div class="wmain"><aside class="inbox" id="inbox"></aside><div id="app"></div></div>`;
+  popin.innerHTML=`<div class="wbar"><b>Gridline Corp</b><span>${esc(S.name)} · ${career()[S.job.lvl].t}</span><div class="wclock"><span>${fmtTime(S.min)}</span></div><button class="btn" id="wauto">Autopilot the inbox</button><button class="btn primary" id="wclose">Back to the office</button></div><div class="wmain"><aside class="inbox" id="inbox"></aside><div id="app"></div></div>`;
   app=$('app');inbox=$('inbox');
   inbox.onclick=e=>{const b=e.target.closest('.task');if(b)openTask(day.tasks[+b.dataset.i])};
   $('wauto').onclick=()=>{const mv=moodVal();inboxList().forEach(k=>{if(k.done)return;if(k.kind=='print'){if(!k.printed){k.printed=1;day.printout=1}return}k.done=1;k.auto=1;k.score=Math.min(.85,.35+mv/200);S.min+=10;applyDecay(10)});renderInbox();inboxZero()};

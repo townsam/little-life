@@ -4,7 +4,7 @@ const LANES=[120,160,200];
 function startDG(dir){mode='dgame';dg={dir,t:0,len:24,lane:1,x:160,obs:[],crash:0,cups:0,inv:0,spawn:1,speed:110,msg:'',msgT:0,done:0}}
 function steer(e){if(!dg)return;const r=cv.getBoundingClientRect();if(e.clientX-r.left<r.width/2)dg.lane=Math.max(0,dg.lane-1);else dg.lane=Math.min(2,dg.lane+1)}
 function updateDG(dt){const g=dg;if(g.done){g.done-=dt;if(g.done<=0){const late=g.crash*5;if(!g.crash)S.need.fun=clamp(S.need.fun+8);S.need.energy=clamp(S.need.energy+g.cups*5);
-      toast(g.crash?`${g.crash} fender-bender${g.crash>1?'s':''}: ${late} minutes late.`:'Smooth drive!');dg=null;g.dir=='to'?arriveOffice(late):finishHome(late)}return}
+      toast(g.crash?`${g.crash} fender-bender${g.crash>1?'s':''}: ${late} minutes late.`:'Smooth drive!');dg=null;g.dir=='to'?arriveWork(late):finishHome(late)}return}
   g.t+=dt;g.x+=(LANES[g.lane]-g.x)*Math.min(1,dt*12);g.speed=110+g.t*5;g.inv=Math.max(0,g.inv-dt);g.msgT-=dt;g.spawn-=dt;
   if(g.spawn<=0&&g.t<g.len-2){g.spawn=.5+Math.random()*.55;const r=Math.random();g.obs.push({lane:Math.random()*3|0,y:-34,k:r<.14?'cup':r<.32?'cone':'car',v:r<.32?0:20+Math.random()*30,c:pick(['#2f86c9','#5fae6a','#f2c14e','#9b6fc9','#ececec','#e85a8a'])})}
   for(const o of g.obs){o.y+=(g.speed-o.v)*dt;if(o.hit)continue;const ox=LANES[o.lane],w=o.k=='car'?16:8,h=o.k=='car'?28:8;

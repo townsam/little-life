@@ -19,7 +19,7 @@ const acts={
  tv:()=>{const c=O('couch');return A('Watch TV',[go(c),use(c,{hide:1,sit:1,tv:1,dur:90,fx:{fun:1.1},until:()=>S.need.fun>=100})])},
  couchNap:()=>{const c=O('couch');return A('Couch nap',[go(c),use(c,{hide:1,nap:1,sleep:1,dur:45,fx:{energy:.26}})])},
  water:o=>A('Water the plant',[go(o),use(o,{dur:3,face:o.face||'up',fx:{fun:.6}})]),
- guitar:()=>{const g=O('guitar');return A('Play guitar',[go(g),use(g,{pose:'sit',face:'down',guitar:1,dur:50,fx:{fun:1},until:()=>S.need.fun>=100})])},
+ guitar:()=>{const g=O('guitar');return A('Play guitar',[go(g),use(g,{pose:'sit',face:'down',guitar:1,skill:.012,dur:50,fx:{fun:1},until:()=>S.need.fun>=100})])},
  snack:()=>{const f=O('fridge');return A('Grab a snack',[go(f),use(f,{open:1,dur:3,end:()=>{guy.carry='snack';S.money-=3}}),use(f,{face:'down',dur:8,fx:{hunger:2.2},end:()=>guy.carry=null})])},
  meal:()=>{const f=O('fridge'),c=O('counter'),s=O('stove'),t=O('table'),eat=use(t,{pose:'sitUp',eat:1,dur:25,fx:{hunger:2.6,fun:.15},start:()=>guy.carry=null});return A('Cook a meal',[go(f),use(f,{open:1,dur:4,end:()=>{guy.carry='groceries';S.money-=10;useVeg(eat)}}),go(c),use(c,{chop:1,dur:12,start:()=>guy.carry=null}),go(s),use(s,{cook:1,dur:UP('stove')?10:18,end:()=>{guy.carry='plate';S.left=Math.min(3,S.left+1)}}),go(t),eat,say('% made a tasty meal and saved leftovers.')])},
  grill:()=>{const f=O('fridge'),g=O('grill'),t=O('picnic'),eat=use(t,{pose:'sitUp',at:[264,257],eat:1,dur:25,fx:{hunger:2.7,fun:.5},start:()=>guy.carry=null});return A('Grill a meal',[go(f),use(f,{open:1,dur:4,end:()=>{guy.carry='groceries';S.money-=12;useVeg(eat)}}),go(g),use(g,{grill:1,dur:22,fx:{fun:.4},start:()=>guy.carry=null,end:()=>guy.carry='plate'}),go(t),eat,say('Nothing beats a backyard cookout.')])},
