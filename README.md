@@ -1,0 +1,65 @@
+# Little Life
+
+A tiny 16-bit life sim that runs in the browser. Leo lives in a small house with a garage and a yard. He cooks, sleeps, gardens, plays guitar, and drives to an office job at Gridline Corp, where there are coworkers, a boss, meetings and spreadsheets.
+
+**Play it:** https://townsam.github.io/little-life/ (once GitHub Pages is turned on for this repo)
+
+## Run it locally
+
+There's no build step and no dependencies. Either open `index.html` in a browser, or serve the folder:
+
+```sh
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+## How to play
+
+- **Click the ground** to walk. **Click furniture or people** to see what Leo can do.
+- **Drag the screen** or use the **arrow keys / WASD** to look around. **F** re-centers on Leo.
+- **Space** pauses, and **1 / 2 / 3** set the speed.
+- Actions queue up under **Doing** in the side panel. Press **×** to cancel one, or click Leo to cancel everything.
+- **Free will** lets Leo look after himself when you're not giving orders.
+
+Leo has six needs: hunger, energy, fun, hygiene, bladder and social. Money comes from the job (find one on the bedroom computer). Groceries, seeds, vending snacks and desk decorations cost money.
+
+## Project layout
+
+Everything is plain JavaScript loaded as classic `<script>` tags in order (see the bottom of `index.html`). The files share one global scope, so **order matters**: a file can only run top-level code that uses things defined in earlier files. Functions can be called from anywhere at runtime.
+
+```
+index.html               page markup (game screen, side panel, popup container)
+css/style.css            all styles
+js/core.js               constants, home map, game state, save/load
+js/sprites.js            pixel-art helpers and the character sprite (Leo and NPCs)
+js/home/furniture.js     home, garage and yard objects: drawing, menus, the garden
+js/home/actions.js       home actions (each action is a list of steps)
+js/sim.js                pathfinding, action queue, needs, free will
+js/render.js             particles, sky/night, background tiles, the main draw()
+js/ui.js                 click menus, camera, speed controls, side panel
+js/office/jobs.js        careers, the commute, switching scenes
+js/office/art.js         office furniture sprites
+js/office/objects.js     coworker data and office furniture with menus
+js/office/npcs.js        coworker schedules, walking, talking, relationships, boss rounds
+js/office/actions.js     office actions and office free will
+js/office/workday.js     daily tasks, events, arriving/leaving, drive animations
+js/office/popups.js      standup quiz, paper jam, day report
+js/office/sidepanel.js   "Today at Gridline" checklist and coworker list
+js/minigames/driving.js      commute driving game
+js/minigames/workstation.js  GridWorks (spreadsheet + formula engine) and Scribe (typing)
+js/main.js               starts the game loop
+```
+
+### Key ideas
+
+- **Tiles:** the world is a grid of 16×16 px tiles drawn on a 320×192 canvas, scaled up with `image-rendering: pixelated`. Maps are arrays of strings, one character per tile (`W` wall, `f` wood floor, `y` grass, and so on).
+- **Objects:** each piece of furniture has a position, a footprint, a `st` (the tile Leo stands on to use it), a `draw()` function and a `menu()` that returns `[label, makeAction, disabled]` items.
+- **Actions:** an action is a list of steps. `go` walks to a tile, `use` plays a pose for a number of game minutes while changing needs (`fx`), and `fn` runs a callback.
+- **Scenes:** home and office each have their own map, object list and cached background. `setScene()` swaps between them.
+- **Time:** at 1× speed, one real second is two game minutes. Popups (the work computer, the meeting and so on) pause time.
+
+## Credits
+
+Fonts: [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) and [VT323](https://fonts.google.com/specimen/VT323) from Google Fonts (SIL Open Font License). All pixel art is drawn in code.
+
+© Andrew Towns. All rights reserved.
