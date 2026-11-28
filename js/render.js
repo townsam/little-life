@@ -66,8 +66,8 @@ function draw(){G=X0;const cx=Math.round(cam.x),cy=Math.round(cam.y),world=()=>X
   objs.filter(o=>o.flat).forEach(o=>o.draw(o));
   const list=objs.filter(o=>!o.flat).map(o=>[(o.y+o.h)*T,()=>o.draw(o)]),p=guy.pose;
   if(!['out','arrive','cut','dgame'].includes(mode)&&!(p&&p.hide)){const at=p&&p.at||[guy.x,guy.y];list.push([at[1]+(p&&p.over?40:0)+.5,()=>drawGuy(at[0],at[1],p?p.face:guy.dir,p?(p.pose||'stand'):'stand',p?0:guy.fr,p&&p.guitar)])}
-  if(scene!='home')npcs.forEach(n=>{if(n.present){const at=n.pose&&n.pose.at||[n.x,n.y];list.push([at[1]+(n.pose&&n.pose.over?40:0)+.4,()=>drawNPC(n)])}});
-  list.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());if(scene!='home')officeOverlay();if(scene=='club')clubOverlay();
+  npcs.forEach(n=>{if(n.present){const at=n.pose&&n.pose.at||[n.x,n.y];list.push([at[1]+(n.pose&&n.pose.over?40:0)+.4,()=>drawNPC(n)])}});
+  list.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());officeOverlay();if(scene=='club')clubOverlay();
   for(const q of parts){if(q.k=='z'){P(q.x,q.y,3,1,'#fff');P(q.x+1,q.y+1,1,1,'#fff');P(q.x,q.y+2,3,1,'#fff')}else if(q.k=='w')P(q.x,q.y,1,2,'#7fc8f0');else if(q.k=='k')P(q.x,q.y,1,1,'#ffb84a');else if(q.k=='g')P(q.x,q.y,3,3,`rgba(130,130,130,${Math.min(.6,q.l*.4)})`);else if(q.k=='n'){P(q.x,q.y,2,2,'#ffd23f');P(q.x+1,q.y-3,1,3,'#ffd23f')}else P(q.x,q.y,q.k=='p'?3:2,q.k=='p'?3:2,`rgba(255,255,255,${Math.min(1,q.l*.7)})`)}
   if(mark){const r=mark.l>.3?5:3;P(mark.x-r,mark.y-1,r*2,2,'#ffd23f');P(mark.x-1,mark.y-r/2-1,2,r+2,'#ffd23f')}
   X0.setTransform(1,0,0,1,0,0);const d=dark();if(d){X0.fillStyle=`rgba(20,12,50,${d})`;X0.fillRect(0,0,320,192)}

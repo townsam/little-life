@@ -31,7 +31,7 @@ function auto(){if(scene=='office')return officeAuto();if(scene=='club')return c
   if(k=='hunger'){a=S.left?acts.leftovers():v<30&&S.money>=10?acts.meal():S.money>=3?acts.snack():null;if(!a)return}
   else if(k=='energy')a=(v<30||h>=21||h<5)?acts.sleep():acts.couchNap();
   else if(k=='fun')a=[acts.tv,acts.pc,acts.guitar,acts.read,acts.tinker,acts.hammock,acts.carMusic][Math.random()*7|0]();
-  else if(k=='hygiene')a=acts.shower();else if(k=='social')a=hasFriend()?acts.vchat():acts.social();else a=acts.toilet();
+  else if(k=='hygiene')a=acts.shower();else if(k=='social')a=visitors().length?oacts.talk(visitors()[0],'chat'):hasFriend()?acts.vchat():acts.social();else a=acts.toilet();
   a.auto=1;queue.push(a)}
 function events(){const n=S.need,p=guy.pose;
   if(n.energy<=0&&!(p&&p.sleep)){cancelAll();guy.path=[];queue.push(A('Passed out',[use(null,{pose:'lie',sleep:1,at:[guy.x,guy.y],dur:300,fx:{energy:.3},until:()=>S.need.energy>=45})]));toast(`${S.name} passed out from exhaustion!`)}
@@ -40,7 +40,7 @@ function events(){const n=S.need,p=guy.pose;
 function tick(dt){if(!speed)return;
   const sl=guy.pose&&guy.pose.sleep,gm=dt*2*speed*(sl?4:1);
   const before=S.min;S.min+=gm;while(S.min>=1440){S.min-=1440;S.day++}
-  workChecks(before);billTick();if(scene=='office')officeTick(gm,before,dt*speed);if(scene=='club')clubTick(gm,before,dt*speed);
+  workChecks(before);billTick();if(scene=='office')officeTick(gm,before,dt*speed);if(scene=='club')clubTick(gm,before,dt*speed);if(scene=='home')homeTick(gm,dt*speed);
   if(before<540&&S.min>=540&&!S.mail){S.mail=true;if(scene=='home')toast('The mail just came.')}
   S.shine=Math.max(0,S.shine-.015*gm);
   for(const p of S.plots)if(p.s>=0&&p.s<4){p.w=Math.max(0,p.w-.07*gm);if(p.w>0){p.g+=gm;if(p.g>=360){p.g=0;p.s++;if(p.s==4)toast('Veggies are ready to harvest!')}}}

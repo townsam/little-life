@@ -11,7 +11,7 @@ const fmtTime=m=>{const h=Math.floor(m/60)%24,mm=Math.floor(m%60);return `${(h%1
 const pick=a=>a[Math.random()*a.length|0],shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 let scene='home',drive={phase:null},cut=null,dg=null,day=null,npcs=[],cur=null,app=null,inbox=null;
 const pop=$('pop'),popin=$('popin');
-const relLabel=(id)=>id=='boss'?'The boss':id=='dee'?'Club owner':(v=>v>=70?'Good friend':v>=40?'Friend':v>=20?'Acquaintance':'Stranger')(S.rel[id]||0);
+const relLabel=(id)=>id=='boss'?'The boss':(v=>v>=70?'Good friend':v>=40?'Friend':v>=20?'Acquaintance':'Stranger')(S.rel[id]||0);
 const hasFriend=()=>Object.entries(S.rel).some(([k,v])=>k!='boss'&&v>=40);
 function applyDecay(m){for(const d of NEEDS)S.need[d.k]=clamp(S.need[d.k]-d.d*m)}
 function bumpPerf(d){if(!S.job||!d)return;S.job.perf=clamp(S.job.perf+d);if(day)day.perfLog+=d}
@@ -34,7 +34,7 @@ acts.jobhunt=kind=>{const d=O('desk');return A('Apply for a job',[go(d),use(d,{p
 acts.vchat=()=>{const d=O('desk');return A('Video chat with a friend',[go(d),use(d,{pose:'sitUp',dur:30,fx:{social:1.6,fun:.4},until:()=>S.need.social>=100})])};
 acts.social=()=>{const d=O('desk');return A('Browse social media',[go(d),use(d,{pose:'sitUp',dur:20,fx:{social:.6,fun:.3}})])};
 acts.pack=()=>{const f=O('fridge');return A('Pack a lunch',[go(f),use(f,{open:1,dur:3,end:()=>{if(S.left>0){S.left--;S.lunch=1;toast('Lunch packed for work.')}}})])};
-function startDrive(game){queue=[];guy.pose=null;guy.carry=null;guy.path=[];hideMenu();mode='out';drive={phase:'down',dy:0,hx:0,hy:0,v:0,leave:S.min,game,cx:22*T+16,cy:72}}
+function startDrive(game){if(visitors().length){toast('Your friends head home too.');for(const n of visitors())S.rel[n.id]=clamp((S.rel[n.id]||0)+3)}pendingVisits=[];queue=[];guy.pose=null;guy.carry=null;guy.path=[];hideMenu();mode='out';drive={phase:'down',dy:0,hx:0,hy:0,v:0,leave:S.min,game,cx:22*T+16,cy:72}}
 function workChecks(before){
   if(scene!='home'||!S.job||!workday()||S.worked===S.day)return;
   const J=JOB(),p=guy.pose,music=jobKind()=='music';
