@@ -90,6 +90,7 @@ canvas{touch-action:none;display:block;width:100%;height:auto;aspect-ratio:320/1
 .lane{font-family:'Press Start 2P',monospace;font-size:16px;min-height:56px;background:#24142b;color:var(--c);border:3px solid var(--c);cursor:pointer;touch-action:none}
 .lane:active{background:var(--c);color:#1a0d20}.rghint{padding:0 14px 14px;margin:0;text-align:center}
 .songinput{font:inherit;font-size:24px;width:100%;padding:8px 10px;margin:6px 0 10px;border:2px solid #cdbfa5;background:#fff;color:#24182a}
+.snd{margin-top:8px}.snd .btn{font-size:17px;min-height:36px;padding:2px 10px}.snd .btn[aria-pressed=false]{opacity:.6}
 .hud{display:grid;gap:16px}
 .card{background:var(--panel);border:3px solid var(--edge);box-shadow:4px 4px 0 var(--edge);padding:14px}
 .card h2{font-family:'Press Start 2P',monospace;font-size:13px;font-weight:400;color:var(--acc);margin:0 0 10px}

@@ -17,7 +17,7 @@ acts.invite=()=>{openInvite();return null};
 const HOME_SPOTS=[[9,6,'up'],[12,7,'left'],[10,9,'up'],[16,4,'up'],[17,9,'up'],[13,8,'left'],[15,15,'up'],[18,13,'down']];
 function spawnVisitor(id){const p=PEOPLE().find(x=>x.id==id);if(!p)return;
   const n={id:p.id,name:p.name,role:p.role,look:p.look,visit:1,fun:0,x:11*T+8,y:20*T+12,dir:'up',fr:0,wt:0,path:[],state:'away',present:1,pose:null,until:0,hold:0,next:null,leaveAt:absMin()+150+Math.random()*60};
-  npcs.push(n);send(n,11,8,'idle',poseAt(11,8,'up'),S.min+10);toast(`Ding-dong! ${p.name} is here.`)}
+  npcs.push(n);send(n,11,8,'idle',poseAt(11,8,'up'),S.min+10);sfx('doorbell');toast(`Ding-dong! ${p.name} is here.`)}
 function homeThink(n){if(n.hold)return;const t=S.min;
   if(n.state=='walk'){if(!n.path.length){n.state=n.next.state;n.pose=n.next.pose;n.until=n.next.until;if(n.state=='gone'){n.present=0;npcs=npcs.filter(x=>x!==n)}}return}
   if(n.state=='join'){if(!queue.some(a=>a.npc===n)){n.state='idle';n.until=S.min}return}
