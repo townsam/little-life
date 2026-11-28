@@ -25,6 +25,8 @@ Leo has six needs: hunger, energy, fun, hygiene, bladder and social. Money comes
 
 **Jobs:** apply on the bedroom computer. **Gridline Corp** (office, Mon–Fri 9 to 5) has coworkers, an inbox of spreadsheet and typing tasks, meetings and a boss. **The Rusty Anchor** (musician, Thu–Sat nights) is a club with a band, a crowd and a rhythm game: hit **D F J K** (or tap the lanes) as the notes cross the line. The music is generated live in the browser. Practicing guitar at home raises your **guitar skill**, which makes the timing more forgiving. At skill 1 you can **write your own songs** on the computer, and your newest one joins the set list.
 
+**Friends over:** once you're friends (40+) with a coworker or bandmate, invite them from the computer. They ring the doorbell about half an hour later and hang around the house. Click them to chat, watch TV together, cook dinner or have a cookout for two, or play guitar together (bandmates jam, which raises guitar skill). Good visits raise the friendship. People are busy during their own work hours.
+
 **Shop and bills:** the **Shop** button (at home) sells upgrades (better bed, TV, couch, PC, stove, fridge, shower), new things (aquarium, espresso machine, arcade cabinet, hot tub) and a sports car. Bills arrive in the mailbox every Monday starting in week 2: $300 rent plus utilities, which go up $6 for each thing you own. They're due Thursday. Late bills get a $25 fee, and three days after that the power goes out (no TV, computer or stove) until you pay at the mailbox.
 
 ## Saving
@@ -55,6 +57,7 @@ js/office/popups.js      standup quiz, paper jam, day report
 js/office/sidepanel.js   "Today at Gridline" checklist and coworker list
 js/home/shop.js          shop, upgrades, new furniture, bills and the power shutoff
 js/home/music.js         guitar skill and songwriting
+js/home/friends.js       inviting friends over and doing things together
 js/club/club.js          The Rusty Anchor: map, band and crowd, gig-night timeline, club actions
 js/minigames/rhythm.js   rhythm game and Web Audio chiptune engine
 js/minigames/driving.js      commute driving game

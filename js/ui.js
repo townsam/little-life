@@ -20,7 +20,7 @@ function camTarget(){const at=(mode=='out'||mode=='arrive')&&drive.cx!=null?[dri
 $('follow').addEventListener('click',()=>{cam.follow=true});
 cv.addEventListener('click',e=>{if(dragged){dragged=false;return}if(mode!='play')return;const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*320+cam.x,py=(e.clientY-r.top)/r.height*192+cam.y,tx=px/T|0,ty=py/T|0;
   const at=guy.pose&&guy.pose.at||[guy.x,guy.y];let title,items;
-  const o=[...objs].reverse().find(o=>o.menu&&tx>=o.x&&tx<o.x+o.w&&ty>=o.y-(o.tall?1:0)&&ty<o.y+o.h),np=scene!='home'?npcAt(px,py):null;
+  const o=[...objs].reverse().find(o=>o.menu&&tx>=o.x&&tx<o.x+o.w&&ty>=o.y-(o.tall?1:0)&&ty<o.y+o.h),np=npcAt(px,py);
   if(!(guy.pose&&guy.pose.hide)&&Math.abs(px-at[0])<7&&py<at[1]+2&&py>at[1]-22){title=S.name;items=[['Cancel everything',()=>{cancelAll();return null}],['Just stand here',()=>{cancelAll();return null}]].slice(0,queue.length?1:2)}
   else if(np){title=npcTitle(np);items=npcMenu(np)}
   else if(o){title=o.title?o.title(o):o.n;items=o.menu(o)}

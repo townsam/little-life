@@ -32,7 +32,7 @@ function drawNPC(n){const p=n.pose,at=p&&p.at||[n.x,n.y],sitting=p&&p.kind!='sta
   drawGuy(at[0],at[1]-(n.bounce?n.bounce():0),face,p?p.kind:'stand',p||n.hold?0:n.fr,false,n.look);n.head=HEAD;HEAD=h}
 function npcAt(px,py){for(const n of npcs){if(!n.present||n.crowd)continue;const at=n.pose&&n.pose.at||[n.x,n.y];if(Math.abs(px-at[0])<7&&py<at[1]+2&&py>at[1]-22)return n}return null}
 function npcTitle(n){return `${n.name} · ${n.role}`+(n.boss?'':` · ${relLabel(n.id)}`)}
-function npcMenu(n){if(scene=='club')return clubNpcMenu(n);if(n.boss)return[['Chat',()=>oacts.talk(n,'chat')],['Ask for a raise',()=>oacts.talk(n,'raise'),!!day.askedRaise]];
+function npcMenu(n){if(scene=='home')return friendMenu(n);if(scene=='club')return clubNpcMenu(n);if(n.boss)return[['Chat',()=>oacts.talk(n,'chat')],['Ask for a raise',()=>oacts.talk(n,'raise'),!!day.askedRaise]];
   const it=[['Chat',()=>oacts.talk(n,'chat')],['Tell a joke',()=>oacts.talk(n,'joke')],['Talk shop',()=>oacts.talk(n,'shop')],['Complain about the boss',()=>oacts.talk(n,'complain')]];
   const g=day.tasks.find(k=>k.arrived&&!k.done&&k.app=='g');
   if(g&&n.id!='rosa')it.push((S.rel[n.id]||0)>=50&&!n.helped?[`Ask for help with “${g.title}”`,()=>oacts.talk(n,'help')]:[`Ask for help (needs to be a friend${n.helped?', already helped today':''})`,()=>null,true]);

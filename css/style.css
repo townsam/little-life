@@ -71,6 +71,7 @@ canvas{touch-action:none;display:block;width:100%;height:auto;aspect-ratio:320/1
 .meet{padding:20px;font-size:21px;background:#fbf7ee;color:#24182a}.meet .sub{color:#6d5a72;margin:0 0 4px}
 .big{font-size:24px;margin:4px 0 14px;line-height:1.25}
 .opts{display:grid;gap:8px;margin:10px 0}.opt{text-align:left;background:#fff;color:#24182a;border-color:#cdbfa5}
+.opt small{color:#6d5a72;font-size:17px}
 .opt.right{background:#d4f2d9}.opt.wrong{background:#ffd6d0}.opt:disabled{cursor:default}
 .tbar{height:8px;background:#e2d6c0;margin-top:8px}.tbar i{display:block;height:100%;background:#2f86c9;width:100%}
 .note{background:#fff3a8;color:#24182a;padding:8px 10px;margin:4px 0;font-size:18px}
