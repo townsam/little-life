@@ -121,7 +121,7 @@ function drawPuddle(o){const X=o.x*T,Y=o.y*T;P(X+2,Y+5,12,7,'#e6d64a');P(X+4,Y+4
 
 const HOME_OBJS=[
  {id:'bed',n:'Bed',x:1,y:1,w:2,h:3,st:[3,3],draw:drawBed,menu:()=>[['Sleep',acts.sleep],['Take a nap',acts.nap]]},
- {id:'desk',n:'Computer',x:3,y:1,w:2,h:1,st:[4,2],tall:1,draw:drawDesk,menu:()=>[pw(['Play video games',acts.pc]),...(guitarSkill()>=1?[pw(['Write a song',acts.writeSong])]:[]),...(S.job?[['Quit job ('+career()[S.job.lvl].t+')',()=>{S.job=null;toast(`${S.name} quit his job.`);return null}]]:jobOffers()),pw(hasFriend()?['Video chat with a friend',acts.vchat]:['Browse social media',acts.social]),...(S.bills&&S.bills.length?[pw([`Pay bills online ($${billTotal()})`,acts.paybillsOnline,S.money<billTotal()])]:[])]},
+ {id:'desk',n:'Computer',x:3,y:1,w:2,h:1,st:[4,2],tall:1,draw:drawDesk,menu:()=>[pw(['Play video games',acts.pc]),...(guitarSkill()>=1?[pw(['Write a song',acts.writeSong])]:[]),...jobOffers(),...(S.job?[['Quit job ('+career()[S.job.lvl].t+')',()=>{S.job=null;toast(`${S.name} quit his job.`);return null}]]:[]),pw(hasFriend()?['Video chat with a friend',acts.vchat]:['Browse social media',acts.social]),...(S.bills&&S.bills.length?[pw([`Pay bills online ($${billTotal()})`,acts.paybillsOnline,S.money<billTotal()])]:[])]},
  {id:'wardrobe',n:'Wardrobe',x:5,y:1,w:2,h:1,st:[5,2],tall:1,draw:drawWardrobe,menu:()=>OUT.map((f,i)=>[(i==S.outfit?'Wearing: ':'Change into ')+f.n,()=>acts.dress(i),i==S.outfit])},
  {id:'shower',n:'Shower',x:1,y:7,w:2,h:2,st:[3,8],draw:drawShower,menu:()=>[['Take a shower',acts.shower]]},
  {id:'sink',n:'Sink',x:4,y:7,w:1,h:1,st:[4,8],tall:1,draw:drawSink,menu:()=>[['Wash hands',acts.wash]]},

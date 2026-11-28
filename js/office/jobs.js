@@ -16,8 +16,8 @@ const hasFriend=()=>Object.entries(S.rel).some(([k,v])=>k!='boss'&&v>=40);
 function applyDecay(m){for(const d of NEEDS)S.need[d.k]=clamp(S.need[d.k]-d.d*m)}
 function bumpPerf(d){if(!S.job||!d)return;S.job.perf=clamp(S.job.perf+d);if(day)day.perfLog+=d}
 function promote(){S.job.lvl++;S.job.perf=45;const c=career()[S.job.lvl];return `Promoted to ${c.t}! New pay: $${c.pay}${JOB().unit}.`}
-function hire(kind){S.job={kind,lvl:0,perf:50};toast(`Hired as ${career()[0].t} at ${JOB().place}! ${JOB().sched}.`)}
-const jobOffers=()=>Object.keys(JOBS).map(k=>[`Apply: ${CAREERS[k][0].t} at ${JOBS[k].place} ($${CAREERS[k][0].pay}${JOBS[k].unit}, ${JOBS[k].sched})`,()=>acts.jobhunt(k)]);
+function hire(kind){const was=S.job&&S.job.kind!==kind?JOB().place:null;S.job={kind,lvl:0,perf:50};toast((was?`Said goodbye to ${was}. `:'')+`Hired as ${career()[0].t} at ${JOB().place}! ${JOB().sched}.`)}
+const jobOffers=()=>Object.keys(JOBS).filter(k=>!S.job||k!=jobKind()).map(k=>[`${S.job?'Switch jobs':'Apply'}: ${CAREERS[k][0].t} at ${JOBS[k].place} ($${CAREERS[k][0].pay}${JOBS[k].unit}, ${JOBS[k].sched})`,()=>acts.jobhunt(k)]);
 
 /* ---- home side: getting to work ---- */
 function carWorkItems(){
