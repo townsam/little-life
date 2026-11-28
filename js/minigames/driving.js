@@ -8,7 +8,7 @@ function updateDG(dt){const g=dg;if(g.done){g.done-=dt;if(g.done<=0){const late=
   g.t+=dt;g.x+=(LANES[g.lane]-g.x)*Math.min(1,dt*12);g.speed=110+g.t*5;g.inv=Math.max(0,g.inv-dt);g.msgT-=dt;g.spawn-=dt;
   if(g.spawn<=0&&g.t<g.len-2){g.spawn=.5+Math.random()*.55;const r=Math.random();g.obs.push({lane:Math.random()*3|0,y:-34,k:r<.14?'cup':r<.32?'cone':'car',v:r<.32?0:20+Math.random()*30,c:pick(['#2f86c9','#5fae6a','#f2c14e','#9b6fc9','#ececec','#e85a8a'])})}
   for(const o of g.obs){o.y+=(g.speed-o.v)*dt;if(o.hit)continue;const ox=LANES[o.lane],w=o.k=='car'?16:8,h=o.k=='car'?28:8;
-    if(Math.abs(ox-g.x)<(w+16)/2-2&&Math.abs((o.y+h/2)-158)<(h+28)/2-2){o.hit=1;if(o.k=='cup'){g.cups++;g.msg='Coffee!';g.msgT=.8}else if(!g.inv){g.crash++;g.inv=1.2;g.msg='Bonk!';g.msgT=.8;S.need.fun=clamp(S.need.fun-3)}}}
+    if(Math.abs(ox-g.x)<(w+16)/2-2&&Math.abs((o.y+h/2)-158)<(h+28)/2-2){o.hit=1;if(o.k=='cup'){sfx('coin');g.cups++;g.msg='Coffee!';g.msgT=.8}else if(!g.inv){sfx('bonk');g.crash++;g.inv=1.2;g.msg='Bonk!';g.msgT=.8;S.need.fun=clamp(S.need.fun-3)}}}
   g.obs=g.obs.filter(o=>o.y<220);if(g.t>=g.len)g.done=1.2}
 function carV(x,y,c,up=true){P(x-8,y,16,28,c);P(x-6,y+(up?5:15),12,6,'#9fd3f0');P(x-6,y+(up?17:5),12,4,'#8cc6e8');P(x-9,y+4,2,6,'#222');P(x+7,y+4,2,6,'#222');P(x-9,y+19,2,6,'#222');P(x+7,y+19,2,6,'#222');P(x-6,y+(up?0:26),3,2,up?'#fff7c0':'#ff7a6a');P(x+3,y+(up?0:26),3,2,up?'#fff7c0':'#ff7a6a')}
 function drawDG(){const g=dg;G=X0;X0.setTransform(1,0,0,1,0,0);const off=(g.t*g.speed)%32;

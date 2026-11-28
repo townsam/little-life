@@ -2,13 +2,13 @@
 /* ---------- UI ---------- */
 const $=id=>document.getElementById(id);
 const scr=$('screen'),menu=$('menu'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('toasts').appendChild(t);const all=$('toasts').children;if(all.length>3)all[0].remove();setTimeout(()=>t.remove(),3800)}
+function toast(m){if(typeof sfx=='function')sfx(/Promoted|Guitar skill|Encore|Legendary/.test(m)?'fanfare':'toast');const t=document.createElement('div');t.className='toast';t.textContent=m;$('toasts').appendChild(t);const all=$('toasts').children;if(all.length>3)all[0].remove();setTimeout(()=>t.remove(),3800)}
 function hideMenu(){menu.hidden=true}
-function showMenu(x,y,title,items){
+function showMenu(x,y,title,items){sfx('blip');
   menu.innerHTML=`<h3>${esc(title)}</h3>`+items.map((it,i)=>`<button role="menuitem" data-i="${i}"${it[2]?' disabled':''}>${esc(it[0])}</button>`).join('');
   menu.hidden=false;const w=menu.offsetWidth,h=menu.offsetHeight;
   menu.style.left=Math.max(4,Math.min(x+8,scr.clientWidth-w-4))+'px';menu.style.top=Math.max(4,Math.min(y+8,scr.clientHeight-h-4))+'px';
-  menu.onclick=ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const a=items[b.dataset.i][1]();if(a)enqueue(a);hideMenu()};
+  menu.onclick=ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;sfx('select');const a=items[b.dataset.i][1]();if(a)enqueue(a);hideMenu()};
   const f=menu.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true})}
 let drag=null,dragged=false;
 cv.addEventListener('pointerdown',e=>{if(mode=='dgame'){steer(e);return}drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y};dragged=false});
@@ -48,4 +48,4 @@ function hud(){
   const me=$('mood');me.textContent=md[0];me.style.background=md[1];
   const sig=queue.map(a=>a.label+a.auto).join('|');
   if(sig!==qsig){qsig=sig;$('queue').innerHTML=queue.length?queue.map((a,i)=>`<li><span>${esc(a.label)}${a.auto?' <small>(free will)</small>':''}</span><button data-i="${i}" aria-label="Cancel ${esc(a.label)}">×</button></li>`).join(''):`<li><span>Idle</span></li>`}
-  $('info').textContent=`Day ${S.day} · ${S.job?career()[S.job.lvl].t+' (performance '+S.job.perf+'%)':'No job yet'} · Wearing: ${OUT[S.outfit].n} · Leftovers: ${S.left} · Veggies: ${S.veg}${S.lunch?' · Lunch packed':''} · ${billText()}${S.skill>=1?' · Guitar skill '+Math.floor(guitarSkill()):''}${S.fans?' · '+S.fans+' fans':''}`;$('follow').hidden=cam.follow;renderSide()}
+  $('info').textContent=`Day ${S.day} · ${S.job?career()[S.job.lvl].t+' (performance '+S.job.perf+'%)':'No job yet'} · Wearing: ${OUT[S.outfit].n} · Leftovers: ${S.left} · Veggies: ${S.veg}${S.lunch?' · Lunch packed':''} · ${billText()}${S.skill>=1?' · Guitar skill '+Math.floor(guitarSkill()):''}${S.fans?' · '+S.fans+' fans':''}`;$('follow').hidden=cam.follow;moneySfx();renderSide()}

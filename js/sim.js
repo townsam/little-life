@@ -17,16 +17,16 @@ function run(a,gm){const s=a.steps[a.i];
   if(s.t=='go'){
     if(!s.on){s.on=1;if(s.tf)[s.x,s.y]=s.tf();const p=path(tileOf(),[s.x,s.y]);if(!p){toast(`${S.name} can’t get there.`);queue.shift();return}guy.path=p}
     if(!guy.path.length)next(a);return}
-  if(!s.on){s.on=1;a.el=0;guy.pose=s;guy.dir=s.face;if(s.start)s.start()}
+  if(!s.on){s.on=1;a.el=0;guy.pose=s;guy.dir=s.face;if(s.open)sfx('fridge');if(s.start)s.start()}
   a.el+=gm;if(s.skill)addSkill(s.skill*gm);
   for(const k in s.fx){const m=(s.sleep&&k=='energy'&&OUT[S.outfit].pj?1.3:1)*upMult(s,k);S.need[k]=clamp(S.need[k]+s.fx[k]*gm*m)}
-  if(a.el>=s.dur||(s.until&&s.until())){guy.pose=null;if(s.end)s.end();next(a)}}
+  if(a.el>=s.dur||(s.until&&s.until())){if(s.o&&/^toilet/.test(s.o.id))sfx('flush');guy.pose=null;if(s.end)s.end();next(a)}}
 function move(d){
   if(!guy.path.length){guy.fr=0;return}
   const [tx,ty]=guy.path[0],dx=tx-guy.x,dy=ty-guy.y,dist=Math.hypot(dx,dy),st=46*d;
   if(Math.abs(dx)>Math.abs(dy))guy.dir=dx<0?'left':'right';else if(dy)guy.dir=dy<0?'up':'down';
   if(dist<=st){guy.x=tx;guy.y=ty;guy.path.shift()}else{guy.x+=dx/dist*st;guy.y+=dy/dist*st}
-  guy.wt+=d;guy.fr=1+((guy.wt*7|0)%2)}
+  guy.wt+=d;const f0=guy.fr;guy.fr=1+((guy.wt*7|0)%2);if(f0&&guy.fr!==f0)sfx('step')}
 function auto(){if(scene=='office')return officeAuto();if(scene=='club')return clubAuto();idle=0;const n=S.need,k=NEEDS.map(x=>x.k).sort((a,b)=>n[a]-n[b])[0],v=n[k],h=hour();if(v>50)return;let a;
   if(k=='hunger'){a=S.left?acts.leftovers():v<30&&S.money>=10?acts.meal():S.money>=3?acts.snack():null;if(!a)return}
   else if(k=='energy')a=(v<30||h>=21||h<5)?acts.sleep():acts.couchNap();

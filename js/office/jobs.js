@@ -34,12 +34,12 @@ acts.jobhunt=kind=>{const d=O('desk');return A('Apply for a job',[go(d),use(d,{p
 acts.vchat=()=>{const d=O('desk');return A('Video chat with a friend',[go(d),use(d,{pose:'sitUp',dur:30,fx:{social:1.6,fun:.4},until:()=>S.need.social>=100})])};
 acts.social=()=>{const d=O('desk');return A('Browse social media',[go(d),use(d,{pose:'sitUp',dur:20,fx:{social:.6,fun:.3}})])};
 acts.pack=()=>{const f=O('fridge');return A('Pack a lunch',[go(f),use(f,{open:1,dur:3,end:()=>{if(S.left>0){S.left--;S.lunch=1;toast('Lunch packed for work.')}}})])};
-function startDrive(game){if(visitors().length){toast('Your friends head home too.');for(const n of visitors())S.rel[n.id]=clamp((S.rel[n.id]||0)+3)}pendingVisits=[];queue=[];guy.pose=null;guy.carry=null;guy.path=[];hideMenu();mode='out';drive={phase:'down',dy:0,hx:0,hy:0,v:0,leave:S.min,game,cx:22*T+16,cy:72}}
+function startDrive(game){if(visitors().length){toast('Your friends head home too.');for(const n of visitors())S.rel[n.id]=clamp((S.rel[n.id]||0)+3)}pendingVisits=[];sfx('engine');queue=[];guy.pose=null;guy.carry=null;guy.path=[];hideMenu();mode='out';drive={phase:'down',dy:0,hx:0,hy:0,v:0,leave:S.min,game,cx:22*T+16,cy:72}}
 function workChecks(before){
   if(scene!='home'||!S.job||!workday()||S.worked===S.day)return;
   const J=JOB(),p=guy.pose,music=jobKind()=='music';
   if(before<J.start-60&&S.min>=J.start-60)toast(music?`Call time at the club is ${fmtTime(J.start)}. Head out soon.`:`Work starts at ${fmtTime(J.start)}. Head to the car by ${fmtTime(J.start-15)}.`);
-  if(p&&p.sleep&&p.o&&p.o.id=='bed'&&S.min>=J.start-90&&S.min<J.close){p.dur=0;toast('Beep beep! The alarm goes off.')}
+  if(p&&p.sleep&&p.o&&p.o.id=='bed'&&S.min>=J.start-90&&S.min<J.close){p.dur=0;sfx('alarm');toast('Beep beep! The alarm goes off.')}
   if(S.free&&S.min>=J.start-30&&S.min<J.start+15&&queue.every(a=>a.auto)&&!(p&&p.sleep)){cancelAll();const a=acts.work(false);a.auto=1;queue.push(a);toast(`${S.name} is heading ${music?'to the gig':'to work'}.`)}
   if(S.min>=J.miss){S.worked=S.day;S.job.perf=clamp(S.job.perf-(music?15:10));toast(music?`${S.name} no-showed the gig. Dee is not happy.`:`${S.name} missed work. Performance dropped.`);if(S.job.perf<=0){S.job=null;toast(`${J.place} let him go.`)}}}
 

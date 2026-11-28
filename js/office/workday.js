@@ -47,7 +47,7 @@ function arriveOffice(late){setScene('office');S.worked=S.day;S.shiftOpen=S.day;
   if(day.cake)toast(`Psst: it’s ${npc(day.cakeFor).name}’s birthday today.`);if(day.pizza)toast('It’s Friday. Pizza at lunch!')}
 const PARK={office:{px:6*T,py:22*T,street:24*T-12,gx:9*T+8,gy:22*T+12},club:{px:6*T,py:17*T,street:19*T-12,gx:9*T+8,gy:17*T+12}};
 const arriveWork=late=>jobKind()=='music'?arriveClub(late):arriveOffice(late);
-function startLeave(game){const k=PARK[scene];mode='out';drive=Object.assign({phase:'leave1',hx:k.px,hy:k.py,v:30,game,cx:k.px+24,cy:k.py+16},k)}
+function startLeave(game){sfx('engine');const k=PARK[scene];mode='out';drive=Object.assign({phase:'leave1',hx:k.px,hy:k.py,v:30,game,cx:k.px+24,cy:k.py+16},k)}
 function finishHome(late){S.shiftOpen=0;applyDecay(commute()+late);S.min+=commute()+late;if(UP('car'))S.need.fun=clamp(S.need.fun+5);setScene('home');day=null;npcs=[];mode='play';drive={phase:null};
   queue=[];guy.pose=null;guy.carry=null;guy.path=[];guy.x=21*T+8;guy.y=4*T+12;guy.dir='right';cam.follow=true;const [cx,cy]=camTarget();cam.x=cx;cam.y=cy;toast(`${S.name} is home.`)}
 function updateDrive(dt){

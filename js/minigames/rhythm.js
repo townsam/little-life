@@ -9,9 +9,9 @@ function makeChart(title,diff,own){const r=prng(hashStr(title)),bpm=96+Math.floo
   return{title,bpm,root,minor,beats,notes,own}}
 function audio(){if(actx===null){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){actx=false}}if(actx&&actx.state=='suspended')actx.resume();return actx||null}
 const rgClock=()=>actx?actx.currentTime:performance.now()/1000;
-function tone(f,t,d,type='square',v=.06){const a=audio();if(!a||rg.mute)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function tone(f,t,d,type='square',v=.06){const a=audio();if(!a||(rg&&rg.mute))return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
 let noiseBuf=null;
-function noise(t,d,v,hp){const a=audio();if(!a||rg.mute)return;if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate*.5,a.sampleRate);const ch=noiseBuf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1}
+function noise(t,d,v,hp){const a=audio();if(!a||(rg&&rg.mute))return;if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate*.5,a.sampleRate);const ch=noiseBuf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1}
   const n=a.createBufferSource(),g=a.createGain();n.buffer=noiseBuf;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);let node=n;if(hp){const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;n.connect(f);node=f}node.connect(g).connect(a.destination);n.start(t);n.stop(t+d+.02)}
 const midiF=m=>440*2**((m-69)/12);
 function noteMidi(sg,deg){const sc=sg.minor?[0,3,5,7,10]:[0,2,4,7,9];return sg.root+24+sc[deg%5]+12*Math.floor(deg/5)}
@@ -79,4 +79,4 @@ function finishGig(auto){const lvl=S.job.lvl,mv=moodVal();let per=0,good=0,n=0;
     <tr><td>Accuracy</td><td>${Math.round(acc*100)}%${auto?' (autopilot)':''}</td></tr><tr><td>Best combo</td><td>${day.gig.combo}</td></tr><tr><td>Crowd</td><td>${Math.round(crowd)}%</td></tr>
     <tr><td>Fee + tips</td><td>$${fee} + $${tips}</td></tr><tr><td>New fans</td><td>+${fans}</td></tr><tr><td>Performance</td><td>${d>=0?'+':''}${d}</td></tr></table>
     <p class="sub">Sell merch and sign autographs at the table by the door for extra cash and fans.</p><button class="btn primary" id="bow">Take a bow</button></div>`;
-  $('bow').onclick=()=>{pop.hidden=true;mode='play';S.min+=90;applyDecay(60)};$('bow').focus()}
+  sfx('cheer');$('bow').onclick=()=>{pop.hidden=true;mode='play';S.min+=90;applyDecay(60)};$('bow').focus()}
