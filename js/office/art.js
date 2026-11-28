@@ -1,6 +1,6 @@
 // Office furniture sprites.
 /* ---- office drawing ---- */
-function drawCarH(X,Y,c='#d8433a',cd='#a93029'){
+function drawCarH(X,Y,c=carCols()[0],cd=carCols()[1]){
   P(X+2,Y+29,44,4,'rgba(0,0,0,.25)');P(X+8,Y+1,8,3,'#222');P(X+32,Y+1,8,3,'#222');P(X+8,Y+28,8,3,'#222');P(X+32,Y+28,8,3,'#222');
   P(X+2,Y+3,44,26,c);P(X+2,Y+3,44,2,'rgba(255,255,255,.25)');P(X+9,Y+7,4,18,'#8cc6e8');P(X+14,Y+6,17,20,cd);P(X+15,Y+7,15,18,c);P(X+31,Y+6,7,20,'#9fd3f0');
   P(X+44,Y+5,2,5,'#fff7c0');P(X+44,Y+22,2,5,'#fff7c0');P(X+2,Y+5,2,5,'#ff7a6a');P(X+2,Y+22,2,5,'#ff7a6a')}

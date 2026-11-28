@@ -19,7 +19,7 @@ function run(a,gm){const s=a.steps[a.i];
     if(!guy.path.length)next(a);return}
   if(!s.on){s.on=1;a.el=0;guy.pose=s;guy.dir=s.face;if(s.start)s.start()}
   a.el+=gm;
-  for(const k in s.fx){const m=s.sleep&&k=='energy'&&OUT[S.outfit].pj?1.3:1;S.need[k]=clamp(S.need[k]+s.fx[k]*gm*m)}
+  for(const k in s.fx){const m=(s.sleep&&k=='energy'&&OUT[S.outfit].pj?1.3:1)*upMult(s,k);S.need[k]=clamp(S.need[k]+s.fx[k]*gm*m)}
   if(a.el>=s.dur||(s.until&&s.until())){guy.pose=null;if(s.end)s.end();next(a)}}
 function move(d){
   if(!guy.path.length){guy.fr=0;return}
@@ -40,7 +40,7 @@ function events(){const n=S.need,p=guy.pose;
 function tick(dt){if(!speed)return;
   const sl=guy.pose&&guy.pose.sleep,gm=dt*2*speed*(sl?4:1);
   const before=S.min;S.min+=gm;while(S.min>=1440){S.min-=1440;S.day++}
-  workChecks(before);if(scene=='office')officeTick(gm,before,dt*speed);
+  workChecks(before);billTick();if(scene=='office')officeTick(gm,before,dt*speed);
   if(before<540&&S.min>=540&&!S.mail){S.mail=true;if(scene=='home')toast('The mail just came.')}
   S.shine=Math.max(0,S.shine-.015*gm);
   for(const p of S.plots)if(p.s>=0&&p.s<4){p.w=Math.max(0,p.w-.07*gm);if(p.w>0){p.g+=gm;if(p.g>=360){p.g=0;p.s++;if(p.s==4)toast('Veggies are ready to harvest!')}}}

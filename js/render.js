@@ -11,7 +11,7 @@ function spawn(){const p=guy.pose;if(!p)return;const [hx,hy]=HEAD;
   if(p.tinker&&Math.random()<.1)parts.push({k:'k',x:ox+16,y:oy,vx:(Math.random()-.5)*30,vy:-15,l:.4});
   if(p.music&&Math.random()<.06)parts.push({k:'n',x:ox+12,y:oy+12,vx:(Math.random()-.5)*16,vy:-12,l:1.6})}
 function sky(){const h=hour();return h<5||h>=20.5?'#1c2456':h<7?'#f3a77e':h<18?'#8fd3ff':'#ef8466'}
-function dark(){const h=hour(),m=.38;return h>=7&&h<18?0:h>=18&&h<21?(h-18)/3*m:h>=21||h<5?m:(7-h)/2*m}
+function dark(){const h=hour(),m=scene=='home'&&S.powerOff?.55:.38;return h>=7&&h<18?0:h>=18&&h<21?(h-18)/3*m:h>=21||h<5?m:(7-h)/2*m}
 
 /* ---------- background ---------- */
 const PAPER={f:'#86aed1',b:'#a4dccd',c:'#eaa985',t:'#efd47c',g:'#a9b4bd',e:'#d7dde2',n:'#f0d9a8',m:'#c9b8d8',x:'#c8b088',l:'#ece6da',r:'#bfe3ea',q:'#d8d2c4'};
