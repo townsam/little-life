@@ -20,7 +20,7 @@ function camTarget(){const at=(mode=='out'||mode=='arrive')&&drive.cx!=null?[dri
 $('follow').addEventListener('click',()=>{cam.follow=true});
 cv.addEventListener('click',e=>{if(dragged){dragged=false;return}if(mode!='play')return;const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*320+cam.x,py=(e.clientY-r.top)/r.height*192+cam.y,tx=px/T|0,ty=py/T|0;
   const at=guy.pose&&guy.pose.at||[guy.x,guy.y];let title,items;
-  const o=[...objs].reverse().find(o=>o.menu&&tx>=o.x&&tx<o.x+o.w&&ty>=o.y-(o.tall?1:0)&&ty<o.y+o.h),np=scene=='office'?npcAt(px,py):null;
+  const o=[...objs].reverse().find(o=>o.menu&&tx>=o.x&&tx<o.x+o.w&&ty>=o.y-(o.tall?1:0)&&ty<o.y+o.h),np=scene!='home'?npcAt(px,py):null;
   if(!(guy.pose&&guy.pose.hide)&&Math.abs(px-at[0])<7&&py<at[1]+2&&py>at[1]-22){title=S.name;items=[['Cancel everything',()=>{cancelAll();return null}],['Just stand here',()=>{cancelAll();return null}]].slice(0,queue.length?1:2)}
   else if(np){title=npcTitle(np);items=npcMenu(np)}
   else if(o){title=o.title?o.title(o):o.n;items=o.menu(o)}
@@ -48,4 +48,4 @@ function hud(){
   const me=$('mood');me.textContent=md[0];me.style.background=md[1];
   const sig=queue.map(a=>a.label+a.auto).join('|');
   if(sig!==qsig){qsig=sig;$('queue').innerHTML=queue.length?queue.map((a,i)=>`<li><span>${esc(a.label)}${a.auto?' <small>(free will)</small>':''}</span><button data-i="${i}" aria-label="Cancel ${esc(a.label)}">×</button></li>`).join(''):`<li><span>Idle</span></li>`}
-  $('info').textContent=`Day ${S.day} · ${S.job?CAREER[S.job.lvl].t+' (performance '+S.job.perf+'%)':'No job yet'} · Wearing: ${OUT[S.outfit].n} · Leftovers: ${S.left} · Veggies: ${S.veg}${S.lunch?' · Lunch packed':''} · ${billText()}`;$('follow').hidden=cam.follow;renderSide()}
+  $('info').textContent=`Day ${S.day} · ${S.job?career()[S.job.lvl].t+' (performance '+S.job.perf+'%)':'No job yet'} · Wearing: ${OUT[S.outfit].n} · Leftovers: ${S.left} · Veggies: ${S.veg}${S.lunch?' · Lunch packed':''} · ${billText()}${S.skill>=1?' · Guitar skill '+Math.floor(guitarSkill()):''}${S.fans?' · '+S.fans+' fans':''}`;$('follow').hidden=cam.follow;renderSide()}

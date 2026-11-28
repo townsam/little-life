@@ -31,9 +31,9 @@ function openJam(){mode='jam';pop.hidden=false;popin.className='desk small';cons
 function endDay(game){mode='report';pop.hidden=false;popin.className='desk small';const lvl=S.job.lvl,mv=moodVal(),early=S.min<16.75*60;
   day.tasks.forEach(k=>{if(!k.done){k.score=0;k.undone=1}});
   const avg=day.tasks.reduce((a,k)=>a+k.score,0)/day.tasks.length,hours=day.punched?Math.min(8,Math.max(0,(S.min-day.punchAt)/60)):0,
-    endD=Math.round((avg-.6)*20)+(mv>=60?1:0)-(early?5:0),pay=Math.round(CAREER[lvl].pay*hours+avg*25),checks=day.checks.reduce((a,b)=>a+b,0);
+    endD=Math.round((avg-.6)*20)+(mv>=60?1:0)-(early?5:0),pay=Math.round(career()[lvl].pay*hours+avg*25),checks=day.checks.reduce((a,b)=>a+b,0);
   S.money+=pay;bumpPerf(endD);let note='';
-  if(S.job.perf>=100&&lvl<CAREER.length-1)note=promote();else if(S.job.perf<=0)note=`The boss let ${S.name} go. Look for a new job on the computer at home.`;
+  if(S.job.perf>=100&&lvl<career().length-1)note=promote();else if(S.job.perf<=0)note=`The boss let ${S.name} go. Look for a new job on the computer at home.`;
   const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`,tot=day.perfLog;
   popin.innerHTML=`<div class="wbar"><b>Day report</b><span>${DOW[dow()]} · ${fmtTime(S.min)}</span></div><div class="summary"><h3>${avg>=.85?'Great day!':avg>=.55?'Solid day.':'Rough day.'}</h3><table>
    ${day.tasks.map(k=>row(esc(k.title),k.undone?'Not done':k.missed?'Missed':Math.round(k.score*100)+'%'+(k.auto?' (autopilot)':k.helped?' (helped)':''))).join('')}

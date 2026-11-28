@@ -83,6 +83,12 @@ canvas{touch-action:none;display:block;width:100%;height:auto;aspect-ratio:320/1
 .shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:14px}
 .item{background:#fbf7ee;color:#24182a;border:3px solid var(--edge);padding:12px;display:grid;gap:6px;align-content:space-between}.item b{font-size:21px;font-weight:400}.item p{margin:0;font-size:18px;color:#5b4a60}
 .item.own{opacity:.75}.tag{background:#7be08a;color:#1a3a1f;padding:2px 8px}.shopnote{padding:0 14px 14px;margin:0}
+.rgwrap{position:relative;background:#170b1d;padding:8px}.rgwrap canvas{display:block;width:100%;max-width:720px;margin:0 auto;image-rendering:pixelated;aspect-ratio:320/200;touch-action:none}
+.rgwrap #rstart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px;padding:10px 22px}
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 14px;max-width:736px;margin:0 auto}
+.lane{font-family:'Press Start 2P',monospace;font-size:16px;min-height:56px;background:#24142b;color:var(--c);border:3px solid var(--c);cursor:pointer;touch-action:none}
+.lane:active{background:var(--c);color:#1a0d20}.rghint{padding:0 14px 14px;margin:0;text-align:center}
+.songinput{font:inherit;font-size:24px;width:100%;padding:8px 10px;margin:6px 0 10px;border:2px solid #cdbfa5;background:#fff;color:#24182a}
 .hud{display:grid;gap:16px}
 .card{background:var(--panel);border:3px solid var(--edge);box-shadow:4px 4px 0 var(--edge);padding:14px}
 .card h2{font-family:'Press Start 2P',monospace;font-size:13px;font-weight:400;color:var(--acc);margin:0 0 10px}

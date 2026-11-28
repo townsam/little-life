@@ -29,10 +29,10 @@ function think(n){const t=S.min;if(n.hold)return;
   if(n.state=='lunch'||n.state=='errand'){if(t>=n.until){n.errand=null;goSeat(n)}return}
   if(n.state=='seat'&&n.err&&t>=n.until){let r=Math.random(),e=n.err[0][0];for(const [k,w] of n.err){if((r-=w)<0){e=k;break}}const [x,y,f]=SPOT[e]();n.errand=e;send(n,x,y,'errand',poseAt(x,y,f),t+8+Math.random()*12)}}
 function drawNPC(n){const p=n.pose,at=p&&p.at||[n.x,n.y],sitting=p&&p.kind!='stand',face=n.talkFace&&!sitting?n.talkFace:(p?p.face:n.dir),h=HEAD;
-  drawGuy(at[0],at[1],face,p?p.kind:'stand',p||n.hold?0:n.fr,false,n.look);n.head=HEAD;HEAD=h}
-function npcAt(px,py){for(const n of npcs){if(!n.present)continue;const at=n.pose&&n.pose.at||[n.x,n.y];if(Math.abs(px-at[0])<7&&py<at[1]+2&&py>at[1]-22)return n}return null}
+  drawGuy(at[0],at[1]-(n.bounce?n.bounce():0),face,p?p.kind:'stand',p||n.hold?0:n.fr,false,n.look);n.head=HEAD;HEAD=h}
+function npcAt(px,py){for(const n of npcs){if(!n.present||n.crowd)continue;const at=n.pose&&n.pose.at||[n.x,n.y];if(Math.abs(px-at[0])<7&&py<at[1]+2&&py>at[1]-22)return n}return null}
 function npcTitle(n){return `${n.name} · ${n.role}`+(n.boss?'':` · ${relLabel(n.id)}`)}
-function npcMenu(n){if(n.boss)return[['Chat',()=>oacts.talk(n,'chat')],['Ask for a raise',()=>oacts.talk(n,'raise'),!!day.askedRaise]];
+function npcMenu(n){if(scene=='club')return clubNpcMenu(n);if(n.boss)return[['Chat',()=>oacts.talk(n,'chat')],['Ask for a raise',()=>oacts.talk(n,'raise'),!!day.askedRaise]];
   const it=[['Chat',()=>oacts.talk(n,'chat')],['Tell a joke',()=>oacts.talk(n,'joke')],['Talk shop',()=>oacts.talk(n,'shop')],['Complain about the boss',()=>oacts.talk(n,'complain')]];
   const g=day.tasks.find(k=>k.arrived&&!k.done&&k.app=='g');
   if(g&&n.id!='rosa')it.push((S.rel[n.id]||0)>=50&&!n.helped?[`Ask for help with “${g.title}”`,()=>oacts.talk(n,'help')]:[`Ask for help (needs to be a friend${n.helped?', already helped today':''})`,()=>null,true]);
@@ -47,7 +47,7 @@ function talkEnd(n,k){const r=S.rel[n.id]??10;let d=0,msg='';
   else if(k=='complain'){d=6;S.need.fun=clamp(S.need.fun+4);if(bossNear()){bumpPerf(-6);msg='Mr. Whitfield overheard that. Yikes.'}else msg=`${n.name} nods. “Tell me about it.”`}
   else if(k=='help'){n.helped=1;const g=day.tasks.find(t=>t.arrived&&!t.done&&t.app=='g');if(g){g.done=1;g.score=.9;g.helped=n.name;msg=`${n.name} helped finish “${g.title}”.`}d=1}
   else if(k=='bday'){day.wished=1;d=10;msg=`${n.name}: “Aw, thank you!”`}
-  else if(k=='raise'){day.askedRaise=1;if(S.job.perf>=85&&S.job.lvl<CAREER.length-1)msg=promote();else{bumpPerf(-2);msg=`“Not this quarter, ${S.name}.”`}}
+  else if(k=='raise'){day.askedRaise=1;if(S.job.perf>=85&&S.job.lvl<career().length-1)msg=promote();else{bumpPerf(-2);msg=n.id=='dee'?'“Not yet, kid. Pack this place first.”':`“Not this quarter, ${S.name}.”`}}
   S.rel[n.id]=clamp(r+d);toast(msg+(d&&!n.boss?` (${n.name} ${d>0?'+':''}${d})`:''))}
 function inspect(){const p=guy.pose;let d=0,msg;
   if(p&&p.busy){d=1;msg='The boss walks by your desk and nods. Nice.'}

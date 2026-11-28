@@ -11,7 +11,7 @@ function spawn(){const p=guy.pose;if(!p)return;const [hx,hy]=HEAD;
   if(p.tinker&&Math.random()<.1)parts.push({k:'k',x:ox+16,y:oy,vx:(Math.random()-.5)*30,vy:-15,l:.4});
   if(p.music&&Math.random()<.06)parts.push({k:'n',x:ox+12,y:oy+12,vx:(Math.random()-.5)*16,vy:-12,l:1.6})}
 function sky(){const h=hour();return h<5||h>=20.5?'#1c2456':h<7?'#f3a77e':h<18?'#8fd3ff':'#ef8466'}
-function dark(){const h=hour(),m=scene=='home'&&S.powerOff?.55:.38;return h>=7&&h<18?0:h>=18&&h<21?(h-18)/3*m:h>=21||h<5?m:(7-h)/2*m}
+function dark(){const h=hour(),m=scene=='club'?.2:scene=='home'&&S.powerOff?.55:.38;return h>=7&&h<18?0:h>=18&&h<21?(h-18)/3*m:h>=21||h<5?m:(7-h)/2*m}
 
 /* ---------- background ---------- */
 const PAPER={f:'#86aed1',b:'#a4dccd',c:'#eaa985',t:'#efd47c',g:'#a9b4bd',e:'#d7dde2',n:'#f0d9a8',m:'#c9b8d8',x:'#c8b088',l:'#ece6da',r:'#bfe3ea',q:'#d8d2c4'};
@@ -34,6 +34,9 @@ function drawBG(){G=BG;
     else if(ch=='l'){P(X,Y,16,16,'#e6e1d8');P(X,Y,16,1,'#d6d0c5');P(X,Y,1,16,'#d6d0c5');P(X+(h*3)%12+2,Y+(h*5)%12+2,4,1,'#d9d3c9')}
     else if(ch=='r'){const C=['#e3f2f4','#c7e2e7'];for(let i=0;i<2;i++)for(let j=0;j<2;j++)P(X+i*8,Y+j*8,8,8,C[(x*2+i+y*2+j)%2])}
     else if(ch=='q'){P(X,Y,16,16,'#c9c2b5');P(X+(h*3)%14,Y+(h*7)%14,1,1,'#b5ad9f');P(X+(h*5)%14,Y+(h*2)%14,1,1,'#d8d2c6')}
+    else if(ch=='u'){P(X,Y,16,16,'#6b4a7a');if((x+y)%2)P(X+7,Y+7,2,2,'#7d5b8c')}
+    else if(ch=='h'){P(X,Y,16,16,'#7a4a2e');for(let i=0;i<4;i++){P(X,Y+i*4+3,16,1,'#5e3520');P(X+((x*5+y*3+i*7)%14)+1,Y+i*4,1,3,'#5e3520')}}
+    else if(ch=='j'){const C=['#2e2433','#3a2e40'];for(let i=0;i<2;i++)for(let j=0;j<2;j++)P(X+i*8,Y+j*8,8,8,C[(x*2+i+y*2+j)%2])}
     else if(ch=='k'){P(X,Y,16,16,'#55555f');P(X+(h*3)%14,Y+(h*7)%14,1,1,'#4a4a53')}
     else if(ch=='R'){P(X,Y,16,16,'#4b4b55');P(X,Y,16,1,'#3e3e47');if(x%2==0)P(X+3,Y+8,10,2,'#e8c547');continue}
     if(ch=='W'){const pp=PAPER[MAP[y+1]&&MAP[y+1][x]];P(X,Y,16,16,'#3b2a42');P(X,Y,16,1,'#56405e');
@@ -43,7 +46,7 @@ function drawBG(){G=BG;
     else if(ch=='b'||ch=='t'){const C=ch=='b'?['#e8f1f4','#bcd9e3']:['#f1e8d6','#cf6a52'];for(let i=0;i<2;i++)for(let j=0;j<2;j++)P(X+i*8,Y+j*8,8,8,C[(x*2+i+y*2+j)%2])}
     else if(ch=='.'){P(X,Y,16,16,'#a0703f');P(X,Y+7,16,1,'#8a5d34')}
     if(MAP[y-1]&&MAP[y-1][x]=='W')P(X,Y,16,2,'rgba(0,0,0,.18)');if(MAP[y][x-1]=='W')P(X,Y,2,16,'rgba(0,0,0,.12)')}
-  if(MAP!==HOME_MAP){officeDecor();G=X0;return}
+  if(MAP!==HOME_MAP){if(MAP===CLUB_MAP)clubDecor();else officeDecor();G=X0;return}
   P(146,98,60,44,'#efc25a');P(148,100,56,40,'#b5577a');P(152,104,48,32,'#c76a8c');P(172,116,8,8,'#efc25a');P(174,118,4,4,'#b5577a');
   P(66,66,28,12,'#d9a441');P(68,68,24,8,'#e8bf62');
   P(50,150,13,8,'#e58fb0');P(51,151,11,6,'#f0a8c4');
@@ -63,8 +66,8 @@ function draw(){G=X0;const cx=Math.round(cam.x),cy=Math.round(cam.y),world=()=>X
   objs.filter(o=>o.flat).forEach(o=>o.draw(o));
   const list=objs.filter(o=>!o.flat).map(o=>[(o.y+o.h)*T,()=>o.draw(o)]),p=guy.pose;
   if(!['out','arrive','cut','dgame'].includes(mode)&&!(p&&p.hide)){const at=p&&p.at||[guy.x,guy.y];list.push([at[1]+(p&&p.over?40:0)+.5,()=>drawGuy(at[0],at[1],p?p.face:guy.dir,p?(p.pose||'stand'):'stand',p?0:guy.fr,p&&p.guitar)])}
-  if(scene=='office')npcs.forEach(n=>{if(n.present){const at=n.pose&&n.pose.at||[n.x,n.y];list.push([at[1]+(n.pose&&n.pose.over?40:0)+.4,()=>drawNPC(n)])}});
-  list.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());if(scene=='office')officeOverlay();
+  if(scene!='home')npcs.forEach(n=>{if(n.present){const at=n.pose&&n.pose.at||[n.x,n.y];list.push([at[1]+(n.pose&&n.pose.over?40:0)+.4,()=>drawNPC(n)])}});
+  list.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());if(scene!='home')officeOverlay();if(scene=='club')clubOverlay();
   for(const q of parts){if(q.k=='z'){P(q.x,q.y,3,1,'#fff');P(q.x+1,q.y+1,1,1,'#fff');P(q.x,q.y+2,3,1,'#fff')}else if(q.k=='w')P(q.x,q.y,1,2,'#7fc8f0');else if(q.k=='k')P(q.x,q.y,1,1,'#ffb84a');else if(q.k=='g')P(q.x,q.y,3,3,`rgba(130,130,130,${Math.min(.6,q.l*.4)})`);else if(q.k=='n'){P(q.x,q.y,2,2,'#ffd23f');P(q.x+1,q.y-3,1,3,'#ffd23f')}else P(q.x,q.y,q.k=='p'?3:2,q.k=='p'?3:2,`rgba(255,255,255,${Math.min(1,q.l*.7)})`)}
   if(mark){const r=mark.l>.3?5:3;P(mark.x-r,mark.y-1,r*2,2,'#ffd23f');P(mark.x-1,mark.y-r/2-1,2,r+2,'#ffd23f')}
   X0.setTransform(1,0,0,1,0,0);const d=dark();if(d){X0.fillStyle=`rgba(20,12,50,${d})`;X0.fillRect(0,0,320,192)}
