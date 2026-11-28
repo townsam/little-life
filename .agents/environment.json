@@ -1,0 +1,3 @@
+{
+  "install": "python3 --version && (! command -v node >/dev/null 2>&1 || find js -name '*.js' -print0 | xargs -0 -n1 node --check)"
+}
