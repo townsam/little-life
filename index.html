@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header><h1>Little Life</h1><p>One guy, one house, a whole lot of needs.</p></header>
+<main class="wrap">
+  <div class="console">
+    <div class="screen" id="screen">
+      <canvas id="c" width="320" height="192" aria-label="The house. Click furniture to use it, or the floor to walk."></canvas>
+      <div class="menu" id="menu" hidden role="menu"></div>
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+      <button class="btn followbtn" id="follow" hidden>Follow Leo</button>
+    </div>
+    <div class="deck"><span><span class="led"></span>Click the ground to walk · click things to use them · drag or arrow keys to look around</span><span class="grill"><i></i><i></i><i></i><i></i></span></div>
+  </div>
+  <aside class="hud">
+    <section class="card">
+      <div class="row between"><input id="name" aria-label="Name" maxlength="12"><span id="mood" class="mood"></span></div>
+      <div class="clock"><span id="clock"></span><span class="money" id="money"></span></div>
+      <div class="row" id="speeds"></div>
+    </section>
+    <section class="card"><h2>Needs</h2><div id="needs"></div></section>
+    <section class="card" id="today" hidden><h2>Today at Gridline</h2><ol id="todo" class="todo"></ol></section>
+    <section class="card"><h2>Coworkers</h2><div id="people"></div></section>
+    <section class="card"><h2>Doing</h2><ol id="queue"></ol><p class="sub" id="info"></p>
+      <div class="row between"><label class="tog"><input type="checkbox" id="free"> Free will</label><button class="btn" id="reset">New game</button></div>
+    </section>
+  </aside>
+</main>
+<div class="work" id="pop" hidden role="dialog" aria-modal="true" aria-label="Game window"><div class="desk" id="popin"></div></div>
+<script src="js/core.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/home/furniture.js"></script>
+<script src="js/home/actions.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/office/jobs.js"></script>
+<script src="js/office/art.js"></script>
+<script src="js/office/objects.js"></script>
+<script src="js/office/npcs.js"></script>
+<script src="js/office/actions.js"></script>
+<script src="js/office/workday.js"></script>
+<script src="js/minigames/driving.js"></script>
+<script src="js/minigames/workstation.js"></script>
+<script src="js/office/popups.js"></script>
+<script src="js/office/sidepanel.js"></script>
+<script src="js/main.js"></script>
+</body></html>
