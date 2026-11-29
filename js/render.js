@@ -75,4 +75,5 @@ function draw(){G=X0;const cx=Math.round(cam.x),cy=Math.round(cam.y),world=()=>X
   world();if(d>.05){X0.globalCompositeOperation='lighter';for(const o of objs)if(o.lamp){const x=o.x*T+8,y=o.y*T-10,g=X0.createRadialGradient(x,y+14,2,x,y+14,44);g.addColorStop(0,`rgba(255,214,130,${d*.7})`);g.addColorStop(1,'rgba(255,214,130,0)');X0.fillStyle=g;X0.fillRect(x-44,y-30,88,88)}X0.globalCompositeOperation='source-over'}
   if(p&&p.tv){X0.globalCompositeOperation='lighter';X0.fillStyle='rgba(70,110,200,.10)';X0.fillRect(156,12,44,60);X0.globalCompositeOperation='source-over'}
   if(mode=='play'&&!(p&&p.sleep)){const k=NEEDS.map(x=>x.k).sort((a,b)=>S.need[a]-S.need[b])[0];if(S.need[k]<25)bubble(HEAD[0]+6,HEAD[1]-16,k)}
+  drawGoal();
   X0.setTransform(1,0,0,1,0,0)}

@@ -20,6 +20,7 @@ python3 -m http.server 8000
 - **Space** pauses, and **1 / 2 / 3** set the speed.
 - Actions queue up under **Doing** in the side panel. Press **×** to cancel one, or click Leo to cancel everything.
 - **Free will** lets Leo look after himself when you're not giving orders.
+- A **Next:** banner and a bouncing yellow arrow show where to go for the current task (punching in, the printout, the standup, the stage, your car…). An arrow at the screen edge points the way when it's off-camera, and clicking the banner pans there. Turn it off with **Hints**.
 - **Sound** and **Music** buttons in the side panel turn effects and the soundtrack on or off. All audio is generated live in the browser; there are no audio files.
 
 Leo has six needs: hunger, energy, fun, hygiene, bladder and social. Money comes from the job (find one on the bedroom computer). Groceries, seeds, vending snacks and desk decorations cost money.
@@ -62,6 +63,7 @@ js/home/friends.js       inviting friends over and doing things together
 js/club/club.js          The Rusty Anchor: map, band and crowd, gig-night timeline, club actions
 js/minigames/rhythm.js   rhythm game and Web Audio chiptune engine
 js/sound.js              sound effects and the background music themes
+js/objectives.js         the "Next:" hint, the objective arrow and the Hints toggle
 js/minigames/driving.js      commute driving game
 js/minigames/workstation.js  GridWorks (spreadsheet + formula engine) and Scribe (typing)
 js/main.js               starts the game loop
