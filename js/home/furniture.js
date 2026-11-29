@@ -129,7 +129,7 @@ const HOME_OBJS=[
  {id:'shelf',n:'Bookshelf',x:8,y:1,w:1,h:1,st:[8,2],tall:1,draw:drawShelf,menu:()=>[['Read a book',acts.read]]},
  {id:'tv',n:'TV',x:10,y:1,w:2,h:1,st:[11,5],tall:1,draw:drawTV,menu:()=>[pw(['Watch TV',acts.tv])]},
  {id:'plant',n:'Plant',x:13,y:1,w:1,h:1,st:[13,2],draw:drawPlant,menu:o=>[['Water the plant',()=>acts.water(o)]]},
- {id:'couch',n:'Couch',x:10,y:4,w:3,h:1,st:[11,5],draw:drawCouch,menu:()=>[pw(['Watch TV',acts.tv]),['Read a book',acts.read],['Nap on the couch',acts.couchNap]]},
+ {id:'couch',n:'Couch',x:10,y:4,w:3,h:1,st:[11,3],draw:drawCouch,menu:()=>[pw(['Watch TV',acts.tv]),['Read a book',acts.read],['Nap on the couch',acts.couchNap]]},
  {id:'plant2',n:'Plant',x:8,y:10,w:1,h:1,st:[9,10],face:'left',draw:drawPlant,menu:o=>[['Water the plant',()=>acts.water(o)]]},
  {id:'guitar',n:'Guitar',x:13,y:10,w:1,h:1,st:[12,10],draw:drawGuitar,menu:()=>[['Play guitar',acts.guitar]]},
  {id:'stove',n:'Stove',x:15,y:1,w:1,h:1,st:[15,2],tall:1,draw:drawStove,menu:()=>[pw(buy('Cook a meal',10,acts.meal))]},

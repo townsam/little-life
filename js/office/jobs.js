@@ -38,9 +38,10 @@ function startDrive(game){if(visitors().length){toast('Your friends head home to
 function workChecks(before){
   if(scene!='home'||!S.job||!workday()||S.worked===S.day)return;
   const J=JOB(),p=guy.pose,music=jobKind()=='music';
-  if(before<J.start-60&&S.min>=J.start-60)toast(music?`Call time at the club is ${fmtTime(J.start)}. Head out soon.`:`Work starts at ${fmtTime(J.start)}. Head to the car by ${fmtTime(J.start-15)}.`);
+  if(before<J.start-75&&S.min>=J.start-75)toast(music?`Call time at the club is ${fmtTime(J.start)}. Head out soon.`:`Work starts at ${fmtTime(J.start)}. Head to the car by ${fmtTime(J.start-15)}.`);
   if(p&&p.sleep&&p.o&&p.o.id=='bed'&&S.min>=J.start-90&&S.min<J.close){p.dur=0;sfx('alarm');toast('Beep beep! The alarm goes off.')}
-  if(S.free&&S.min>=J.start-30&&S.min<J.start+15&&queue.every(a=>a.auto)&&!(p&&p.sleep)){cancelAll();const a=acts.work(false);a.auto=1;queue.push(a);toast(`${S.name} is heading ${music?'to the gig':'to work'}.`)}
+  // Free will sends him once per day. Re-queuing every tick used to reset his walk until the window closed.
+  if(S.free&&S.commuteDay!==S.day&&S.min>=J.start-60&&S.min<J.start+15&&!(queue[0]&&queue[0].label=='Passed out')){const busy=queue.some(a=>!a.auto);S.commuteDay=S.day;cancelAll();const a=acts.work(false);a.auto=1;queue.push(a);toast(`${S.name} is heading ${music?'to the gig':'to work'}.`+(busy?' He dropped what he was doing.':''))}
   if(S.min>=J.miss){S.worked=S.day;S.job.perf=clamp(S.job.perf-(music?15:10));toast(music?`${S.name} no-showed the gig. Dee is not happy.`:`${S.name} missed work. Performance dropped.`);if(S.job.perf<=0){S.job=null;toast(`${J.place} let him go.`)}}}
 
 /* ---- scenes ---- */
@@ -50,8 +51,8 @@ const OFF_MAP=(()=>{const row=f=>{let s='';for(let x=0;x<36;x++)s+=f(x);return s
   for(let y=8;y<=14;y++)r.push('W'+'e'.repeat(34)+'W');
   r.push(row(x=>x>=15&&x<=20?'e':'W'));
   for(let y=16;y<=19;y++)r.push(row(x=>x==0||x==35?'W':x==11||x==24?(y==17?'.':'W'):x<11?'q':x<24?'l':'r'));
-  r.push(row(x=>x==17||x==18?'.':'W'));r.push('s'.repeat(36));r.push('k'.repeat(36));r.push('k'.repeat(36));r.push('R'.repeat(36));return r})();
-const SC={home:{map:HOME_MAP,objs:HOME_OBJS,w:32,h:22,wins:HOME_WINS},office:{map:OFF_MAP,objs:[],w:36,h:25,wins:[[6,0],[12,0],[20,0],[21,0],[27,0],[31,0]]}};
+  r.push(row(x=>x==17||x==18?'.':'W'));r.push('s'.repeat(36));r.push('k'.repeat(36));r.push('k'.repeat(36));r.push('R'.repeat(36));r.push('R'.repeat(36));return r})();
+const SC={home:{map:HOME_MAP,objs:HOME_OBJS,w:32,h:23,wins:HOME_WINS},office:{map:OFF_MAP,objs:[],w:36,h:26,wins:[[6,0],[12,0],[20,0],[21,0],[27,0],[31,0]]}};
 function setScene(n){scene=n;const s=SC[n];MAP=s.map;objs=s.objs;WW=s.w;WH=s.h;WINS=s.wins;rebuild();
   if(!s.bg){s.bg=mkBG(s.w,s.h);bg=s.bg;BG=bg.getContext('2d');drawBG()}bg=s.bg;BG=bg.getContext('2d')}
 function officeDecor(){

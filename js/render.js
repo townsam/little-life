@@ -38,7 +38,7 @@ function drawBG(){G=BG;
     else if(ch=='h'){P(X,Y,16,16,'#7a4a2e');for(let i=0;i<4;i++){P(X,Y+i*4+3,16,1,'#5e3520');P(X+((x*5+y*3+i*7)%14)+1,Y+i*4,1,3,'#5e3520')}}
     else if(ch=='j'){const C=['#2e2433','#3a2e40'];for(let i=0;i<2;i++)for(let j=0;j<2;j++)P(X+i*8,Y+j*8,8,8,C[(x*2+i+y*2+j)%2])}
     else if(ch=='k'){P(X,Y,16,16,'#55555f');P(X+(h*3)%14,Y+(h*7)%14,1,1,'#4a4a53')}
-    else if(ch=='R'){P(X,Y,16,16,'#4b4b55');P(X,Y,16,1,'#3e3e47');if(x%2==0)P(X+3,Y+8,10,2,'#e8c547');continue}
+    else if(ch=='R'){const top=!MAP[y-1]||MAP[y-1][x]!='R',two=MAP[y+1]&&MAP[y+1][x]=='R';P(X,Y,16,16,'#4b4b55');if(top)P(X,Y,16,1,'#3e3e47');if(two&&x%2==0)P(X+3,Y+15,10,2,'#e8c547');else if(!two&&top&&x%2==0)P(X+3,Y+8,10,2,'#e8c547');continue}
     if(ch=='W'){const pp=PAPER[MAP[y+1]&&MAP[y+1][x]];P(X,Y,16,16,'#3b2a42');P(X,Y,16,1,'#56405e');
       if(pp){P(X,Y+6,16,10,pp);for(let i=2;i<16;i+=4)P(X+i,Y+6,1,8,'rgba(0,0,0,.07)');P(X,Y+6,16,1,'rgba(0,0,0,.25)');P(X,Y+13,16,3,'#6a4530');P(X,Y+13,16,1,'#8a5d40')}continue}
     if(ch=='f'){P(X,Y,16,16,'#b9804d');for(let i=0;i<4;i++){P(X,Y+i*4+3,16,1,'#9c6638');P(X+((x*5+y*3+i*7)%14)+1,Y+i*4,1,3,'#9c6638')}}
@@ -57,7 +57,7 @@ function drawBG(){G=BG;
   for(const [fx,fy] of [[2,12],[3,12],[4,12],[9,12],[12,12],[13,12],[16,12],[17,12]])for(let i=0;i<3;i++)P(fx*T+2+i*5,fy*T+4+(i%2)*5,2,2,['#ffd23f','#e85a8a','#fff'][(fx+i)%3]);
   P(31,222,51,1,'#6b4226');P(31,222,1,52,'#6b4226');P(81,222,1,52,'#6b4226');P(31,273,51,1,'#6b4226');
   G=X0}
-const HOME_WINS=[[2,0],[12,0],[5,6],[22,0]];let WINS=HOME_WINS;
+const HOME_WINS=[[2,0],[12,0],[22,0]];let WINS=HOME_WINS;
 function drawWindow(tx,ty){const X=tx*T,Y=ty*T+7,s=sky();P(X+2,Y,12,6,'#f4ead8');P(X+3,Y+1,10,4,s);P(X+8,Y+1,1,4,'#f4ead8');if(s=='#1c2456'){P(X+5,Y+2,1,1,'#fff');P(X+11,Y+1,1,1,'#fff')}else P(X+4,Y+1,2,1,'rgba(255,255,255,.6)')}
 function bubble(x,y,k){P(x-1,y,13,11,'#1a0d20');P(x,y-1,11,13,'#1a0d20');P(x,y+1,11,9,'#fff');P(x+1,y,9,11,'#fff');P(x-2,y+13,2,2,'#fff');P(x-4,y+16,1,1,'#fff');icon(k,x+2,y+2,X0)}
 

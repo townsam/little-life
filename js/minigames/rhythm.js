@@ -16,7 +16,7 @@ function noise(t,d,v,hp){const a=audio();if(!a||(rg&&rg.mute))return;if(!noiseBu
 const midiF=m=>440*2**((m-69)/12);
 function noteMidi(sg,deg){const sc=sg.minor?[0,3,5,7,10]:[0,2,4,7,9];return sg.root+24+sc[deg%5]+12*Math.floor(deg/5)}
 function schedule(){const sg=rg.song,spb=60/sg.bpm,prog=sg.minor?[0,8,3,10]:[0,7,9,5];
-  while(rg.nextHalf<=sg.beats+2&&rg.t0+rg.nextHalf*spb/2<rgClock()+.25){const hb=rg.nextHalf,t=rg.t0+hb*spb/2,beat=hb/2;
+  while(rg.nextHalf<=(sg.beats+2)*2&&rg.t0+rg.nextHalf*spb/2<rgClock()+.25){const hb=rg.nextHalf,t=rg.t0+hb*spb/2,beat=hb/2;
     if(beat<0){if(hb%2==0)tone(beat==-1?1320:880,t,.06,'square',.05)}
     else if(beat<sg.beats){const inBar=beat%4;if(hb%2==0){if(inBar==0||inBar==2)tone(60,t,.18,'sine',.25);else noise(t,.12,.12,1200);tone(midiF(sg.root+prog[Math.floor(beat/4)%4]),t,spb*.9,'triangle',.07)}noise(t,.03,.04,7000)}
     rg.nextHalf++}}

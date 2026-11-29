@@ -3,8 +3,8 @@ const CLUB_MAP=(()=>{const W=30,row=f=>{let s='';for(let x=0;x<W;x++)s+=f(x);ret
   for(let y=1;y<=4;y++)r.push(row(x=>x==0||x==29?'W':x<=6?'u':x==7?(y==2?'.':'W'):x<=21?'h':x==22?'W':'r'));
   r.push(row(x=>x==3||x==25?'.':(x<=7||x>=22)?'W':'j'));
   for(let y=6;y<=14;y++)r.push(row(x=>x==0||x==29?'W':'j'));
-  r.push(row(x=>x==14||x==15?'.':'W'));r.push('s'.repeat(W));r.push('k'.repeat(W));r.push('k'.repeat(W));r.push('R'.repeat(W));return r})();
-SC.club={map:CLUB_MAP,objs:[],w:30,h:20,wins:[]};
+  r.push(row(x=>x==14||x==15?'.':'W'));r.push('s'.repeat(W));r.push('k'.repeat(W));r.push('k'.repeat(W));r.push('R'.repeat(W));r.push('R'.repeat(W));return r})();
+SC.club={map:CLUB_MAP,objs:[],w:30,h:21,wins:[]};
 Object.assign(PAPER,{u:'#4a3358',h:'#2a1a2e',j:'#3a2840'});
 
 function clubDecor(){
