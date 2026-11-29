@@ -1,11 +1,11 @@
 // Constants, world map, game state and saving.
 const cv=document.getElementById('c'),X0=cv.getContext('2d');
-const T=16;let WW=32,WH=22;
-const mkBG=(w,h)=>{const c=document.createElement('canvas');c.width=w*T;c.height=h*T;return c};let bg=mkBG(32,22),BG=bg.getContext('2d');
+const T=16;let WW=32,WH=23;
+const mkBG=(w,h)=>{const c=document.createElement('canvas');c.width=w*T;c.height=h*T;return c};let bg=mkBG(32,23),BG=bg.getContext('2d');
 let G=X0;
 const P=(x,y,w,h,c)=>{G.fillStyle=c;G.fillRect(Math.round(x),Math.round(y),w,h)};
 const YARD="F"+"y".repeat(10)+"p"+"y".repeat(9)+"ddddd"+"yyyyy"+"F";
-const HOME_MAP=["WWWWWWWWWWWWWWWWWWWW"+"WWWWWWWW"+"FFFF","WffffffWccccccWttttW"+"gggggggW"+"yyyF","WffffffWccccccWttttW"+"gggggggW"+"yyyF","WffffffWccccccWttttW"+"gggggggW"+"yyyF","Wffffff.cccccc.ttttW"+"gggggggW"+"yyyF","WffffffWccccccWtttt."+"gggggggW"+"yyyF","WWW.WWWWccccccWttttW"+"gggggggW"+"yyyF","WbbbbbbWccccccWttttW"+"gggggggW"+"yyyF","Wbbbbbb.ccccccWttttW"+"gggggggW"+"yyyF","WbbbbbbWccccccWttttW"+"WoooooWW"+"yyyF","WbbbbbbWcccccc.ttttW"+"ydddddyy"+"yyyF","WWWWWWWWWWW.WWWWWWWW"+"ydddddyy"+"yyyF",YARD,YARD,YARD,YARD,YARD,YARD,YARD,YARD,"s".repeat(32),"R".repeat(32)];
+const HOME_MAP=["WWWWWWWWWWWWWWWWWWWW"+"WWWWWWWW"+"FFFF","WffffffWccccccWttttW"+"gggggggW"+"yyyF","WffffffWccccccWttttW"+"gggggggW"+"yyyF","WffffffWccccccWttttW"+"gggggggW"+"yyyF","Wffffff.cccccc.ttttW"+"gggggggW"+"yyyF","WffffffWccccccWtttt."+"gggggggW"+"yyyF","WWW.WWWWccccccWttttW"+"gggggggW"+"yyyF","WbbbbbbWccccccWttttW"+"gggggggW"+"yyyF","Wbbbbbb.ccccccWttttW"+"gggggggW"+"yyyF","WbbbbbbWccccccWttttW"+"WoooooWW"+"yyyF","WbbbbbbWcccccc.ttttW"+"ydddddyy"+"yyyF","WWWWWWWWWWW.WWWWWWWW"+"ydddddyy"+"yyyF",YARD,YARD,YARD,YARD,YARD,YARD,YARD,YARD,"s".repeat(32),"R".repeat(32),"R".repeat(32)];
 let MAP=HOME_MAP;
 const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
 const cam={x:0,y:0,follow:true};

@@ -33,7 +33,7 @@ function companion(n,x,y,pose){return{t:'fn',f:()=>{if(!n.present||n.state=='lea
 const release=n=>()=>{if(n.present&&n.state!='leaving'){n.state='idle';n.until=S.min+5}};
 const together=(a,n,fun)=>{const last=a.steps.filter(s=>s.t=='use').pop();if(last){last.fx=Object.assign({},last.fx,{social:1.4});const e=last.end;last.end=()=>{e&&e();n.fun+=fun;release(n)()}}a.npc=n;return a};
 const friendActs={
- tv:n=>{const c=O('couch'),a=acts.tv();a.label='Watch TV with '+n.name;a.steps.unshift(companion(n,10,5,{kind:'sitUp',face:'up',at:[10*T+6,4*T+8]}));return together(a,n,30)},
+ tv:n=>{const c=O('couch'),a=acts.tv();a.label='Watch TV with '+n.name;a.steps.unshift(companion(n,10,3,{kind:'sitUp',face:'up',at:[10*T+6,4*T+8]}));return together(a,n,30)},
  dinner:n=>{const a=acts.meal();a.label='Dinner with '+n.name;const eat=a.steps.filter(s=>s.t=='use').pop();a.steps.splice(a.steps.indexOf(eat)-1,0,companion(n,17,7,{kind:'sitUp',face:'up',at:[17*T+8,7*T+8]}));
    const f=a.steps.find(s=>s.t=='use');const fe=f.end;f.end=()=>{fe&&fe();S.money-=4};return together(a,n,40)},
  cookout:n=>{const a=acts.grill();a.label='Cookout with '+n.name;const eat=a.steps.filter(s=>s.t=='use').pop();a.steps.splice(a.steps.indexOf(eat)-1,0,companion(n,17,16,{kind:'sitUp',face:'up',at:[17*T+12,16*T+1]}));
