@@ -37,7 +37,7 @@ acts.jobhunt=kind=>{const d=O('desk');return A('Apply for a job',[go(d),use(d,{p
 acts.vchat=()=>{const d=O('desk');return A('Video chat with a friend',[go(d),use(d,{pose:'sitUp',dur:30,fx:{social:1.6,fun:.4},until:()=>S.need.social>=100})])};
 acts.social=()=>{const d=O('desk');return A('Browse social media',[go(d),use(d,{pose:'sitUp',dur:20,fx:{social:.6,fun:.3}})])};
 acts.pack=()=>{const f=O('fridge');return A('Pack a lunch',[go(f),use(f,{open:1,dur:3,end:()=>{if(S.left>0){S.left--;S.lunch=1;toast('Lunch packed for work.')}}})])};
-function startDrive(game){if(visitors().length){toast('Your friends head home too.');for(const n of visitors())S.rel[n.id]=clamp((S.rel[n.id]||0)+3)}pendingVisits=[];sfx('engine');queue=[];guy.pose=null;guy.carry=null;guy.path=[];hideMenu();mode='out';drive={phase:'down',dy:0,hx:0,hy:0,v:0,leave:S.min,game,cx:22*T+16,cy:72}}
+function startDrive(game,dest='work'){tripTo=dest;tripMins=null;if(visitors().length){toast('Your friends head home too.');for(const n of visitors())S.rel[n.id]=clamp((S.rel[n.id]||0)+3)}pendingVisits=[];sfx('engine');queue=[];guy.pose=null;guy.carry=null;guy.path=[];hideMenu();mode='out';drive={phase:'down',dy:0,hx:0,hy:0,v:0,leave:S.min,game,cx:22*T+16,cy:72}}
 function workChecks(before){
   if(scene!='home'||!S.job||!workday()||S.worked===S.day)return;
   const J=JOB(),p=guy.pose,music=jobKind()=='music';

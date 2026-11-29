@@ -47,18 +47,18 @@ function arriveOffice(late){setScene('office');S.worked=S.day;S.shiftOpen=S.day;
   if(day.cake)toast(`Psst: it’s ${npc(day.cakeFor).name}’s birthday today.`);if(day.pizza)toast('It’s Friday. Pizza at lunch!')}
 const PARK={office:{px:6*T,py:22*T,street:24*T,gx:9*T+8,gy:22*T+12},club:{px:6*T,py:17*T,street:19*T,gx:9*T+8,gy:17*T+12}};
 const arriveWork=late=>jobKind()=='music'?arriveClub(late):jobKind()=='chef'?arriveDiner(late):arriveOffice(late);
-function startLeave(game){sfx('engine');const k=PARK[scene];mode='out';drive=Object.assign({phase:'leave1',hx:k.px,hy:k.py,v:30,game,cx:k.px+24,cy:k.py+16},k)}
-function finishHome(late){S.shiftOpen=0;applyDecay(commute()+late);S.min+=commute()+late;if(UP('car'))S.need.fun=clamp(S.need.fun+5);setScene('home');day=null;npcs=[];mode='play';drive={phase:null};
+function startLeave(game,dest='home'){const pl=placeAt(scene);tripTo=dest;tripMins=pl?pl.mins:null;sfx('engine');const k=PARK[scene];mode='out';drive=Object.assign({phase:'leave1',hx:k.px,hy:k.py,v:30,game,cx:k.px+24,cy:k.py+16},k)}
+function finishHome(late){const m=(tripMins??commute())+late;tripMins=null;S.shiftOpen=0;applyDecay(m);S.min+=m;if(UP('car'))S.need.fun=clamp(S.need.fun+5);setScene('home');day=null;npcs=[];mode='play';drive={phase:null};
   queue=[];guy.pose=null;guy.carry=null;guy.path=[];guy.x=21*T+8;guy.y=4*T+12;guy.dir='right';cam.follow=true;const [cx,cy]=camTarget();cam.x=cx;cam.y=cy;toast(`${S.name} is home.`)}
 function updateDrive(dt){
   if(mode=='out'||mode=='arrive'){const d=drive;
     if(d.phase=='down'){d.dy+=70*dt;d.cx=22*T+16;d.cy=48+d.dy+24;if(48+d.dy>=21*T-8){d.phase='right';d.hx=21*T+8;d.hy=21*T;d.v=50}}
     else if(d.phase=='right'){d.v+=160*dt;d.hx+=d.v*dt;d.cx=Math.min(d.hx+24,WW*T-160);d.cy=d.hy+16;if(d.hx>WW*T+30){d.phase=null;d.game?startDG('to'):(mode='cut',cut={t:0,dir:'to'})}}
     else if(d.phase=='arrive1'){d.v=Math.max(40,d.v-50*dt);d.hx+=d.v*dt;d.cx=d.hx+24;d.cy=d.hy;if(d.hx>=d.px){d.hx=d.px;d.phase='arrive2'}}
-    else if(d.phase=='arrive2'){d.hy-=30*dt;d.cy=d.hy+16;if(d.hy<=d.py){d.phase=null;mode='play';guy.x=d.gx;guy.y=d.gy;guy.dir='right';if(scene=='club'){clubArrived();return}if(scene=='diner'){dinerArrived();return}const a=oacts.punch();a.auto=1;queue.push(a);toast('Welcome to Gridline Corp. Punch in at the time clock in the lobby.')}}
+    else if(d.phase=='arrive2'){d.hy-=30*dt;d.cy=d.hy+16;if(d.hy<=d.py){d.phase=null;mode='play';guy.x=d.gx;guy.y=d.gy;guy.dir='right';const pl=placeAt(scene);if(pl){pl.arrived();return}if(scene=='club'){clubArrived();return}if(scene=='diner'){dinerArrived();return}const a=oacts.punch();a.auto=1;queue.push(a);toast('Welcome to Gridline Corp. Punch in at the time clock in the lobby.')}}
     else if(d.phase=='leave1'){d.hy+=30*dt;d.cy=d.hy+16;if(d.hy>=d.street){d.phase='leave2'}}
-    else if(d.phase=='leave2'){d.v+=150*dt;d.hx+=d.v*dt;d.cx=Math.min(d.hx+24,WW*T-160);if(d.hx>WW*T+30){d.phase=null;d.game?startDG('home'):(mode='cut',cut={t:0,dir:'home'})}}}
-  else if(mode=='cut'){cut.t+=dt;if(cut.t>=3.2){if(cut.dir=='to')arriveWork(0);else finishHome(0)}}
+    else if(d.phase=='leave2'){d.v+=150*dt;d.hx+=d.v*dt;d.cx=Math.min(d.hx+24,WW*T-160);if(d.hx>WW*T+30){d.phase=null;const h=tripTo=='home';d.game?startDG(h?'home':'to'):(mode='cut',cut={t:0,dir:h?'home':'to'})}}}
+  else if(mode=='cut'){cut.t+=dt;if(cut.t>=3.2){if(cut.dir=='to')arriveAt(0);else finishHome(0)}}
   else if(mode=='dgame')updateDG(dt)}
 function drawCut(){const t=cut.t,home=cut.dir=='home',d=dark();G=X0;X0.setTransform(1,0,0,1,0,0);
   P(0,0,320,192,sky());P(0,96,320,44,'rgba(255,255,255,.12)');
@@ -76,4 +76,4 @@ function drawCut(){const t=cut.t,home=cut.dir=='home',d=dark();G=X0;X0.setTransf
   P(cx+60,cy+8,4,3,'#fff7c0');P(cx,cy+8,3,3,'#ff7a6a');P(cx+30,cy+11,6,1,'#a93029');
   for(const wx of [cx+8,cx+44]){P(wx,cy+15,12,12,'#222');P(wx+4,cy+19,4,4,'#aaa')}
   if(d){X0.fillStyle=`rgba(20,12,50,${d})`;X0.fillRect(0,0,320,192)}
-  X0.fillStyle='#fff';X0.font='8px "Press Start 2P", monospace';X0.textAlign='center';X0.fillText(home?'Heading home…':`Off to ${JOB().place}…`,160,20);X0.textAlign='left'}
+  X0.fillStyle='#fff';X0.font='8px "Press Start 2P", monospace';X0.textAlign='center';X0.fillText(home?'Heading home…':`Off to ${tripName()}…`,160,20);X0.textAlign='left'}
