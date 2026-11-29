@@ -121,6 +121,14 @@ canvas{touch-action:none;display:block;width:100%;height:auto;aspect-ratio:320/1
 .pitem{background:none;border:0;padding:0;cursor:pointer}.pitem.burnt img{filter:sepia(1) brightness(.5)}
 .rmsg{margin:0;min-height:1.3em;color:var(--acc)}
 @media (max-width:700px){.stations,.kitchen2{grid-template-columns:1fr}.ticket{flex-basis:128px}}
+.townmap{display:grid;grid-template-columns:minmax(0,3fr) minmax(220px,2fr);gap:12px;padding:12px 14px}
+.townmap canvas{width:100%;image-rendering:pixelated;border:3px solid var(--edge);box-shadow:4px 4px 0 var(--edge);cursor:pointer;background:#6fb24a}
+.places{display:grid;gap:6px;align-content:start}
+.place{display:grid;text-align:left;font:inherit;font-size:19px;background:#2c1a33;color:var(--ink);border:2px solid #5d3a6a;padding:5px 9px;cursor:pointer}
+.place small{color:var(--soft);font-size:16px}.place.on{border-color:var(--acc);background:#3e2547}.place[aria-disabled=true]{opacity:.55}
+.place:hover,.place:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.mapgo{display:grid;gap:8px;margin-top:4px}.mapgo p{margin:0}
+@media (max-width:760px){.townmap{grid-template-columns:1fr}}
 .hud{display:grid;gap:16px}
 .card{background:var(--panel);border:3px solid var(--edge);box-shadow:4px 4px 0 var(--edge);padding:14px}
 .card h2{font-family:'Press Start 2P',monospace;font-size:13px;font-weight:400;color:var(--acc);margin:0 0 10px}

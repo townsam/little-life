@@ -30,6 +30,7 @@ function objective(){if(!hintsOn||mode!='play')return null;const t=S.min;
     if(t>=15*60)return at('diner','mycar','Shift’s over. Head to your car.');
     if(day.rushDone&&day.dishPerf<3)return at('diner','dishpit','Wash dishes until the end of your shift (optional).');
     return null}
+  {const pl=placeAt(scene);if(pl)return pl.objective()}
   if(scene=='home'){
     if(S.job&&workday()&&S.worked!==S.day){const J=JOB();if(t>=J.start-75&&t<=J.close)return at('home','car',jobKind()=='music'?'Gig tonight. Take the car to the Rusty Anchor.':jobKind()=='chef'?'Lunch shift today. Take the car to the Sunny Side Diner.':'Time for work. Take the car to Gridline Corp.')}
     if(S.bills&&S.bills.some(b=>b.due<=S.day))return at('home','mailbox',`Bills are due. Pay them at the mailbox ($${billTotal()}).`);
