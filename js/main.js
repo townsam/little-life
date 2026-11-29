@@ -7,7 +7,7 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;now+=dt;
   ambientSfx(dt);musicTick();
   if(cam.follow){const [tx,ty]=camTarget(),k=Math.min(1,dt*6);cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k}
   for(const q of parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt}parts=parts.filter(q=>q.l>0);if(mark&&(mark.l-=dt)<=0)mark=null;
-  if(mode=='cut')drawCut();else if(mode=='dgame')drawDG();else draw();ht+=dt;if(ht>.2){ht=0;hud()}
+  if(mode=='cut')drawCut();else if(mode=='dgame')drawDG();else if(mode=='lift')drawLift();else if(mode=='esc'&&escS&&escS.phase=='slide')drawEscSlide();else draw();ht+=dt;if(ht>.2){ht=0;hud()}
   requestAnimationFrame(frame)}
 {const [tx,ty]=camTarget();cam.x=tx;cam.y=ty}
 hud();requestAnimationFrame(frame);

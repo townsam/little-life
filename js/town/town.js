@@ -3,7 +3,7 @@
    (arrive, arrived, tick, auto, today, objective, npcMenu). Job sites are drawn on the map too. */
 const PLACES={};
 let tripTo='work',tripMins=null;
-const placeAt=sc=>Object.values(PLACES).find(p=>p.scene==sc);
+const placeAt=sc=>Object.values(PLACES).find(p=>p.scene==sc||p.scenes&&p.scenes.includes(sc));
 const tripName=()=>tripTo=='work'?JOB().place:tripTo=='home'?'home':PLACES[tripTo].n;
 const isOpen=(p,t=S.min)=>{const m=((t%1440)+1440)%1440;return m>=p.open&&m<p.close-30};
 const arriveAt=late=>tripTo=='work'?arriveWork(late):PLACES[tripTo].arrive(late);

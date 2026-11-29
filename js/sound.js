@@ -33,9 +33,9 @@ function ambientSfx(dt){if(mode!='play'||!speed)return;sfxT-=dt;if(sfxT>0)return
   else if(p.pc||p.busy){if(Math.random()<.7)sfx('type')}else if(p.guitar&&!p.gig){if(Math.random()<.6)sfx('strum');sfxT=.32}
   else if(p.o&&/arcade/.test(p.o.id)&&Math.random()<.6)sfx('bleep')}
 /* background music: a gentle loop per place */
-const THEMES={home:{bpm:84,root:60,prog:[0,9,5,7],wave:'triangle',v:.022},office:{bpm:96,root:65,prog:[2,7,0,9],wave:'square',v:.012},club:{bpm:100,root:57,prog:[0,0,5,7],wave:'triangle',v:.018},road:{bpm:124,root:62,prog:[0,5,7,5],wave:'square',v:.016},grocery:{bpm:104,root:67,prog:[0,4,5,7],wave:'triangle',v:.014},diner:{bpm:132,root:64,prog:[0,5,0,7],wave:'square',v:.012},rush:{bpm:150,root:64,prog:[0,5,7,7],wave:'square',v:.013}};
+const THEMES={home:{bpm:84,root:60,prog:[0,9,5,7],wave:'triangle',v:.022},office:{bpm:96,root:65,prog:[2,7,0,9],wave:'square',v:.012},club:{bpm:100,root:57,prog:[0,0,5,7],wave:'triangle',v:.018},road:{bpm:124,root:62,prog:[0,5,7,5],wave:'square',v:.016},mall:{bpm:96,root:62,prog:[0,9,2,7],wave:'triangle',v:.016},grocery:{bpm:104,root:67,prog:[0,4,5,7],wave:'triangle',v:.014},diner:{bpm:132,root:64,prog:[0,5,0,7],wave:'square',v:.012},rush:{bpm:150,root:64,prog:[0,5,7,7],wave:'square',v:.013}};
 const MUS={next:0,step:0};
-function musicTick(){if(!SND.music||!sndReady||!actx||mode=='gig'||document.hidden)return;const a=actx,th=THEMES[mode=='cut'||mode=='dgame'?'road':mode=='rush'?'rush':scene]||THEMES.home,eighth=60/th.bpm/2;
+function musicTick(){if(!SND.music||!sndReady||!actx||mode=='gig'||document.hidden)return;const a=actx,th=THEMES[mode=='cut'||mode=='dgame'?'road':mode=='rush'?'rush':scene.startsWith('mall')?'mall':scene]||THEMES.home,eighth=60/th.bpm/2;
   if(MUS.next<a.currentTime-.5)MUS.next=a.currentTime+.05;
   const quiet=scene=='home'&&dark()>.2?.6:1;
   while(MUS.next<a.currentTime+.3){const s=MUS.step,bar=Math.floor(s/8)%4,i=s%8,ch=th.root+th.prog[bar],maj=[0,4,7],minor=[0,3,7],tri=[2,9].includes(th.prog[bar]%12)?minor:maj,t=MUS.next;
