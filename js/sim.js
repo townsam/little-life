@@ -39,7 +39,7 @@ function events(){const n=S.need,p=guy.pose;
   for(const d of NEEDS){const v=n[d.k];if(v<15&&!warned[d.k]){warned[d.k]=1;toast(`${S.name}: “${WARN[d.k]}”`)}if(v>30)warned[d.k]=0}}
 function tick(dt){if(!speed)return;
   const sl=guy.pose&&guy.pose.sleep,gm=dt*2*speed*(sl?4:1);
-  const before=S.min;S.min+=gm;while(S.min>=1440){S.min-=1440;S.day++}
+  testTick();const before=S.min;if(!(testMode&&testFreeze))S.min+=gm;while(S.min>=1440){S.min-=1440;S.day++}
   workChecks(before);billTick();if(scene=='office')officeTick(gm,before,dt*speed);if(scene=='club')clubTick(gm,before,dt*speed);if(scene=='diner')dinerTick(gm,before,dt*speed);{const pl=placeAt(scene);if(pl)pl.tick(gm,before,dt*speed)}if(scene=='home')homeTick(gm,dt*speed);
   if(before<540&&S.min>=540&&!S.mail){S.mail=true;if(scene=='home')toast('The mail just came.')}
   S.shine=Math.max(0,S.shine-.015*gm);

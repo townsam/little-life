@@ -133,6 +133,10 @@ canvas{touch-action:none;display:block;width:100%;height:auto;aspect-ratio:320/1
 .mfl{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;background:#2c1a33;border:2px solid #5d3a6a;padding:6px 8px}
 .mfl>b{font-family:'Press Start 2P',monospace;font-size:14px;color:var(--acc);text-align:center;font-weight:400}
 .mfl strong{display:block;font-weight:400}.mfl small{color:var(--soft);font-size:16px}.mfl.here{border-color:var(--acc);background:#3e2547}
+.testcard{border:3px solid #ff5d9e;align-self:start}.testcard>*+*{margin-top:8px}.testcard .row{justify-content:flex-start}.testcard .row .btn{flex:0 0 auto}.testcard>.btn{display:block;width:100%}.testcard h2{color:#ff5d9e}.testcard p{margin:0}
+.tlab{display:grid;gap:4px}.tlab select{font:inherit;font-size:18px;background:#2c1a33;color:var(--ink);border:2px solid #5d3a6a;padding:4px}
+.row.tgrid{flex-wrap:wrap;gap:6px}
+.testbadge{position:absolute;top:10px;right:10px;z-index:4;background:#ff5d9e;color:#1a0d20;font:8px 'Press Start 2P',monospace;padding:5px 7px;box-shadow:2px 2px 0 var(--edge);pointer-events:none}
 .hud{display:grid;gap:16px}
 .card{background:var(--panel);border:3px solid var(--edge);box-shadow:4px 4px 0 var(--edge);padding:14px}
 .card h2{font-family:'Press Start 2P',monospace;font-size:13px;font-weight:400;color:var(--acc);margin:0 0 10px}
