@@ -1,6 +1,6 @@
 // Start the game: initial scene, autosave and the frame loop.
 setSpeed(1);setScene('home');
-setInterval(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},5000);
+setInterval(()=>{try{localStorage.setItem(KEY,testMode?testSnap.S:JSON.stringify(S))}catch(e){}},5000);
 let last=performance.now(),ht=0;
 function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;now+=dt;
   if(mode=='play'){tick(dt);if(speed)spawn()}else updateDrive(dt);
@@ -14,4 +14,4 @@ hud();requestAnimationFrame(frame);
 toast(`Meet ${S.name}. Click the fridge, bed, TV or wardrobe.`);
 // The office day isn't saved. Closing mid-shift counts as walking out.
 if(S.shiftOpen){S.shiftOpen=0;if(S.job)S.job.perf=clamp(S.job.perf-5);toast(`${S.name} walked out mid-shift last time (performance −5). Finish the workday before closing the game.`)}
-addEventListener('beforeunload',e=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}if(S.shiftOpen){e.preventDefault();e.returnValue=''}});
+addEventListener('beforeunload',e=>{try{localStorage.setItem(KEY,testMode?testSnap.S:JSON.stringify(S))}catch(_){}if(S.shiftOpen&&!testMode){e.preventDefault();e.returnValue=''}});

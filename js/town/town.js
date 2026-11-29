@@ -5,7 +5,7 @@ const PLACES={};
 let tripTo='work',tripMins=null;
 const placeAt=sc=>Object.values(PLACES).find(p=>p.scene==sc||p.scenes&&p.scenes.includes(sc));
 const tripName=()=>tripTo=='work'?JOB().place:tripTo=='home'?'home':PLACES[tripTo].n;
-const isOpen=(p,t=S.min)=>{const m=((t%1440)+1440)%1440;return m>=p.open&&m<p.close-30};
+const isOpen=(p,t=S.min)=>{if(testMode)return true;const m=((t%1440)+1440)%1440;return m>=p.open&&m<p.close-30};
 const arriveAt=late=>tripTo=='work'?arriveWork(late):PLACES[tripTo].arrive(late);
 // Shared arrival for errand places: set the scene, pass the drive time, then roll into the lot.
 function arrivePlace(key,late){const p=PLACES[key],m=p.mins+late;setScene(p.scene);applyDecay(m);S.min+=m;day=null;npcs=p.npcs?p.npcs():[];
