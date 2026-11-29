@@ -1,8 +1,8 @@
 // Friends over: invite coworkers and bandmates you've befriended, then hang out at home together.
-const PEOPLE=()=>[...STAFF.filter(s=>!s.boss),...BAND];
+const PEOPLE=()=>[...STAFF.filter(s=>!s.boss),...BAND,...DINER_STAFF.filter(s=>!s.boss)];
 const absMin=()=>S.day*1440+S.min;
 let pendingVisits=[];
-function busyNow(p){const d=dow(),h=S.min;if(STAFF.includes(p))return d<5&&h>=8.5*60&&h<17.5*60?'at work':'';if(p.id=='jax'||p.id=='mia'||p.id=='dee'||p.id=='lou')return d>=3&&d<=5&&h>=18*60?'at the club tonight':'';return ''}
+function busyNow(p){const d=dow(),h=S.min;if(STAFF.includes(p))return d<5&&h>=8.5*60&&h<17.5*60?'at work':'';if(p.id=='jax'||p.id=='mia'||p.id=='dee'||p.id=='lou')return d>=3&&d<=5&&h>=18*60?'at the club tonight':'';if(p.id=='theo'||p.id=='hank'||p.id=='rita')return d>=1&&d<=5&&h>=9.5*60&&h<16*60?'at the diner':'';return ''}
 function visitors(){return npcs.filter(n=>n.visit&&n.present)}
 function openInvite(){if(mode!='play')return;mode='invite';pop.hidden=false;popin.className='desk small';
   const late=S.min<8*60||S.min>22*60,list=PEOPLE().filter(p=>!visitors().some(v=>v.id==p.id)&&!pendingVisits.some(v=>v.id==p.id));

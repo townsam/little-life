@@ -1,9 +1,12 @@
 // Careers, the commute from home, and switching between the home and office scenes.
 /* ---------- jobs, commute and the office ---------- */
 const CAREERS={office:[{t:'Data Entry Clerk',pay:18},{t:'Office Assistant',pay:24},{t:'Junior Analyst',pay:32},{t:'Data Engineer',pay:45}],
-  music:[{t:'Busker',pay:40},{t:'Bar band',pay:90},{t:'Headliner',pay:180},{t:'Touring act',pay:350}]};
+  music:[{t:'Busker',pay:40},{t:'Bar band',pay:90},{t:'Headliner',pay:180},{t:'Touring act',pay:350}],
+  chef:[{t:'Line cook',pay:16},{t:'Sous chef',pay:24},{t:'Head chef',pay:34},{t:'Executive chef',pay:50}]};
 const JOBS={office:{place:'Gridline Corp',days:[0,1,2,3,4],start:9*60,open:7*60,close:9.5*60,miss:10*60,sched:'Mon–Fri, 9 to 5',unit:'/hr'},
-  music:{place:'The Rusty Anchor',days:[3,4,5],start:19*60,open:17*60,close:19.75*60,miss:20.5*60,sched:'Thu–Sat nights, call time 7 PM, show at 8',unit:' a gig + tips'}};
+  music:{place:'The Rusty Anchor',days:[3,4,5],start:19*60,open:17*60,close:19.75*60,miss:20.5*60,sched:'Thu–Sat nights, call time 7 PM, show at 8',unit:' a gig + tips'},
+  chef:{place:'Sunny Side Diner',days:[1,2,3,4,5],start:10.5*60,open:8.5*60,close:10.75*60,miss:11.5*60,sched:'Tue–Sat, lunch shift 10:30 to 3',unit:'/hr + tips'}};
+const BOSSNAME={office:'Your boss',music:'Dee',chef:'Rita'};
 const jobKind=()=>S.job&&S.job.kind||'office',career=()=>CAREERS[jobKind()],JOB=()=>JOBS[jobKind()];
 const DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const dow=()=>(S.day-1)%7,workday=()=>!!S.job&&JOB().days.includes(dow());
@@ -38,11 +41,11 @@ function startDrive(game){if(visitors().length){toast('Your friends head home to
 function workChecks(before){
   if(scene!='home'||!S.job||!workday()||S.worked===S.day)return;
   const J=JOB(),p=guy.pose,music=jobKind()=='music';
-  if(before<J.start-75&&S.min>=J.start-75)toast(music?`Call time at the club is ${fmtTime(J.start)}. Head out soon.`:`Work starts at ${fmtTime(J.start)}. Head to the car by ${fmtTime(J.start-15)}.`);
+  if(before<J.start-75&&S.min>=J.start-75)toast(music?`Call time at the club is ${fmtTime(J.start)}. Head out soon.`:jobKind()=='chef'?`Your shift at the diner starts at ${fmtTime(J.start)}. Head out by ${fmtTime(J.start-30)}.`:`Work starts at ${fmtTime(J.start)}. Head to the car by ${fmtTime(J.start-15)}.`);
   if(p&&p.sleep&&p.o&&p.o.id=='bed'&&S.min>=J.start-90&&S.min<J.close){p.dur=0;sfx('alarm');toast('Beep beep! The alarm goes off.')}
   // Free will sends him once per day. Re-queuing every tick used to reset his walk until the window closed.
   if(S.free&&S.commuteDay!==S.day&&S.min>=J.start-60&&S.min<J.start+15&&!(queue[0]&&queue[0].label=='Passed out')){const busy=queue.some(a=>!a.auto);S.commuteDay=S.day;cancelAll();const a=acts.work(false);a.auto=1;queue.push(a);toast(`${S.name} is heading ${music?'to the gig':'to work'}.`+(busy?' He dropped what he was doing.':''))}
-  if(S.min>=J.miss){S.worked=S.day;S.job.perf=clamp(S.job.perf-(music?15:10));toast(music?`${S.name} no-showed the gig. Dee is not happy.`:`${S.name} missed work. Performance dropped.`);if(S.job.perf<=0){S.job=null;toast(`${J.place} let him go.`)}}}
+  if(S.min>=J.miss){S.worked=S.day;S.job.perf=clamp(S.job.perf-(music?15:10));toast(music?`${S.name} no-showed the gig. Dee is not happy.`:jobKind()=='chef'?`${S.name} missed his shift. Rita had to cover the griddle.`:`${S.name} missed work. Performance dropped.`);if(S.job.perf<=0){S.job=null;toast(`${J.place} let him go.`)}}}
 
 /* ---- scenes ---- */
 const OFF_MAP=(()=>{const row=f=>{let s='';for(let x=0;x<36;x++)s+=f(x);return s},r=['W'.repeat(36)];

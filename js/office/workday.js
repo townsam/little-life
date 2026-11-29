@@ -46,7 +46,7 @@ function arriveOffice(late){setScene('office');S.worked=S.day;S.shiftOpen=S.day;
   const [cx,cy]=camTarget();cam.x=cx;cam.y=cy;
   if(day.cake)toast(`Psst: it’s ${npc(day.cakeFor).name}’s birthday today.`);if(day.pizza)toast('It’s Friday. Pizza at lunch!')}
 const PARK={office:{px:6*T,py:22*T,street:24*T,gx:9*T+8,gy:22*T+12},club:{px:6*T,py:17*T,street:19*T,gx:9*T+8,gy:17*T+12}};
-const arriveWork=late=>jobKind()=='music'?arriveClub(late):arriveOffice(late);
+const arriveWork=late=>jobKind()=='music'?arriveClub(late):jobKind()=='chef'?arriveDiner(late):arriveOffice(late);
 function startLeave(game){sfx('engine');const k=PARK[scene];mode='out';drive=Object.assign({phase:'leave1',hx:k.px,hy:k.py,v:30,game,cx:k.px+24,cy:k.py+16},k)}
 function finishHome(late){S.shiftOpen=0;applyDecay(commute()+late);S.min+=commute()+late;if(UP('car'))S.need.fun=clamp(S.need.fun+5);setScene('home');day=null;npcs=[];mode='play';drive={phase:null};
   queue=[];guy.pose=null;guy.carry=null;guy.path=[];guy.x=21*T+8;guy.y=4*T+12;guy.dir='right';cam.follow=true;const [cx,cy]=camTarget();cam.x=cx;cam.y=cy;toast(`${S.name} is home.`)}
@@ -55,7 +55,7 @@ function updateDrive(dt){
     if(d.phase=='down'){d.dy+=70*dt;d.cx=22*T+16;d.cy=48+d.dy+24;if(48+d.dy>=21*T-8){d.phase='right';d.hx=21*T+8;d.hy=21*T;d.v=50}}
     else if(d.phase=='right'){d.v+=160*dt;d.hx+=d.v*dt;d.cx=Math.min(d.hx+24,WW*T-160);d.cy=d.hy+16;if(d.hx>WW*T+30){d.phase=null;d.game?startDG('to'):(mode='cut',cut={t:0,dir:'to'})}}
     else if(d.phase=='arrive1'){d.v=Math.max(40,d.v-50*dt);d.hx+=d.v*dt;d.cx=d.hx+24;d.cy=d.hy;if(d.hx>=d.px){d.hx=d.px;d.phase='arrive2'}}
-    else if(d.phase=='arrive2'){d.hy-=30*dt;d.cy=d.hy+16;if(d.hy<=d.py){d.phase=null;mode='play';guy.x=d.gx;guy.y=d.gy;guy.dir='right';if(scene=='club'){clubArrived();return}const a=oacts.punch();a.auto=1;queue.push(a);toast('Welcome to Gridline Corp. Punch in at the time clock in the lobby.')}}
+    else if(d.phase=='arrive2'){d.hy-=30*dt;d.cy=d.hy+16;if(d.hy<=d.py){d.phase=null;mode='play';guy.x=d.gx;guy.y=d.gy;guy.dir='right';if(scene=='club'){clubArrived();return}if(scene=='diner'){dinerArrived();return}const a=oacts.punch();a.auto=1;queue.push(a);toast('Welcome to Gridline Corp. Punch in at the time clock in the lobby.')}}
     else if(d.phase=='leave1'){d.hy+=30*dt;d.cy=d.hy+16;if(d.hy>=d.street){d.phase='leave2'}}
     else if(d.phase=='leave2'){d.v+=150*dt;d.hx+=d.v*dt;d.cx=Math.min(d.hx+24,WW*T-160);if(d.hx>WW*T+30){d.phase=null;d.game?startDG('home'):(mode='cut',cut={t:0,dir:'home'})}}}
   else if(mode=='cut'){cut.t+=dt;if(cut.t>=3.2){if(cut.dir=='to')arriveWork(0);else finishHome(0)}}

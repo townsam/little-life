@@ -2,7 +2,7 @@
 /* ---------- UI ---------- */
 const $=id=>document.getElementById(id);
 const scr=$('screen'),menu=$('menu'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function toast(m){if(typeof sfx=='function')sfx(/Promoted|Guitar skill|Encore|Legendary/.test(m)?'fanfare':'toast');const t=document.createElement('div');t.className='toast';t.textContent=m;$('toasts').appendChild(t);const all=$('toasts').children;if(all.length>3)all[0].remove();setTimeout(()=>t.remove(),3800)}
+function toast(m){if(typeof sfx=='function')sfx(/Promoted|Guitar skill|Cooking skill|Encore|Legendary|Kitchen legend/.test(m)?'fanfare':'toast');const t=document.createElement('div');t.className='toast';t.textContent=m;$('toasts').appendChild(t);const all=$('toasts').children;if(all.length>3)all[0].remove();setTimeout(()=>t.remove(),3800)}
 function hideMenu(){menu.hidden=true}
 function showMenu(x,y,title,items){sfx('blip');
   menu.innerHTML=`<h3>${esc(title)}</h3>`+items.map((it,i)=>`<button role="menuitem" data-i="${i}"${it[2]?' disabled':''}>${esc(it[0])}</button>`).join('');
@@ -48,4 +48,4 @@ function hud(){
   const me=$('mood');me.textContent=md[0];me.style.background=md[1];
   const sig=queue.map(a=>a.label+a.auto).join('|');
   if(sig!==qsig){qsig=sig;$('queue').innerHTML=queue.length?queue.map((a,i)=>`<li><span>${esc(a.label)}${a.auto?' <small>(free will)</small>':''}</span><button data-i="${i}" aria-label="Cancel ${esc(a.label)}">×</button></li>`).join(''):`<li><span>Idle</span></li>`}
-  $('info').textContent=`Day ${S.day} · ${S.job?career()[S.job.lvl].t+' (performance '+S.job.perf+'%)':'No job yet'} · Wearing: ${OUT[S.outfit].n} · Leftovers: ${S.left} · Veggies: ${S.veg}${S.lunch?' · Lunch packed':''} · ${billText()}${S.skill>=1?' · Guitar skill '+Math.floor(guitarSkill()):''}${S.fans?' · '+S.fans+' fans':''}`;$('follow').hidden=cam.follow;renderGoal();moneySfx();renderSide()}
+  $('info').textContent=`Day ${S.day} · ${S.job?career()[S.job.lvl].t+' (performance '+S.job.perf+'%)':'No job yet'} · Wearing: ${OUT[S.outfit].n} · Leftovers: ${S.left} · Veggies: ${S.veg}${S.lunch?' · Lunch packed':''} · ${billText()}${S.skill>=1?' · Guitar skill '+Math.floor(guitarSkill()):''}${S.cskill>=1?' · Cooking skill '+Math.floor(cookSkill()):''}${S.fans?' · '+S.fans+' fans':''}`;$('follow').hidden=cam.follow;renderGoal();moneySfx();renderSide()}
