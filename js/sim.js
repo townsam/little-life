@@ -18,7 +18,7 @@ function run(a,gm){const s=a.steps[a.i];
     if(!s.on){s.on=1;if(s.tf)[s.x,s.y]=s.tf();const p=path(tileOf(),[s.x,s.y]);if(!p){toast(`${S.name} can’t get there.`);queue.shift();return}guy.path=p}
     if(!guy.path.length)next(a);return}
   if(!s.on){s.on=1;a.el=0;guy.pose=s;guy.dir=s.face;if(s.open)sfx('fridge');if(s.start)s.start()}
-  a.el+=gm;if(s.skill)addSkill(s.skill*gm);
+  a.el+=gm;if(s.skill)addSkill(s.skill*gm);if(s.cskill)addCookSkill(s.cskill*gm);
   for(const k in s.fx){const m=(s.sleep&&k=='energy'&&OUT[S.outfit].pj?1.3:1)*upMult(s,k);S.need[k]=clamp(S.need[k]+s.fx[k]*gm*m)}
   if(a.el>=s.dur||(s.until&&s.until())){if(s.o&&/^toilet/.test(s.o.id))sfx('flush');guy.pose=null;if(s.end)s.end();next(a)}}
 function move(d){
@@ -27,7 +27,7 @@ function move(d){
   if(Math.abs(dx)>Math.abs(dy))guy.dir=dx<0?'left':'right';else if(dy)guy.dir=dy<0?'up':'down';
   if(dist<=st){guy.x=tx;guy.y=ty;guy.path.shift()}else{guy.x+=dx/dist*st;guy.y+=dy/dist*st}
   guy.wt+=d;const f0=guy.fr;guy.fr=1+((guy.wt*7|0)%2);if(f0&&guy.fr!==f0)sfx('step')}
-function auto(){if(scene=='office')return officeAuto();if(scene=='club')return clubAuto();idle=0;const n=S.need,k=NEEDS.map(x=>x.k).sort((a,b)=>n[a]-n[b])[0],v=n[k],h=hour();if(v>50)return;let a;
+function auto(){if(scene=='office')return officeAuto();if(scene=='club')return clubAuto();if(scene=='diner')return dinerAuto();idle=0;const n=S.need,k=NEEDS.map(x=>x.k).sort((a,b)=>n[a]-n[b])[0],v=n[k],h=hour();if(v>50)return;let a;
   if(k=='hunger'){a=S.left?acts.leftovers():v<30&&S.money>=10?acts.meal():S.money>=3?acts.snack():null;if(!a)return}
   else if(k=='energy')a=(v<30||h>=21||h<5)?acts.sleep():acts.couchNap();
   else if(k=='fun')a=[acts.tv,acts.pc,acts.guitar,acts.read,acts.tinker,acts.hammock,acts.carMusic][Math.random()*7|0]();
@@ -40,7 +40,7 @@ function events(){const n=S.need,p=guy.pose;
 function tick(dt){if(!speed)return;
   const sl=guy.pose&&guy.pose.sleep,gm=dt*2*speed*(sl?4:1);
   const before=S.min;S.min+=gm;while(S.min>=1440){S.min-=1440;S.day++}
-  workChecks(before);billTick();if(scene=='office')officeTick(gm,before,dt*speed);if(scene=='club')clubTick(gm,before,dt*speed);if(scene=='home')homeTick(gm,dt*speed);
+  workChecks(before);billTick();if(scene=='office')officeTick(gm,before,dt*speed);if(scene=='club')clubTick(gm,before,dt*speed);if(scene=='diner')dinerTick(gm,before,dt*speed);if(scene=='home')homeTick(gm,dt*speed);
   if(before<540&&S.min>=540&&!S.mail){S.mail=true;if(scene=='home')toast('The mail just came.')}
   S.shine=Math.max(0,S.shine-.015*gm);
   for(const p of S.plots)if(p.s>=0&&p.s<4){p.w=Math.max(0,p.w-.07*gm);if(p.w>0){p.g+=gm;if(p.g>=360){p.g=0;p.s++;if(p.s==4)toast('Veggies are ready to harvest!')}}}

@@ -22,8 +22,16 @@ function objective(){if(!hintsOn||mode!='play')return null;const t=S.min;
     if(day.showDone&&!day.missed&&!day.signed)return at('club','merch','Sign autographs at the merch table by the door.');
     if(day.showDone)return at('club','mycar','Head home whenever you’re ready.');
     return null}
+  if(scene=='diner'&&day){
+    if(!day.punched)return at('diner','dclock','Clock in at the time clock by the front door.');
+    if(!day.rushDone&&t>=11.5*60)return at('diner','griddle','The lunch rush is on! Get to the griddle.');
+    if(!day.prepped&&!day.rushDone)return at('diner','prep','Prep the ingredients at the prep counter (makes the rush easier).');
+    if(day.rushDone&&!day.ate)return at('diner','staff','Grab the free staff meal at the staff table.');
+    if(t>=15*60)return at('diner','mycar','Shift’s over. Head to your car.');
+    if(day.rushDone&&day.dishPerf<3)return at('diner','dishpit','Wash dishes until the end of your shift (optional).');
+    return null}
   if(scene=='home'){
-    if(S.job&&workday()&&S.worked!==S.day){const J=JOB();if(t>=J.start-75&&t<=J.close)return at('home','car',jobKind()=='music'?'Gig tonight. Take the car to the Rusty Anchor.':'Time for work. Take the car to Gridline Corp.')}
+    if(S.job&&workday()&&S.worked!==S.day){const J=JOB();if(t>=J.start-75&&t<=J.close)return at('home','car',jobKind()=='music'?'Gig tonight. Take the car to the Rusty Anchor.':jobKind()=='chef'?'Lunch shift today. Take the car to the Sunny Side Diner.':'Time for work. Take the car to Gridline Corp.')}
     if(S.bills&&S.bills.some(b=>b.due<=S.day))return at('home','mailbox',`Bills are due. Pay them at the mailbox ($${billTotal()}).`);
     const ready=HOME_OBJS.find(o=>o.id.startsWith('plot')&&S.plots[o.i].s>=4);if(ready)return{o:ready,text:'Veggies are ready to harvest in the garden.'};
     return null}

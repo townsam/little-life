@@ -1,6 +1,6 @@
 # Little Life
 
-A tiny 16-bit life sim that runs in the browser. Leo lives in a small house with a garage and a yard. He cooks, sleeps, gardens and plays guitar, and he can work an office job at Gridline Corp (coworkers, a boss, meetings, spreadsheets) or play gigs at The Rusty Anchor (a band, a crowd and a rhythm game).
+A tiny 16-bit life sim that runs in the browser. Leo lives in a small house with a garage and a yard. He cooks, sleeps, gardens and plays guitar, and he can work an office job at Gridline Corp (coworkers, a boss, meetings, spreadsheets) play gigs at The Rusty Anchor (a band, a crowd and a rhythm game), or cook the lunch shift at the Sunny Side Diner (a kitchen crew and an order-rush game).
 
 **Play it:** https://townsam.github.io/little-life/ (once GitHub Pages is turned on for this repo)
 
@@ -25,7 +25,7 @@ python3 -m http.server 8000
 
 Leo has six needs: hunger, energy, fun, hygiene, bladder and social. Money comes from the job (find one on the bedroom computer). Groceries, seeds, vending snacks and desk decorations cost money.
 
-**Jobs:** apply on the bedroom computer. **Gridline Corp** (office, Mon–Fri 9 to 5) has coworkers, an inbox of spreadsheet and typing tasks, meetings and a boss. **The Rusty Anchor** (musician, Thu–Sat nights) is a club with a band, a crowd and a rhythm game: hit **D F J K** (or tap the lanes) as the notes cross the line. The music is generated live in the browser. Practicing guitar at home raises your **guitar skill**, which makes the timing more forgiving. At skill 1 you can **write your own songs** on the computer, and your newest one joins the set list.
+**Jobs:** apply on the bedroom computer. **Gridline Corp** (office, Mon–Fri 9 to 5) has coworkers, an inbox of spreadsheet and typing tasks, meetings and a boss. **The Rusty Anchor** (musician, Thu–Sat nights) is a club with a band, a crowd and a rhythm game: hit **D F J K** (or tap the lanes) as the notes cross the line. The music is generated live in the browser. Practicing guitar at home raises your **guitar skill**, which makes the timing more forgiving. At skill 1 you can **write your own songs** on the computer, and your newest one joins the set list. **The Sunny Side Diner** (line cook, Tue–Sat lunch shift 10:30 to 3) has a kitchen crew, a time clock by the front door, a prep counter and a lunch rush at the griddle from 11:30. In the rush, tickets come in on the rail: grab ingredients (**1–9**), cook meat, eggs and fries on the grill (**Q W E**) and fryer (**R**) without burning them, then serve the matching plate (**Space**). Cooking at home or at work raises your **cooking skill**, which makes home meals more filling and quicker and widens the burn window in the rush.
 
 **Friends over:** once you're friends (40+) with a coworker or bandmate, invite them from the computer. They ring the doorbell about half an hour later and hang around the house. Click them to chat, watch TV together, cook dinner or have a cookout for two, or play guitar together (bandmates jam, which raises guitar skill). Good visits raise the friendship. People are busy during their own work hours.
 
@@ -62,6 +62,8 @@ js/home/music.js         guitar skill and songwriting
 js/home/friends.js       inviting friends over and doing things together
 js/club/club.js          The Rusty Anchor: map, band and crowd, gig-night timeline, club actions
 js/minigames/rhythm.js   rhythm game and Web Audio chiptune engine
+js/minigames/rush.js     lunch-rush cooking game and the cooking skill
+js/diner/diner.js        Sunny Side Diner: map, kitchen crew and customers, lunch-shift timeline, diner actions
 js/sound.js              sound effects and the background music themes
 js/objectives.js         the "Next:" hint, the objective arrow and the Hints toggle
 js/minigames/driving.js      commute driving game
