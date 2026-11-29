@@ -50,7 +50,7 @@ const arriveWork=late=>jobKind()=='music'?arriveClub(late):jobKind()=='chef'?arr
 function startLeave(game,dest='home'){const pl=placeAt(scene);tripTo=dest;tripMins=pl?pl.mins:null;sfx('engine');const k=PARK[scene];mode='out';drive=Object.assign({phase:'leave1',hx:k.px,hy:k.py,v:30,game,cx:k.px+24,cy:k.py+16},k)}
 function finishHome(late){const m=(tripMins??commute())+late;tripMins=null;S.shiftOpen=0;applyDecay(m);S.min+=m;if(UP('car'))S.need.fun=clamp(S.need.fun+5);setScene('home');day=null;npcs=[];mode='play';drive={phase:null};
   queue=[];guy.pose=null;guy.carry=null;guy.path=[];guy.x=21*T+8;guy.y=4*T+12;guy.dir='right';cam.follow=true;const [cx,cy]=camTarget();cam.x=cx;cam.y=cy;toast(`${S.name} is home.`)}
-function updateDrive(dt){
+function updateDrive(dt){if(mode=='esc')return updateEsc(dt);if(mode=='liftw'||mode=='lift'){updateLift(dt);liftWalk();return}
   if(mode=='out'||mode=='arrive'){const d=drive;
     if(d.phase=='down'){d.dy+=70*dt;d.cx=22*T+16;d.cy=48+d.dy+24;if(48+d.dy>=21*T-8){d.phase='right';d.hx=21*T+8;d.hy=21*T;d.v=50}}
     else if(d.phase=='right'){d.v+=160*dt;d.hx+=d.v*dt;d.cx=Math.min(d.hx+24,WW*T-160);d.cy=d.hy+16;if(d.hx>WW*T+30){d.phase=null;d.game?startDG('to'):(mode='cut',cut={t:0,dir:'to'})}}

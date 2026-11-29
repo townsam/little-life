@@ -1,6 +1,6 @@
 // Pathfinding, the action queue, needs decay and free will.
 /* ---------- simulation ---------- */
-const walkable=(x,y)=>y>=0&&y<WH&&x>=0&&x<WW&&!'WFR'.includes(MAP[y][x])&&!BLK[y][x];
+const walkable=(x,y)=>y>=0&&y<WH&&x>=0&&x<WW&&!'WFRA'.includes(MAP[y][x])&&!BLK[y][x];
 const tileOf=()=>[Math.floor(guy.x/T),Math.floor(guy.y/T)];
 function path(s,g){const k=(x,y)=>y*WW+x,start=k(s[0],s[1]),prev=new Map([[start,-1]]),q=[s];
   while(q.length){const [x,y]=q.shift();
