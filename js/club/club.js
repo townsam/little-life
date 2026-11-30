@@ -16,7 +16,7 @@ function clubDecor(){
   drawSprite('club_sign',9*T,3);pixText('THE RUSTY ANCHOR',14*T,6,'#e0c070',true);
   P(8*T,6*T,12*T,3,'rgba(0,0,0,.35)');P(8*T,6*T-2,12*T,2,'#5a3520');
   drawSprite('club_neon_sign',1*T,11*T);
-  for(const x of [3,7]){drawSprite('club_chair',(x-1)*T,13*T);drawSprite('club_chair',(x+1)*T,13*T,null,true)}
+  for(const x of [3,7]){drawSprite('club_chair_side',(x-1)*T,13*T);drawSprite('club_chair_side',(x+1)*T,13*T,null,true)}
   P(2*T,2*T,4*T,2*T,'#7a5a8a');P(2*T+2,2*T+2,4*T-4,2*T-4,'#8d6b9e');
   for(const x of [5,8,11,14,17,20])P(x*T,18*T+3,1,28,'#e8e8e8')}
 
@@ -32,7 +32,10 @@ function drawGtrStand(o){drawSprite(guy.pose&&guy.pose.gig?'club_guitar_stand_em
 function drawVanity(o){drawSprite('club_vanity',o.x*T,o.y*T-12)}
 function drawRider(o){drawSprite('club_rider',o.x*T,o.y*T-2)}
 function drawBar(o){drawSprite('club_bar',o.x*T-16,o.y*T)}
-function drawBarShelf(o){drawSprite('club_bar_shelf',o.x*T,o.y*T)}
+// Side-on sprites face east; flip for props on an east wall.
+function drawBarShelf(o){drawSprite('club_bar_shelf_side',o.x*T,o.y*T,null,true)}
+function drawAmpSide(o){drawSprite('club_amp_side',o.x*T,o.y*T-12,null,o.flip)}
+function drawSinkSide(o){const X=o.x*T,Y=o.y*T;drawSprite('sink_side',X,Y-8,null,o.flip);if(using(o))P(X+7,Y+3,2,4,'#7fc8f0')}
 function drawRoundTable(o){const X=o.x*T,Y=o.y*T,f=(now*9|0)%3;drawSprite('club_round_table',X,Y);P(X+7,Y+1+(f==2?1:0),2,f==2?1:2,f?'#ffb84a':'#fff2a8');P(X+7+(f==1?1:0),Y+1,1,1,'#fff6d8')}
 // Playing: the dim glass keys light up in cycling colours.
 const JUKE_LIT=[{1:'#ff5d9e',t:'#ff8fbe',2:'#ffd23f',3:'#fff2a8'},{1:'#5fd3e8',t:'#9fe6f2',2:'#ff5d9e',3:'#ffd0e4'},{1:'#ffd23f',t:'#ffe88a',2:'#5fd3e8',3:'#e8fbff'}];
@@ -68,10 +71,10 @@ CC.push(
  {id:'gcouch',n:'Green room couch',x:1,y:1,w:2,h:1,st:[1,2],draw:drawBCouch,menu:()=>[['Relax before the show',clubActs.relax]]},
  {id:'vanity',n:'Mirror',x:5,y:1,w:1,h:1,st:[5,2],tall:1,draw:drawVanity,menu:()=>[['Fix your hair',clubActs.fixHair]]},
  {id:'rider',n:'Snack table',x:4,y:3,w:2,h:1,st:[4,4],draw:drawRider,menu:()=>[['Grab something from the snack table',clubActs.rider]]},
- {id:'wamp',n:'Practice amp',x:1,y:4,w:1,h:1,st:[2,4],tall:1,draw:drawAmp,menu:()=>[[day&&day.warm?'Warm up again':'Warm up on guitar',clubActs.warm]]},
+ {id:'wamp',n:'Practice amp',x:1,y:4,w:1,h:1,st:[2,4],tall:1,draw:drawAmpSide,menu:()=>[[day&&day.warm?'Warm up again':'Warm up on guitar',clubActs.warm]]},
  {id:'toilet_c1',n:'Toilet',x:1,y:7,w:1,h:1,st:[1,8],draw:drawStall,menu:o=>[['Use the toilet',()=>oacts.toilet(o)]]},
  {id:'toilet_c2',n:'Toilet',x:3,y:7,w:1,h:1,st:[3,8],draw:drawStall,menu:o=>[['Use the toilet',()=>oacts.toilet(o)]]},
- {id:'csink',n:'Sink',x:4,y:10,w:1,h:1,st:[3,10],tall:1,draw:drawSink,menu:()=>[['Wash hands',clubActs.wash]]},
+ {id:'csink',n:'Sink',x:4,y:10,w:1,h:1,st:[3,10],tall:1,flip:1,draw:drawSinkSide,menu:()=>[['Wash hands',clubActs.wash]]},
  {id:'kegs1',n:'Kegs',x:21,y:1,w:2,h:1,draw:drawKegs},{id:'kegs2',n:'Kegs',x:23,y:1,w:2,h:1,draw:drawKegs},
  {id:'crates1',n:'Crates',x:21,y:4,w:1,h:1,tall:1,draw:drawCrates},{id:'crates2',n:'Crates',x:24,y:4,w:1,h:1,tall:1,draw:drawCrates},
  {id:'bar',n:'Bar',x:22,y:7,w:1,h:5,st:[21,9],draw:drawBar,menu:barMenu},
@@ -145,7 +148,7 @@ const clubActs={
  fixHair:()=>{const v=CO('vanity');return A('Fix your hair',[go(v),use(v,{dur:5,fx:{hygiene:2,fun:.4}})])},
  rider:()=>{const r=CO('rider');return A('Snack table',[go(r),use(r,{dur:2,end:()=>guy.carry='snack'}),use(r,{face:'down',dur:8,fx:{hunger:2.5,fun:.2},end:()=>guy.carry=null})])},
  warm:()=>{const a=CO('wamp');return A('Warm up',[go(a),use(a,{face:'left',guitar:1,dur:20,skill:.01,fx:{fun:.4},end:()=>{if(!day.warm){day.warm=1;toast('Warmed up. Your fingers feel fast.')}}})])},
- wash:()=>{const s=CO('csink');return A('Wash hands',[go(s),use(s,{dur:3,fx:{hygiene:3}})])},
+ wash:()=>{const s=CO('csink');return A('Wash hands',[go(s),use(s,{face:'right',dur:3,fx:{hygiene:3}})])},
  drink:k=>{const b=CO('bar'),c=k=='soda'?3:9;return A(k=='soda'?'Soda':'Burger',[go(b),use(b,{face:'right',dur:3,end:()=>{S.money-=c;guy.carry=k=='soda'?'mug':'plate'}}),use(b,{face:'right',dur:k=='soda'?5:12,fx:k=='soda'?{energy:1.4,fun:.5,bladder:-1.2}:{hunger:3.5,fun:.3},end:()=>guy.carry=null})])},
  round:()=>{const b=CO('bar');return A('Buy the band a round',[go(b),use(b,{face:'right',dur:10,fx:{social:2,fun:.8},start:()=>{S.money-=20;day.round=1},end:()=>{for(const k of ['jax','mia'])S.rel[k]=clamp((S.rel[k]||0)+6);toast('Cheers! Jax and Mia appreciate it.')}})])},
  sit:o=>A('People-watch',[go(o),use(o,{pose:'sitUp',dur:20,fx:{fun:.4,social:.6}})]),
