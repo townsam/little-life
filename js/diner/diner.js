@@ -32,7 +32,7 @@ function drawRegister(o){const X=o.x*T,Y=o.y*T;P(X,Y+2,32,13,'#2b2b33');P(X,Y,32
 const DINER_STAFF=[
  {id:'rita',name:'Rita',role:'Diner manager',look:{skin:'#f1c9a5',hair:'#c4572a',hs:'curly',s:'#5fd3b4',sd:'#3fa88f',p:'#2d2d38',glasses:1},seat:[18,12],face:'down',arrive:9.5*60,leave:16*60,boss:1},
  {id:'theo',name:'Theo',role:'Server',look:{skin:'#8d5a3b',hair:'#1a1a1a',hs:'short',s:'#f4f4f4',sd:'#d0d0d0',p:'#2b2b2b',tie:1},seat:[16,7],face:'up',arrive:10.25*60,leave:15.75*60,server:1},
- {id:'hank',name:'Hank',role:'Line cook',look:{skin:'#e8b88a',hair:'#7a7a7a',hs:'bald',s:'#f4f4f4',sd:'#d0d0d0',p:'#3a3f5c'},seat:[11,2],face:'up',arrive:10*60,leave:15.5*60}];
+ {id:'hank',name:'Hank',role:'Line cook',look:{skin:'#e8b88a',hair:'#7a7a7a',hs:'bald',stache:1,s:'#f4f4f4',sd:'#d0d0d0',p:'#3a3f5c'},seat:[11,2],face:'up',arrive:10*60,leave:15.5*60}];
 Object.assign(CHAT,{rita:['Keep those plates hot and the coffee hotter.','We had a line out the door last Saturday.','You’re quick on that griddle. I noticed.'],
  theo:['Table six wants their eggs “barely scared.” Good luck.','I made eleven bucks in tips from one guy. Legend.','Ever notice nobody orders the soup?'],
  hank:['Fryer’s at 350. Don’t touch it.','Thirty years on this line. Seen it all.','Flip it once. Only once.']});

@@ -27,6 +27,8 @@ function lying(lx,ly){const o=OUT[S.outfit];
 function drawGuy(cx,fy,dir,kind,fr,guitar,look){
   const o=look||OUT[S.outfit],SK=look?look.skin:SKIN,cr=look?null:guy.carry,side=dir=='left'||dir=='right';
   if(kind=='lie'){P(cx-17,fy-1,34,3,'rgba(0,0,0,.2)');lying(cx-17,fy-7);return}
+  if(look&&typeof npcArtReady!='undefined'&&npcArtReady(look)){const bt=fy-(kind=='stand'?12:11);drawNPCSprite(cx,fy,dir,kind,fr,look);
+    if(o.tie&&dir=='down'){P(cx-1,bt,2,1,'#fff');P(cx,bt+1,1,4,'#c0392b')}HEAD=[cx,bt-7];return}
   if(!look&&typeof ART_SPRITES!='undefined'&&ART_SPRITES.leo_down_0){
     const bt=fy-(kind=='stand'?12:11),out='leo_out_'+S.outfit;
     if(guitar&&ART_SPRITES.leo_guitar_0){
