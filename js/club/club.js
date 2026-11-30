@@ -8,12 +8,11 @@ SC.club={map:CLUB_MAP,objs:[],w:30,h:21,wins:[]};
 Object.assign(PAPER,{u:'#4a3358',h:'#2a1a2e',j:'#3a2840'});
 
 function clubDecor(){
-  P(8*T,0,14*T,16,'#5e1520');for(let x=8*T;x<22*T;x+=6){P(x,0,3,16,'#7a1f2f');P(x+3,0,1,16,'#4a1018')}
-  P(10*T,3,10*T,9,'#1a0d20');P(10*T,3,10*T,1,'#ffd23f');P(10*T,11,10*T,1,'#ffd23f');
-  pixText('THE RUSTY ANCHOR',15*T,5,'#ffd23f',true);
+  for(let x=8;x<22;x++)drawSprite(x==8?'club_curtain_l':x==21?'club_curtain_r':'club_curtain_m',x*T,0);
+  drawSprite('club_sign',10*T,3);pixText('THE RUSTY ANCHOR',15*T,6,'#e0c070',true);
   P(8*T,5*T,14*T,3,'rgba(0,0,0,.35)');P(8*T,5*T-2,14*T,2,'#5a3520');
-  P(24*T,5*T+6,4*T,9,'#2b1a33');P(24*T+4,5*T+8,4*T-8,1,'#ff5d9e');P(24*T+4,5*T+12,4*T-8,1,'#ff5d9e');
-  for(const x of [9,13,17,21]){P((x-1)*T+4,11*T+4,8,8,'#5e3520');P((x+1)*T+4,11*T+4,8,8,'#5e3520')}
+  drawSprite('club_neon_sign',24*T,5*T);
+  for(const x of [9,13,17,21]){drawSprite('club_chair',(x-1)*T,11*T);drawSprite('club_chair',(x+1)*T,11*T,null,true)}
   P(2*T,2*T,4*T,2*T,'#7a5a8a');P(2*T+2,2*T+2,4*T-4,2*T-4,'#8d6b9e');
   for(const x of [6,9,12,15,18,21])P(x*T,17*T+3,1,28,'#e8e8e8')}
 
@@ -21,20 +20,20 @@ function clubDecor(){
 const PIXFONT={A:'010101111101101',C:'011100100100011',E:'111100110100111',H:'101101111101101',N:'101111111111101',O:'010101101101010',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',Y:'101101010010010',B:'110101110101110',D:'110101101101110',F:'111100110100100',G:'011100101101011',I:'111010010010111',K:'101101110101101',L:'100100100100111',M:'101111111101101',P:'110101110100100',W:'101101111111101',V:'101101101101010',X:'101101010101101',J:'001001001101010',Q:'010101101110011',Z:'111001010100111',' ':'000000000000000'};
 function pixText(s,x,y,c,center){const w=s.length*4-1;let cx=Math.round(center?x-w/2:x);for(const ch of s){const g=PIXFONT[ch]||PIXFONT[' '];for(let i=0;i<15;i++)if(g[i]=='1')P(cx+i%3,y+(i/3|0),1,1,c);cx+=4}}
 /* club furniture art */
-function drawAmp(o){const X=o.x*T,Y=o.y*T;P(X+1,Y-10,14,26,'#1f1f25');P(X+2,Y-9,12,10,'#3a3a44');P(X+4,Y-7,8,6,'#26262e');P(X+2,Y+3,12,11,'#3a3a44');P(X+5,Y+5,6,6,'#26262e');P(X+2,Y-12,12,2,'#c9bfa9');P(X+10,Y-11,2,1,'#e04a3a')}
-function drawDrums(o){const X=o.x*T,Y=o.y*T,on=mode=='gig';const b=on&&(now*4|0)%2?1:0;
-  P(X+9,Y+2,14,12,'#e04a3a');P(X+11,Y+4,10,8,'#f4f0e6');P(X+15,Y+6,2,4,'#e04a3a');P(X+1,Y-2,8,6,'#c9bfa9');P(X+2,Y-1,6,4,'#e8e2d4');P(X+23,Y-2,8,6,'#c9bfa9');P(X+24,Y-1,6,4,'#e8e2d4');
-  P(X,Y-8-b,9,2,'#e0c070');P(X+4,Y-6,1,8,'#888');P(X+24,Y-9+b,9,2,'#e0c070');P(X+28,Y-7,1,9,'#888')}
-function drawKeys(o){const X=o.x*T,Y=o.y*T;P(X+2,Y+8,2,7,'#555');P(X+28,Y+8,2,7,'#555');P(X,Y+2,32,7,'#26262e');P(X+2,Y+3,28,4,'#f4f4f4');for(let i=0;i<14;i++)if(i%7!=2&&i%7!=6)P(X+4+i*2,Y+3,1,2,'#26262e')}
-function drawMic(o){const X=o.x*T,Y=o.y*T;P(X+7,Y-6,2,18,'#666');P(X+4,Y+12,8,2,'#444');P(X+6,Y-9,4,4,'#999');P(X+7,Y-8,2,2,'#555')}
-function drawGtrStand(o){const X=o.x*T,Y=o.y*T;P(X+6,Y+12,4,2,'#333');if(guy.pose&&guy.pose.gig)return;P(X+4,Y+3,8,9,'#e04a3a');P(X+5,Y+4,6,7,'#f06a5c');P(X+7,Y+6,2,2,'#1a0d20');P(X+7,Y-7,2,10,'#3a2416');P(X+6,Y-9,4,3,'#1a1a1a')}
-function drawVanity(o){const X=o.x*T,Y=o.y*T;P(X+1,Y-12,14,10,'#f4f0e6');P(X+2,Y-11,12,8,'#bfe3f0');for(let i=0;i<4;i++){P(X+1+i*4,Y-13,2,2,'#fff2a8')}P(X+1,Y-1,14,14,'#6e4128');P(X+1,Y-1,14,3,'#8a5434');P(X+3,Y,3,2,'#e85a8a')}
-function drawRider(o){const X=o.x*T,Y=o.y*T;P(X+1,Y+2,30,11,'#3a2a20');P(X+1,Y+2,30,2,'#5a3b2a');P(X+3,Y+3,8,5,'#fff');P(X+4,Y+3,2,2,'#e04a3a');P(X+7,Y+4,2,2,'#ffd23f');P(X+14,Y+1,3,6,'#8fd0f5');P(X+18,Y+1,3,6,'#8fd0f5');P(X+23,Y+3,6,5,'#e8b04a');P(X+3,Y+13,2,3,'#3a2a20');P(X+27,Y+13,2,3,'#3a2a20')}
-function drawBar(o){const X=o.x*T,Y=o.y*T;P(X-2,Y,20,80,'#4e2d1b');P(X-2,Y,4,80,'#7a4a2e');P(X+2,Y,14,80,'#5e3520');for(let i=0;i<5;i++){P(X-6,Y+4+i*16,5,6,'#2b2b2b');P(X-5,Y+3+i*16,3,1,'#c9965c')}P(X+4,Y+20,3,6,'#e0c070');P(X+9,Y+20,3,6,'#e0c070');P(X+4,Y+52,2,4,'#7be08a')}
-function drawBarShelf(o){const X=o.x*T,Y=o.y*T;P(X+4,Y,12,80,'#2b1a20');const C=['#5fae6a','#c0392b','#e8b04a','#8fd0f5','#9b6fc9'];for(let r=0;r<4;r++){P(X+4,Y+14+r*18,12,2,'#5e3520');for(let i=0;i<3;i++)P(X+6+i*3,Y+6+r*18,2,8,C[(r+i)%5])}}
-function drawRoundTable(o){const X=o.x*T,Y=o.y*T;P(X+3,Y+13,10,3,'rgba(0,0,0,.25)');P(X+7,Y+6,2,8,'#333');P(X+2,Y+2,12,6,'#7a4a2e');P(X+3,Y+1,10,1,'#9a6a43');P(X+6,Y,2,3,'#fff2a8');P(X+6,Y-1,2,1,'#ff9b4e')}
-function drawJukebox(o){const X=o.x*T,Y=o.y*T,u=using(o);P(X+1,Y-12,14,28,'#8a2f5f');P(X+2,Y-14,12,4,'#ffd23f');P(X+3,Y-9,10,8,u?['#ff5d9e','#5fd3e8','#ffd23f'][(now*4|0)%3]:'#5e1f40');P(X+3,Y+1,10,2,'#e0c070');P(X+3,Y+5,10,8,'#5e1f40');for(let i=0;i<4;i++)P(X+4+i*2,Y+6,1,6,'#c9bfa9')}
-function drawMerch(o){const X=o.x*T,Y=o.y*T;P(X+1,Y+2,30,11,'#2b2b2b');P(X+1,Y+2,30,2,'#444');P(X+3,Y+4,8,6,'#e04a3a');P(X+5,Y+3,4,1,'#e04a3a');P(X+13,Y+4,8,6,'#ffd23f');P(X+15,Y+3,4,1,'#ffd23f');P(X+23,Y+4,6,6,'#f4f0e6');P(X+3,Y+13,2,3,'#2b2b2b');P(X+27,Y+13,2,3,'#2b2b2b')}
+function drawAmp(o){drawSprite('club_amp',o.x*T,o.y*T-12)}
+function drawDrums(o){const X=o.x*T,Y=o.y*T,on=mode=='gig';drawSprite('club_drums',X,Y-8);if(on){const k=(now*8|0)%7;P(X+1+k,Y-6,2,1,'#fff6c8');P(X+24+(6-k),Y-7,2,1,'#fff6c8')}}
+function drawKeys(o){drawSprite('club_keys',o.x*T,o.y*T)}
+function drawMic(o){drawSprite('club_mic',o.x*T,o.y*T-8)}
+function drawGtrStand(o){drawSprite(guy.pose&&guy.pose.gig?'club_guitar_stand_empty':'club_guitar_stand',o.x*T,o.y*T-8)}
+function drawVanity(o){drawSprite('club_vanity',o.x*T,o.y*T-12)}
+function drawRider(o){drawSprite('club_rider',o.x*T,o.y*T-2)}
+function drawBar(o){drawSprite('club_bar',o.x*T-16,o.y*T)}
+function drawBarShelf(o){drawSprite('club_bar_shelf',o.x*T,o.y*T)}
+function drawRoundTable(o){const X=o.x*T,Y=o.y*T,f=(now*9|0)%3;drawSprite('club_round_table',X,Y);P(X+7,Y+1+(f==2?1:0),2,f==2?1:2,f?'#ffb84a':'#fff2a8');P(X+7+(f==1?1:0),Y+1,1,1,'#fff6d8')}
+// Playing: the dim glass keys light up in cycling colours.
+const JUKE_LIT=[{1:'#ff5d9e',t:'#ff8fbe',2:'#ffd23f',3:'#fff2a8'},{1:'#5fd3e8',t:'#9fe6f2',2:'#ff5d9e',3:'#ffd0e4'},{1:'#ffd23f',t:'#ffe88a',2:'#5fd3e8',3:'#e8fbff'}];
+function drawJukebox(o){drawSprite('club_jukebox',o.x*T,o.y*T-12,using(o)?JUKE_LIT[(now*4|0)%3]:null)}
+function drawMerch(o){drawSprite('club_merch',o.x*T,o.y*T-4)}
 
 /* band and club staff */
 const BAND=[
