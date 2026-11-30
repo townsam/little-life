@@ -14,7 +14,7 @@ function groceryDecor(){
 /* art */
 // Aisle shelving built from tileable segments; each aisle recolours the five product colours (keys 1-5 and shades).
 const SHELF_PALS={};function shelfPal(o){if(!o.pal)return null;const k=o.pal.slice(0,5).join();return SHELF_PALS[k]||(SHELF_PALS[k]=Object.fromEntries(o.pal.slice(0,5).flatMap((c,i)=>[[String(i+1),c],['!@#$%'[i],shade(c,-.38)]])))}
-function drawShelf(o){const X=o.x*T,Y=o.y*T,v=shelfPal(o);for(let i=0;i<o.w;i++)drawSprite('grocery_shelf_'+(i==0?'l':i==o.w-1?'r':'m'),X+i*T,Y-8,v)}
+function drawAisle(o){const X=o.x*T,Y=o.y*T,v=shelfPal(o);for(let i=0;i<o.w;i++)drawSprite('grocery_shelf_'+(i==0?'l':i==o.w-1?'r':'m'),X+i*T,Y-8,v)}
 function drawFreezer(o){const X=o.x*T,Y=o.y*T;for(let i=0;i<o.w;i++)drawSprite('grocery_freezer_'+(i==0?'l':i==o.w-1?'r':'m'),X+i*T,Y-12)}
 function drawBakery(o){drawSprite('grocery_bakery',o.x*T,o.y*T-12)}
 function drawProduce(o){drawSprite('grocery_produce',o.x*T,o.y*T)}
@@ -61,11 +61,11 @@ SC.grocery.objs.push(
  {id:'gtable',n:'Café table',x:1,y:4,w:2,h:1,st:[1,5],draw:drawTable,menu:()=>[['Sit for a minute',groceryActs.sit]]},
  {id:'freezer',n:'Freezers',x:6,y:1,w:6,h:1,st:[9,2],tall:1,draw:drawFreezer,menu:()=>[cartItem('pizza')]},
  {id:'dairy',n:'Dairy case',x:13,y:1,w:5,h:1,st:[15,2],tall:1,draw:drawFreezer,menu:()=>[cartItem('dairy')]},
- {id:'shelfa',n:'Aisle 1: Pantry staples',x:4,y:6,w:7,h:1,st:[7,7],tall:1,pal:['#c8843a','#e8b86a','#e04a3a','#f4f0e6','#5fae6a'],draw:drawShelf,menu:()=>[cartItem('pantry')]},
- {id:'shelfb',n:'Aisle 2: Snacks and drinks',x:14,y:6,w:7,h:1,st:[17,7],tall:1,pal:['#e04a3a','#ffd23f','#5fb7f0','#e85a8a','#7be08a'],draw:drawShelf,menu:()=>[cartItem('snacks')]},
- {id:'shelfc',n:'Aisle 3: Spices and specialty',x:4,y:9,w:7,h:1,st:[7,10],tall:1,pal:['#b5523b','#8a5a32','#ffd23f','#3f8f3f','#c0392b'],draw:drawShelf,
+ {id:'shelfa',n:'Aisle 1: Pantry staples',x:4,y:6,w:7,h:1,st:[7,7],tall:1,pal:['#c8843a','#e8b86a','#e04a3a','#f4f0e6','#5fae6a'],draw:drawAisle,menu:()=>[cartItem('pantry')]},
+ {id:'shelfb',n:'Aisle 2: Snacks and drinks',x:14,y:6,w:7,h:1,st:[17,7],tall:1,pal:['#e04a3a','#ffd23f','#5fb7f0','#e85a8a','#7be08a'],draw:drawAisle,menu:()=>[cartItem('snacks')]},
+ {id:'shelfc',n:'Aisle 3: Spices and specialty',x:4,y:9,w:7,h:1,st:[7,10],tall:1,pal:['#b5523b','#8a5a32','#ffd23f','#3f8f3f','#c0392b'],draw:drawAisle,
   menu:()=>[cookSkill()>=2?cartItem('gourmet',' (next home meal is a feast)'):['Gourmet ingredients (needs cooking skill 2)',()=>null,true]]},
- {id:'shelfd',n:'Aisle 4: Bulk and household',x:14,y:9,w:7,h:1,st:[17,10],tall:1,pal:['#9aa3ab','#f4f0e6','#5fb7f0','#c9d3da','#e8a050'],draw:drawShelf,menu:()=>[cartItem('bulk')]},
+ {id:'shelfd',n:'Aisle 4: Bulk and household',x:14,y:9,w:7,h:1,st:[17,10],tall:1,pal:['#9aa3ab','#f4f0e6','#5fb7f0','#c9d3da','#e8a050'],draw:drawAisle,menu:()=>[cartItem('bulk')]},
  {id:'produce',n:'Produce',x:23,y:6,w:3,h:2,st:[24,8],draw:drawProduce,menu:()=>[cartItem('veg')]},
  {id:'sample',n:'Free samples',x:7,y:12,w:2,h:1,st:[7,13],draw:drawSample,menu:()=>[['Try a free sample',groceryActs.sample,!!(GROCERY.sampled===S.day)]]},
  {id:'register',n:'Checkout',x:17,y:12,w:2,h:1,st:[17,13],draw:drawConveyor,menu:()=>[[cart.length?`Pay for your cart ($${cartTotal()})`:'Your cart is empty',groceryActs.pay,!cart.length],...(cart.length?[['Put everything back',groceryActs.empty]]:[])]},
