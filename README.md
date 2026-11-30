@@ -49,6 +49,7 @@ css/style.css            all styles
 js/core.js               constants, home map, game state, save/load
 js/sprites.js            pixel-art helpers and the character sprite (Leo and NPCs)
 js/artkit.js             cached modular pixel-grid sprites and palette-swap presets
+js/npcart.js             NPC sprites: Leo's ArtKit body recoloured per person, plus hairstyle heads, glasses and mustaches
 js/home/furniture.js     home, garage and yard objects: drawing, menus, the garden
 js/home/actions.js       home actions (each action is a list of steps)
 js/sim.js                pathfinding, action queue, needs, free will
