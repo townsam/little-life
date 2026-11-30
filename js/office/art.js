@@ -12,7 +12,7 @@ function drawCoffee(o){const X=o.x*T,Y=o.y*T,u=using(o);drawSprite('office_coffe
 function drawMicro(o){const X=o.x*T,Y=o.y*T,u=using(o);drawSprite('office_microwave_station',X,Y-16);if(u&&u.heat){P(X+17,Y-6,8,6,'#ffd27a');P(X+19,Y-4,4,2,'#e8a050')}}
 function drawVending(o){drawSprite('office_vending',o.x*T,o.y*T-16)}
 function drawBTable(o){drawTable(o);const X=o.x*T,Y=o.y*T;if(day&&day.cakeOut&&!day.cakeGone){P(X+11,Y+1,10,7,'#fff');P(X+11,Y+4,10,1,'#e85a8a');P(X+13,Y-1,1,2,'#ffd23f');P(X+16,Y-1,1,2,'#ffd23f');P(X+19,Y-1,1,2,'#ffd23f')}}
-function drawBCouch(o){drawSprite('office_couch',o.x*T,o.y*T-4)}
+function drawBCouch(o){drawPropAt('office_couch',o)}
 function drawCooler(o){drawSprite('office_water_cooler',o.x*T,o.y*T-12)}
 function drawCube(o){const X=o.x*T,Y=o.y*T,who=o.owner,mine=who=='leo',sat=mine?(guy.pose&&guy.pose.o===o):npcs.some(n=>n.id==who&&n.present&&n.state=='seat'),oy=Y-6;
   drawSprite('office_cubicle',X,oy);
@@ -26,7 +26,7 @@ function drawArcade(o){const X=o.x*T,Y=o.y*T,u=using(o);drawSprite('home_arcade'
   if(u){P(X+4,Y-8,8,5,['#e04a3a','#2f86c9','#5fae6a'][(now*3|0)%3]);P(X+5+((now*8|0)%5),Y-7+((now*5|0)%3),2,2,'#fff6cc')}}
 function drawConfTable(o){const X=o.x*T,Y=o.y*T;drawSprite('office_conference',X,Y);
   if(day&&day.pizzaOut&&!day.pizzaGone){P(X+44,Y+11,16,11,'#e8d9b0');P(X+46,Y+12,12,8,'#e8b04a');P(X+48,Y+14,2,2,'#c0392b');P(X+53,Y+16,2,2,'#c0392b');P(X+64,Y+11,14,11,'#e8d9b0');P(X+64,Y+11,14,2,'#d4c294')}}
-function drawBossDesk(o){const X=o.x*T,Y=o.y*T;drawSprite('office_boss_desk',X,Y-8);if(day&&day.reportIn){P(X+4,Y+1,11,4,'#fff');P(X+5,Y+2,7,1,'#bbb');P(X+5,Y+3,5,1,'#bbb')}}
+function drawBossDesk(o){const X=o.x*T,Y=o.y*T;if(turned(o)){drawPropAt('office_boss_desk',o);return}drawSprite('office_boss_desk',X,Y-8);if(day&&day.reportIn){P(X+4,Y+1,11,4,'#fff');P(X+5,Y+2,7,1,'#bbb');P(X+5,Y+3,5,1,'#bbb')}}
 function drawCopier(o){const X=o.x*T,Y=o.y*T,w=day&&day.printout;drawSprite('office_copier',X,Y-10);P(X+27,Y-5,1,1,w?((now*3|0)%2?'#7be08a':'#2f5f3a'):'#7be08a');if(w){P(X+1,Y,6,4,'#fff');P(X+2,Y+1,4,1,'#bbb');P(X+2,Y+2,3,1,'#bbb')}}
 function drawSupplies(o){drawSprite('office_supply_shelf',o.x*T,o.y*T-10)}
 function drawStall(o){drawToilet(o);const X=o.x*T,Y=o.y*T;P(X-1,Y-6,2,20,'#9fb3bf');P(X+15,Y-6,2,20,'#9fb3bf');P(X-1,Y-6,2,1,'#c3d3db');P(X+15,Y-6,2,1,'#c3d3db')}

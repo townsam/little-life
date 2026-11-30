@@ -53,7 +53,7 @@ DC.push(
  {id:'dcounter',n:'Counter',x:9,y:9,w:8,h:1,draw:drawDinerCounter},
  ...[[3,12],[7,12],[21,9],[25,9],[21,12],[25,12]].map(([x,y],i)=>({id:'dt'+i,n:'Table',x,y,w:1,h:1,draw:drawDinerTable})),
  {id:'register',n:'Register',x:17,y:13,w:2,h:1,draw:drawRegister},
- {id:'djuke',n:'Jukebox',x:27,y:14,w:1,h:1,st:[26,14],tall:1,draw:drawJukebox,menu:()=>[buy('Play a song on the jukebox',1,dinerActs.jukebox)]},
+ {id:'djuke',n:'Jukebox',x:27,y:14,w:1,h:1,st:[26,14],face:'left',tall:1,draw:drawJukebox,menu:()=>[buy('Play a song on the jukebox',1,dinerActs.jukebox)]},
  {id:'dplant1',n:'Plant',x:1,y:14,w:1,h:1,draw:drawPlant},{id:'dplant2',n:'Plant',x:28,y:7,w:1,h:1,draw:drawPlant},
  {id:'dlamp1',n:'Lamp',x:1,y:16,w:1,h:1,draw:drawLamp,lamp:1},{id:'dlamp2',n:'Lamp',x:28,y:16,w:1,h:1,draw:drawLamp,lamp:1},
  {id:'mycar',n:'Your car',x:6,y:17,w:3,h:2,st:[9,17],draw:drawMyCar,menu:()=>{const e=day&&!day.rushDone,l=e?'Leave before the rush (performance −12)':S.min<14.75*60?'Leave a little early (performance −3)':'Drive home';return[[l,()=>dinerActs.leave(false)],[l+' yourself (driving game)',()=>dinerActs.leave(true)]]}},
