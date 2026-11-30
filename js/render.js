@@ -14,6 +14,11 @@ function sky(){const h=hour();return h<5||h>=20.5?'#1c2456':h<7?'#f3a77e':h<18?'
 function dark(){const h=hour(),m=scene=='club'||scene=='grocery'||scene.startsWith('mall')&&scene!='mall7'?.2:scene=='home'&&S.powerOff?.55:.38;return h>=7&&h<18?0:h>=18&&h<21?(h-18)/3*m:h>=21||h<5?m:(7-h)/2*m}
 
 /* ---------- background ---------- */
+// Floor tile sprites per map character: [base, alt, alt frequency (every Nth tile; -1 = alternate like quarter-turned carpet)].
+const TILE_ART={s:['tile_sidewalk','tile_sidewalk_alt',4],k:['tile_asphalt','tile_asphalt_alt',5],R:['tile_asphalt','tile_asphalt_alt',5],d:['tile_driveway'],
+  g:['tile_garage','tile_garage_alt',6],o:['tile_garage_door'],e:['tile_office_carpet','tile_office_carpet_alt',-1],m:['tile_conference_carpet'],x:['tile_boss_wood'],
+  n:['tile_break_tile'],l:['tile_lobby_stone'],q:['tile_copier_floor'],r:['tile_restroom'],i:['tile_kitchen'],z:['tile_diner_checker'],v:['tile_grocery'],
+  j:['tile_club_floor','tile_club_floor_alt',5],h:['tile_stage','tile_stage_alt',9],u:['tile_greenroom']};
 const PAPER={f:'#8db4d4',b:'#a6dcd0',c:'#edb18c',t:'#f2da8a',g:'#a9b4bd',e:'#d7dde2',n:'#f0d9a8',m:'#c9b8d8',x:'#c8b088',l:'#ece6da',r:'#bfe3ea',q:'#d8d2c4'};
 function drawBG(){G=BG;
   for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){const ch=MAP[y][x],X=x*T,Y=y*T,h=(x*31+y*17)%11;
@@ -28,6 +33,10 @@ function drawBG(){G=BG;
           for(const i of [1,5,9,13]){P(X+i,Y+2,2,12,'#f7f0e2');P(X+i,Y+2,1,1,'#fffdf7');P(X+i+1,Y+3,1,11,'#dfd5c2');P(X+i,Y+13,2,1,'#b8ad99')}}
         else{P(X+6,Y,5,16,'rgba(34,24,44,.12)');P(X+7,Y,2,16,'#cfc4ae');for(const i of [1,5,9,13]){P(X+5,Y+i,6,2,'#f7f0e2');P(X+5,Y+i+1,6,1,'#dfd5c2')}}}
       if(MAP[y-1]&&MAP[y-1][x]=='W')P(X,Y,16,3,'rgba(34,24,44,.22)');continue}
+    const ta=TILE_ART[ch];
+    if(ta&&ART_SPRITES[ta[0]]){const alt=ta[1]&&ART_SPRITES[ta[1]]&&(ta[2]<0?(x+y)%2==1:(x*7+y*13+((x*y)%5))%ta[2]==0);drawSprite(alt?ta[1]:ta[0],X,Y);
+      if(ch=='R'){const top=!MAP[y-1]||MAP[y-1][x]!='R',two=MAP[y+1]&&MAP[y+1][x]=='R';if(top)P(X,Y,16,1,'#3e3e47');if(two&&x%2==0)P(X+3,Y+15,10,2,'#e8c547');else if(!two&&top&&x%2==0)P(X+3,Y+8,10,2,'#e8c547');continue}
+      if(MAP[y-1]&&MAP[y-1][x]=='W')P(X,Y,16,3,'rgba(34,24,44,.16)');if(MAP[y][x-1]=='W')P(X,Y,2,16,'rgba(34,24,44,.10)');continue}
     if(ch=='g'){P(X,Y,16,16,'#a7a49d');P(X,Y,16,1,'#b5b1aa');P(X+(h*3)%14,Y+(h*7)%14,1,1,'#949089');P(X+(h*5)%14,Y+(h*2)%14,1,1,'#bbb7b0');if(x%2==0)P(X,Y,1,16,'#928f88');if(y%2==0)P(X,Y+15,16,1,'#97948d')}
     else if(ch=='o'){P(X,Y,16,16,'#8c8880');P(X,Y+2,16,1,'#6f6b64');P(X,Y+13,16,1,'#6f6b64')}
     else if(ch=='d'){P(X,Y,16,16,'#c2bdb4');P(X,Y,16,1,'#cfc9bf');P(X,Y+15,16,1,'#a8a299');if(x==23)P(X,Y,1,16,'#a8a299');P(X+(h*3)%14,Y+(h*7)%14,1,1,'#b0aaa0')}
@@ -89,10 +98,9 @@ function draw(){G=X0;const cx=Math.round(cam.x),cy=Math.round(cam.y),world=()=>X
   list.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());officeOverlay();if(scene=='club')clubOverlay();if(scene=='diner')dinerOverlay();if(scene.startsWith('mall'))mallOverlay();
   for(const q of parts){if(q.k=='z'){P(q.x,q.y,3,1,'#fff');P(q.x+1,q.y+1,1,1,'#fff');P(q.x,q.y+2,3,1,'#fff')}else if(q.k=='w')P(q.x,q.y,1,2,'#7fc8f0');else if(q.k=='k')P(q.x,q.y,1,1,'#ffb84a');else if(q.k=='g')P(q.x,q.y,3,3,`rgba(130,130,130,${Math.min(.6,q.l*.4)})`);else if(q.k=='n'){P(q.x,q.y,2,2,'#ffd23f');P(q.x+1,q.y-3,1,3,'#ffd23f')}else P(q.x,q.y,q.k=='p'?3:2,q.k=='p'?3:2,`rgba(255,255,255,${Math.min(1,q.l*.7)})`)}
   if(mark){const r=mark.l>.3?5:3;P(mark.x-r,mark.y-1,r*2,2,'#ffd23f');P(mark.x-1,mark.y-r/2-1,2,r+2,'#ffd23f')}
-  X0.setTransform(1,0,0,1,0,0);const d=dark();if(d){X0.fillStyle=`rgba(20,12,50,${d})`;X0.fillRect(0,0,320,192)}
+  renderLighting(cx,cy);X0.setTransform(1,0,0,1,0,0);
   if(scene=='office'&&day&&day.drillOn&&(now*3|0)%2){X0.fillStyle='rgba(255,40,40,.14)';X0.fillRect(0,0,320,192)}
-  world();if(d>.05){X0.globalCompositeOperation='lighter';for(const o of objs)if(o.lamp){const x=o.x*T+8,y=o.y*T-10,g=X0.createRadialGradient(x,y+14,2,x,y+14,44);g.addColorStop(0,`rgba(255,214,130,${d*.7})`);g.addColorStop(1,'rgba(255,214,130,0)');X0.fillStyle=g;X0.fillRect(x-44,y-30,88,88)}X0.globalCompositeOperation='source-over'}
-  if(p&&p.tv){X0.globalCompositeOperation='lighter';X0.fillStyle='rgba(70,110,200,.10)';X0.fillRect(156,12,44,60);X0.globalCompositeOperation='source-over'}
+  world();
   if(mode=='play'&&!(p&&p.sleep)){const k=NEEDS.map(x=>x.k).sort((a,b)=>S.need[a]-S.need[b])[0];if(S.need[k]<25)bubble(HEAD[0]+6,HEAD[1]-16,k)}
   drawGoal();
   X0.setTransform(1,0,0,1,0,0)}
