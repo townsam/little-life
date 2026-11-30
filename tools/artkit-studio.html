@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Life — ArtKit Studio (Inspector & PNG ⇄ ArtKit Converter)</title>
+<style>
+  :root {
+    --bg: #121018;
+    --panel: #1b1824;
+    --card: #14111c;
+    --border: #2f2a42;
+    --text: #f3efe8;
+    --muted: #a69eb8;
+    --gold: #f0c75e;
+    --green: #7be08a;
+    --blue: #5fb7f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    min-height: 100vh; display: flex; flex-direction: column;
+  }
+  header {
+    padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 15px; }
+  header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .h-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  button, .file-btn {
+    background: #242034; color: var(--text); border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: background .12s, border-color .12s;
+  }
+  button:hover, .file-btn:hover { background: #302a45; border-color: #494168; }
+  button.primary { background: var(--gold); color: #191420; border-color: var(--gold); }
+  button.primary:hover { background: #f5d47a; }
+  button.active { background: var(--gold); color: #191420; border-color: var(--gold); }
+  input[type="file"] { display: none; }
+  main {
+    display: grid; grid-template-columns: 240px 1fr 330px; gap: 14px;
+    padding: 14px; flex: 1; min-height: 0;
+  }
+  @media (max-width: 1020px) { main { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 0;
+  }
+  .panel h2 {
+    margin: 0; font-size: 11.5px; text-transform: uppercase; letter-spacing: .7px;
+    color: var(--gold); display: flex; justify-content: space-between; align-items: center;
+  }
+  .spr-list {
+    display: flex; flex-direction: column; gap: 6px; overflow: auto; flex: 1;
+  }
+  .spr-item {
+    display: flex; align-items: center; gap: 10px; padding: 7px 8px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    cursor: pointer; text-align: left; width: 100%;
+  }
+  .spr-item:hover { border-color: #4a4168; }
+  .spr-item.active { border-color: var(--gold); background: #221d33; }
+  .spr-thumb {
+    width: 36px; height: 36px; background: #1e1b2c; border-radius: 5px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .spr-thumb canvas { image-rendering: pixelated; max-width: 32px; max-height: 32px; }
+  .spr-meta { min-width: 0; flex: 1; }
+  .spr-name { font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spr-dim { font-size: 11px; color: var(--muted); }
+  .zone-grp { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+  .zone-hdr {
+    font-size: 11px; font-weight: 700; color: var(--gold); display: flex; justify-content: space-between;
+    padding: 3px 2px; border-bottom: 1px solid var(--border);
+  }
+  .zone-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 4px 7px; border-radius: 6px; background: var(--card); border: 1px solid transparent;
+    font-size: 11.5px; color: var(--text); text-align: left; width: 100%;
+  }
+  .zone-row.ready { cursor: pointer; border-color: #29382e; }
+  .zone-row.ready:hover { border-color: var(--gold); }
+  .zone-row.todo { opacity: .72; cursor: default; }
+  .ztag { font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 999px; text-transform: uppercase; flex-shrink: 0; }
+  .ztag.ok { background: #1e3326; color: var(--green); }
+  .ztag.shared { background: #1c2c3d; color: var(--blue); }
+  .ztag.todo { background: #33271c; color: var(--gold); }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .seg {
+    display: flex; gap: 3px; background: #100e16; padding: 3px;
+    border-radius: 7px; border: 1px solid var(--border);
+  }
+  .seg button { border: 0; background: transparent; padding: 4px 8px; font-size: 11.5px; color: var(--muted); }
+  .seg button.active { background: var(--gold); color: #191420; }
+  .stage {
+    flex: 1; background: #0b0912; border: 1px solid var(--border); border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 16px; gap: 10px; overflow: auto; min-height: 320px; position: relative;
+  }
+  .stage.drag { border-color: var(--gold); background: #181426; }
+  canvas#editor {
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    box-shadow: 0 10px 30px rgba(0,0,0,.55); border: 1px solid #3c3457;
+    cursor: crosshair;
+  }
+  .status { font-size: 11.5px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .pal-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 5px;
+    max-height: 170px; overflow: auto;
+  }
+  .swatch {
+    display: flex; align-items: center; gap: 5px; padding: 4px 6px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+    font-size: 11px; cursor: pointer;
+  }
+  .swatch.active { border-color: var(--gold); background: #26203a; }
+  .chip {
+    width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(255,255,255,.22); flex-shrink: 0;
+  }
+  .chip.trans {
+    background: repeating-conic-gradient(#555 0% 25%, #222 0% 50%) 50% / 8px 8px;
+  }
+  textarea {
+    width: 100%; flex: 1; min-height: 170px; background: #0e0c14; color: #dcd6eb;
+    border: 1px solid var(--border); border-radius: 7px; padding: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px; line-height: 1.4; resize: vertical;
+  }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  select, input[type="text"] {
+    background: #0e0c14; color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 8px; font-size: 12px;
+  }
+  .toast {
+    position: fixed; bottom: 16px; right: 16px; background: #221d33;
+    border: 1px solid var(--gold); color: var(--text); padding: 8px 13px;
+    border-radius: 8px; font-size: 12.5px; box-shadow: 0 8px 24px rgba(0,0,0,.5);
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Little Life — ArtKit Studio</h1>
+    <p>Inspect sprites in <code>js/artkit.js</code>, track per-zone coverage, edit pixels, and convert PNG ⇄ ArtKit grid</p>
+  </div>
+  <div class="h-actions">
+    <label class="file-btn">Upload PNG → Replace/New<input type="file" id="upPng" accept="image/png"></label>
+    <label class="file-btn">Upload JSON / artkit.js<input type="file" id="upJs" accept=".json,.js"></label>
+    <button id="btnDlPng1">Download 1× PNG</button>
+    <button id="btnDlPng8">Download 8× PNG</button>
+    <button class="primary" id="btnDlArtkit">Download artkit.js</button>
+  </div>
+</header>
+
+<main>
+  <!-- Left: Sprite Library & Zone Checklist -->
+  <section class="panel">
+    <h2>
+      <span class="seg" id="sideSeg" style="width:100%">
+        <button data-tab="sprites" class="active" style="flex:1">Sprites (<span id="sprCount">0</span>)</button>
+        <button data-tab="zones" style="flex:1">Zones</button>
+      </span>
+    </h2>
+    <div id="spritesPane" style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0">
+      <div class="row">
+        <button id="btnNewSpr" style="flex:1">+ Blank 16×16</button>
+        <label class="file-btn" style="flex:1;justify-content:center">+ PNG Sprite<input type="file" id="upNewPng" accept="image/png"></label>
+      </div>
+      <div class="spr-list" id="sprList"></div>
+    </div>
+    <div id="zonesPane" class="spr-list" style="display:none"></div>
+  </section>
+
+  <!-- Center: Zoomed Inspector & Quick Pixel Editor -->
+  <section class="panel">
+    <div class="toolbar">
+      <div class="row">
+        <strong id="curTitle" style="font-size:14px">—</strong>
+        <select id="palPreset"><option value="">Base palette</option></select>
+      </div>
+      <div class="row">
+        <div class="seg" id="bgSeg">
+          <button data-bg="checker" class="active">Checker</button>
+          <button data-bg="travertine">Travertine</button>
+          <button data-bg="oak">Oak</button>
+          <button data-bg="dark">Dark</button>
+        </div>
+        <div class="seg" id="zoomSeg">
+          <button data-z="6">6×</button>
+          <button data-z="10" class="active">10×</button>
+          <button data-z="14">14×</button>
+        </div>
+        <button id="btnGrid" class="active">Grid</button>
+        <button id="btnUndo">Undo</button>
+      </div>
+    </div>
+
+    <div class="stage" id="dropZone">
+      <canvas id="editor"></canvas>
+      <div class="status" id="statusBar">
+        <span>Click/drag to paint · Right-click to pick color · Drop a 1× PNG here to convert</span>
+      </div>
+    </div>
+
+    <div class="row" style="justify-content:space-between">
+      <div class="row">
+        <span style="font-size:11.5px;color:var(--muted)">Brush:</span>
+        <span id="brushBadge" class="swatch active" style="cursor:default"></span>
+        <input type="color" id="addColorVal" value="#e8c468" title="Pick new color">
+        <button id="btnAddColor">+ Add Color</button>
+      </div>
+      <div class="row">
+        <button id="btnFlipH">Flip H</button>
+        <button id="btnDlJson">Download Sprite JSON</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right: Palette & ArtKit Format Converter -->
+  <section class="panel">
+    <h2>Palette Keys <span id="palCount">0</span></h2>
+    <div class="pal-grid" id="palGrid"></div>
+
+    <h2 style="margin-top:4px">ArtKit Grid Format (JSON)</h2>
+    <textarea id="jsonBox" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="btnApplyJson" class="primary" style="flex:1">Apply JSON Edits</button>
+      <button id="btnCopyJson" style="flex:1">Copy JSON</button>
+      <button id="btnCopyJs" style="flex:1">Copy JS Entry</button>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="../js/artkit.js"></script>
+<script>
+// Fallback empty containers if opened without ../js/artkit.js
+if (typeof ART_SPRITES === 'undefined') window.ART_SPRITES = {};
+if (typeof ART_PALS === 'undefined') window.ART_PALS = {};
+
+const KEY_POOL = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*-+=?~';
+let sprites = JSON.parse(JSON.stringify(ART_SPRITES));
+let pals = JSON.parse(JSON.stringify(ART_PALS));
+let curName = Object.keys(sprites)[0] || null;
+let bgMode = 'checker', zoom = 10, showGrid = true, activePreset = '', brushKey = '.';
+let undoStack = [], painting = false;
+
+const ed = document.getElementById('editor'), ctx = ed.getContext('2d');
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+function toast(msg) {
+  toastEl.textContent = msg; toastEl.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+
+function rgbaToCss(r, g, b, a) {
+  if (a === 0) return null;
+  if (a === 255) return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+  return `rgba(${r},${g},${b},${+(a / 255).toFixed(2)})`;
+}
+
+function normColor(c) {
+  if (!c) return null;
+  const tmp = document.createElement('canvas'); tmp.width = tmp.height = 1;
+  const g = tmp.getContext('2d'); g.fillStyle = c; g.fillRect(0, 0, 1, 1);
+  const [r, gr, b, a] = g.getImageData(0, 0, 1, 1).data;
+  return rgbaToCss(r, gr, b, a);
+}
+
+function renderSpriteCanvas(sp, override) {
+  const c = document.createElement('canvas'); c.width = sp.w; c.height = sp.h;
+  const g = c.getContext('2d');
+  const pal = override ? Object.assign({}, sp.pal, override) : sp.pal;
+  for (let y = 0; y < sp.h; y++) {
+    const row = sp.rows[y] || '';
+    for (let x = 0; x < sp.w; x++) {
+      const col = pal[row[x]];
+      if (col) { g.fillStyle = col; g.fillRect(x, y, 1, 1); }
+    }
+  }
+  return c;
+}
+
+function buildList() {
+  const list = document.getElementById('sprList');
+  list.innerHTML = '';
+  const names = Object.keys(sprites);
+  document.getElementById('sprCount').textContent = names.length;
+  for (const name of names) {
+    const sp = sprites[name];
+    const btn = document.createElement('button');
+    btn.className = 'spr-item' + (name === curName ? ' active' : '');
+    const thumb = document.createElement('div'); thumb.className = 'spr-thumb';
+    const tc = renderSpriteCanvas(sp);
+    const scale = Math.min(32 / sp.w, 32 / sp.h);
+    tc.style.width = Math.max(8, Math.round(sp.w * scale)) + 'px';
+    tc.style.height = Math.max(8, Math.round(sp.h * scale)) + 'px';
+    thumb.appendChild(tc);
+    const meta = document.createElement('div'); meta.className = 'spr-meta';
+    meta.innerHTML = `<div class="spr-name">${name}</div><div class="spr-dim">${sp.w}×${sp.h} · ${Object.keys(sp.pal).length - 1} colors</div>`;
+    btn.appendChild(thumb); btn.appendChild(meta);
+    btn.onclick = () => { curName = name; undoStack = []; activePreset = ''; document.getElementById('palPreset').value = ''; selectDefaultBrush(); refreshAll(); };
+    list.appendChild(btn);
+  }
+}
+
+function buildPresets() {
+  const sel = document.getElementById('palPreset');
+  sel.innerHTML = '<option value="">Base palette</option>';
+  for (const k of Object.keys(pals)) {
+    const opt = document.createElement('option'); opt.value = k; opt.textContent = 'Preset: ' + k;
+    sel.appendChild(opt);
+  }
+  sel.value = activePreset;
+}
+
+function selectDefaultBrush() {
+  if (!curName) return;
+  const keys = Object.keys(sprites[curName].pal).filter(k => k !== '.');
+  brushKey = keys[0] || '.';
+}
+
+function buildPaletteUI() {
+  const grid = document.getElementById('palGrid');
+  grid.innerHTML = '';
+  if (!curName) return;
+  const sp = sprites[curName];
+  const ov = activePreset ? pals[activePreset] : null;
+  const pal = ov ? Object.assign({}, sp.pal, ov) : sp.pal;
+  const keys = Object.keys(sp.pal);
+  document.getElementById('palCount').textContent = keys.length;
+  for (const k of keys) {
+    const col = pal[k];
+    const div = document.createElement('div');
+    div.className = 'swatch' + (k === brushKey ? ' active' : '');
+    div.title = k === '.' ? 'Transparent (Eraser)' : `${k}: ${col}`;
+    div.innerHTML = `<span class="chip${col ? '' : ' trans'}" style="${col ? 'background:' + col : ''}"></span><code>${k === '.' ? '·' : k}</code>`;
+    div.onclick = () => { brushKey = k; buildPaletteUI(); };
+    grid.appendChild(div);
+  }
+  const bCol = pal[brushKey];
+  document.getElementById('brushBadge').innerHTML = `<span class="chip${bCol ? '' : ' trans'}" style="${bCol ? 'background:' + bCol : ''}"></span><code>${brushKey === '.' ? 'Erase' : brushKey}</code>`;
+}
+
+function drawStage() {
+  if (!curName) return;
+  const sp = sprites[curName];
+  document.getElementById('curTitle').textContent = `${curName} (${sp.w}×${sp.h})`;
+  ed.width = sp.w * zoom; ed.height = sp.h * zoom;
+
+  // Background
+  for (let y = 0; y < sp.h; y++) for (let x = 0; x < sp.w; x++) {
+    let bg = '#1a1726';
+    if (bgMode === 'checker') bg = ((x + y) % 2) ? '#2b273b' : '#211e2e';
+    else if (bgMode === 'travertine') bg = (((x >> 4) + (y >> 4)) % 2) ? '#efe7da' : '#e6dccb';
+    else if (bgMode === 'oak') bg = (y % 4 === 3) ? '#ae7d4c' : '#c99762';
+    ctx.fillStyle = bg; ctx.fillRect(x * zoom, y * zoom, zoom, zoom);
+  }
+
+  // Pixels
+  const ov = activePreset ? pals[activePreset] : null;
+  const pal = ov ? Object.assign({}, sp.pal, ov) : sp.pal;
+  for (let y = 0; y < sp.h; y++) {
+    const row = sp.rows[y] || '';
+    for (let x = 0; x < sp.w; x++) {
+      const col = pal[row[x]];
+      if (col) { ctx.fillStyle = col; ctx.fillRect(x * zoom, y * zoom, zoom, zoom); }
+    }
+  }
+
+  // Pixel grid + 16px tile boundary
+  if (showGrid && zoom >= 6) {
+    ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1;
+    for (let x = 1; x < sp.w; x++) {
+      ctx.strokeStyle = x % 16 === 0 ? 'rgba(240,199,94,.45)' : 'rgba(255,255,255,.08)';
+      ctx.beginPath(); ctx.moveTo(x * zoom + .5, 0); ctx.lineTo(x * zoom + .5, sp.h * zoom); ctx.stroke();
+    }
+    for (let y = 1; y < sp.h; y++) {
+      ctx.strokeStyle = y % 16 === 0 ? 'rgba(240,199,94,.45)' : 'rgba(255,255,255,.08)';
+      ctx.beginPath(); ctx.moveTo(0, y * zoom + .5); ctx.lineTo(sp.w * zoom, y * zoom + .5); ctx.stroke();
+    }
+  }
+}
+
+function updateJsonBox() {
+  if (!curName) return;
+  const sp = sprites[curName];
+  document.getElementById('jsonBox').value = JSON.stringify({ name: curName, w: sp.w, h: sp.h, pal: sp.pal, rows: sp.rows }, null, 2);
+}
+
+const ZONE_MANIFEST = [
+  { z: 'Leo (Character)', items: [
+    ['Walk South', 'leo_down_0'], ['Walk North', 'leo_up_0'], ['Walk East/West', 'leo_right_0'],
+    ['Sitting', 'leo_sit_down'], ['Sleeping Head', 'leo_head_closed'], ['Shower / Hot Tub', 'leo_shower'],
+    ['Lying / Nap', 'leo_lie'], ['Playing Guitar', 'leo_guitar_0'], ['Working Hands', 'leo_busy_up_0']
+  ]},
+  { z: 'Home · Interior', items: [
+    ['Bed (Closed)', 'home_bed'], ['Bed (Tucked)', 'home_bed_tucked'], ['Computer Desk', 'home_desk'],
+    ['Wardrobe (Closed)', 'home_wardrobe'], ['Wardrobe (Open)', 'home_wardrobe_open'],
+    ['Shower Stall', 'home_shower'], ['Bathroom Sink', 'home_sink'], ['Toilet', 'home_toilet'],
+    ['Bookshelf', 'home_bookshelf'], ['TV & Console', 'home_tv_console'], ['Couch', 'home_couch'],
+    ['Houseplant', 'potted_houseplant', 1], ['Guitar Stand', 'home_guitar_stand'],
+    ['Stove', 'home_stove'], ['Kitchen Counter', 'home_counter'], ['Fridge (Closed)', 'home_fridge'],
+    ['Fridge (Open)', 'home_fridge_open'], ['Dining Table', 'cafe_dining_table', 1], ['Trash Bin', 'home_trash']
+  ]},
+  { z: 'Home · Garage & Yard', items: [
+    ['Car (Vertical)', 'home_car'], ['Garage Workbench', 'garage_workbench'], ['Garage Shelf', 'garage_shelf'],
+    ['Backyard Tree', 'yard_tree'], ['Yard Bush', 'yard_bush'], ['BBQ Grill', 'yard_grill'],
+    ['Picnic Table', 'yard_picnic'], ['Hammock', 'yard_hammock'], ['Mailbox', 'yard_mailbox'],
+    ['Street Lamp', 'street_lamp', 1]
+  ]},
+  { z: 'Home · Shop Extras', items: [
+    ['Aquarium', 'home_aquarium'], ['Espresso Machine', 'home_espresso'],
+    ['Arcade Cabinet', 'home_arcade'], ['Hot Tub', 'home_hottub']
+  ]},
+  { z: 'Mall & Shared Town', items: [
+    ['Potted Olive Tree', 'potted_olive_tree', 1], ['Oak Lounge Bench', 'oak_lounge_bench', 1],
+    ['Artisan Coffee Cart', 'artisan_coffee_cart', 1], ['Dining Tables', 'cafe_dining_table', 1],
+    ['Houseplants', 'potted_houseplant', 1], ['Street Lamps', 'street_lamp', 1]
+  ]}
+];
+
+function buildZones() {
+  const pane = document.getElementById('zonesPane');
+  pane.innerHTML = '';
+  for (const grp of ZONE_MANIFEST) {
+    const done = grp.items.filter(([, id]) => !!sprites[id]).length;
+    const wrap = document.createElement('div'); wrap.className = 'zone-grp';
+    wrap.innerHTML = `<div class="zone-hdr"><span>${grp.z}</span><span>${done}/${grp.items.length}</span></div>`;
+    for (const [label, id, shared] of grp.items) {
+      const ok = !!sprites[id];
+      const btn = document.createElement('button');
+      btn.className = 'zone-row ' + (ok ? 'ready' : 'todo');
+      btn.innerHTML = `<span>${label}</span><span class="ztag ${ok ? (shared ? 'shared' : 'ok') : 'todo'}">${ok ? (shared ? 'Shared' : 'ArtKit') : 'Todo'}</span>`;
+      if (ok) btn.onclick = () => { curName = id; undoStack = []; activePreset = ''; document.getElementById('palPreset').value = ''; selectDefaultBrush(); refreshAll(); };
+      wrap.appendChild(btn);
+    }
+    pane.appendChild(wrap);
+  }
+}
+
+function refreshAll() {
+  buildList();
+  buildZones();
+  buildPresets();
+  buildPaletteUI();
+  drawStage();
+  updateJsonBox();
+}
+
+// Painting & eyedropper
+function getCell(e) {
+  const r = ed.getBoundingClientRect(), sp = sprites[curName];
+  const x = Math.floor(((e.clientX - r.left) / r.width) * sp.w);
+  const y = Math.floor(((e.clientY - r.top) / r.height) * sp.h);
+  return (x >= 0 && y >= 0 && x < sp.w && y < sp.h) ? [x, y] : null;
+}
+function paintAt(e) {
+  const pos = getCell(e); if (!pos || !curName) return;
+  const [x, y] = pos, sp = sprites[curName];
+  const row = sp.rows[y];
+  if (row[x] === brushKey) return;
+  sp.rows[y] = row.slice(0, x) + brushKey + row.slice(x + 1);
+  drawStage(); updateJsonBox();
+}
+ed.addEventListener('mousedown', e => {
+  if (!curName) return;
+  if (e.button === 2) {
+    const pos = getCell(e);
+    if (pos) { brushKey = sprites[curName].rows[pos[1]][pos[0]]; buildPaletteUI(); toast(`Picked key "${brushKey}"`); }
+    return;
+  }
+  undoStack.push(JSON.stringify(sprites[curName]));
+  if (undoStack.length > 40) undoStack.shift();
+  painting = true; paintAt(e);
+});
+ed.addEventListener('mousemove', e => {
+  const pos = getCell(e);
+  if (pos && curName) {
+    const k = sprites[curName].rows[pos[1]][pos[0]];
+    document.getElementById('statusBar').innerHTML = `<span>Pixel: <strong>(${pos[0]}, ${pos[1]})</strong></span><span>Key: <code>${k}</code> (${sprites[curName].pal[k] || 'transparent'})</span><span>Right-click to eyedrop</span>`;
+  }
+  if (painting) paintAt(e);
+});
+addEventListener('mouseup', () => { if (painting) { painting = false; buildList(); } });
+ed.addEventListener('contextmenu', e => e.preventDefault());
+
+document.getElementById('btnUndo').onclick = () => {
+  if (!undoStack.length || !curName) return;
+  sprites[curName] = JSON.parse(undoStack.pop());
+  refreshAll(); toast('Undid last stroke');
+};
+addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); document.getElementById('btnUndo').click(); }
+});
+
+// PNG -> ArtKit Converter (preserves existing palette keys!)
+function pngToSprite(img, existingPal) {
+  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+  if (w > 128 || h > 128) {
+    if (!confirm(`This PNG is ${w}×${h}px (large for a 16-bit sprite). Convert anyway?`)) return null;
+  }
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+  const data = g.getImageData(0, 0, w, h).data;
+
+  // Map normalized existing colors -> existing single-char keys
+  const colorToKey = new Map();
+  const usedKeys = new Set(['.']);
+  const pal = { '.': null };
+  if (existingPal) {
+    for (const [k, v] of Object.entries(existingPal)) {
+      if (k === '.' || !v) continue;
+      const nc = normColor(v);
+      if (nc && !colorToKey.has(nc)) { colorToKey.set(nc, k); usedKeys.add(k); }
+    }
+  }
+  const nextFreeKey = () => {
+    for (const ch of KEY_POOL) if (!usedKeys.has(ch)) { usedKeys.add(ch); return ch; }
+    return '?';
+  };
+
+  const rows = [];
+  for (let y = 0; y < h; y++) {
+    let row = '';
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const css = rgbaToCss(data[i], data[i + 1], data[i + 2], data[i + 3]);
+      if (!css) { row += '.'; continue; }
+      let k = colorToKey.get(css);
+      if (!k) { k = nextFreeKey(); colorToKey.set(css, k); }
+      pal[k] = (existingPal && existingPal[k] && normColor(existingPal[k]) === css) ? existingPal[k] : css;
+      row += k;
+    }
+    rows.push(row);
+  }
+  return { w, h, pal, rows };
+}
+
+function handlePngFile(file, createNew) {
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    const baseName = file.name.replace(/\.png$/i, '').replace(/[^a-zA-Z0-9_]/g, '_');
+    const targetName = createNew ? (sprites[baseName] ? baseName + '_' + Date.now().toString().slice(-3) : baseName) : (curName || baseName);
+    const existingPal = (!createNew && curName && sprites[curName]) ? sprites[curName].pal : null;
+    const sp = pngToSprite(img, existingPal);
+    if (!sp) return;
+    if (!createNew && curName) undoStack.push(JSON.stringify(sprites[curName]));
+    sprites[targetName] = sp;
+    curName = targetName;
+    selectDefaultBrush();
+    refreshAll();
+    toast(`Converted ${file.name} (${sp.w}×${sp.h}) → ${targetName}`);
+  };
+  img.src = url;
+}
+
+document.getElementById('upPng').onchange = e => { handlePngFile(e.target.files[0], false); e.target.value = ''; };
+document.getElementById('upNewPng').onchange = e => { handlePngFile(e.target.files[0], true); e.target.value = ''; };
+
+// Drag and drop PNG onto stage
+const dz = document.getElementById('dropZone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('drag');
+  const f = e.dataTransfer.files[0];
+  if (f && f.name.toLowerCase().endsWith('.png')) handlePngFile(f, false);
+});
+
+// Upload JSON or artkit.js
+document.getElementById('upJs').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const text = r.result;
+    try {
+      if (f.name.endsWith('.json')) {
+        const obj = JSON.parse(text);
+        const name = obj.name || f.name.replace(/\.json$/i, '');
+        sprites[name] = { w: obj.w, h: obj.h, pal: obj.pal, rows: obj.rows };
+        curName = name; selectDefaultBrush(); refreshAll();
+        toast(`Loaded JSON sprite "${name}"`);
+      } else {
+        const fn = new Function(text + '\nreturn {ART_SPRITES, ART_PALS};');
+        const out = fn();
+        if (out.ART_SPRITES) {
+          sprites = JSON.parse(JSON.stringify(out.ART_SPRITES));
+          if (out.ART_PALS) pals = JSON.parse(JSON.stringify(out.ART_PALS));
+          curName = Object.keys(sprites)[0] || null;
+          selectDefaultBrush(); refreshAll();
+          toast(`Loaded ${Object.keys(sprites).length} sprites from ${f.name}`);
+        }
+      }
+    } catch (err) { toast('Import failed: ' + err.message); }
+  };
+  r.readAsText(f); e.target.value = '';
+};
+
+// Downloads
+function downloadBlob(blob, filename) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function downloadPng(scale) {
+  if (!curName) return;
+  const sp = sprites[curName], ov = activePreset ? pals[activePreset] : null;
+  const src = renderSpriteCanvas(sp, ov);
+  const out = document.createElement('canvas'); out.width = sp.w * scale; out.height = sp.h * scale;
+  const g = out.getContext('2d'); g.imageSmoothingEnabled = false;
+  g.drawImage(src, 0, 0, out.width, out.height);
+  out.toBlob(b => { downloadBlob(b, `${curName}${scale > 1 ? '_' + scale + 'x' : ''}.png`); toast(`Downloaded ${curName}${scale > 1 ? '_' + scale + 'x' : ''}.png`); });
+}
+document.getElementById('btnDlPng1').onclick = () => downloadPng(1);
+document.getElementById('btnDlPng8').onclick = () => downloadPng(8);
+document.getElementById('btnDlJson').onclick = () => {
+  if (!curName) return;
+  downloadBlob(new Blob([document.getElementById('jsonBox').value], { type: 'application/json' }), `${curName}.json`);
+  toast(`Downloaded ${curName}.json`);
+};
+
+function formatSpriteJs(name, sp) {
+  const palPairs = Object.entries(sp.pal).map(([k, v]) => `${/^[a-zA-Z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}:${v === null ? 'null' : JSON.stringify(v)}`).join(',');
+  const rowsStr = sp.rows.map(r => `   ${JSON.stringify(r)}`).join(',\n');
+  return ` ${name}:{w:${sp.w},h:${sp.h},\n  pal:{${palPairs}},\n  rows:[\n${rowsStr}\n  ]}`;
+}
+function buildFullArtkitJs() {
+  const sprBody = Object.entries(sprites).map(([n, sp]) => formatSpriteJs(n, sp)).join(',\n');
+  const palBody = Object.entries(pals).map(([n, p]) => ` ${n}:${JSON.stringify(p)}`).join(',\n');
+  return `// Modular pixel-grid sprite library with offscreen canvas caching, palette swaps and horizontal flipping.\nconst ART_SPRITES={\n${sprBody}\n};\n\nconst ART_PALS={\n${palBody}\n};\n\nconst ART_CACHE={};\nfunction artCanvas(name,variant,flipX){\n const ov=typeof variant=='string'?ART_PALS[variant]:variant;\n const key=(flipX?'F|':'')+name+(variant?'|'+(typeof variant=='string'?variant:JSON.stringify(variant)):'');\n if(ART_CACHE[key])return ART_CACHE[key];\n const sp=ART_SPRITES[name];if(!sp)return null;\n const c=document.createElement('canvas');c.width=sp.w;c.height=sp.h;\n const g=c.getContext('2d'),pal=ov?Object.assign({},sp.pal,ov):sp.pal;\n for(let y=0;y<sp.h;y++){const r=sp.rows[y];for(let x=0;x<sp.w;x++){const col=pal[r[x]];if(col){g.fillStyle=col;g.fillRect(flipX?sp.w-1-x:x,y,1,1)}}}\n return ART_CACHE[key]=c;\n}\nfunction drawSprite(name,x,y,variant,flipX){const c=artCanvas(name,variant,flipX);if(c)G.drawImage(c,Math.round(x),Math.round(y))}\n`;
+}
+document.getElementById('btnDlArtkit').onclick = () => {
+  downloadBlob(new Blob([buildFullArtkitJs()], { type: 'text/javascript' }), 'artkit.js');
+  toast('Downloaded full artkit.js');
+};
+document.getElementById('btnCopyJson').onclick = () => {
+  navigator.clipboard.writeText(document.getElementById('jsonBox').value);
+  toast('Copied sprite JSON');
+};
+document.getElementById('btnCopyJs').onclick = () => {
+  if (!curName) return;
+  navigator.clipboard.writeText(formatSpriteJs(curName, sprites[curName]));
+  toast('Copied JS ART_SPRITES entry');
+};
+document.getElementById('btnApplyJson').onclick = () => {
+  try {
+    const obj = JSON.parse(document.getElementById('jsonBox').value);
+    if (!obj.w || !obj.h || !obj.pal || !Array.isArray(obj.rows) || obj.rows.length !== obj.h) throw new Error('Invalid w/h/pal/rows');
+    for (const r of obj.rows) if (r.length !== obj.w) throw new Error(`Row length mismatch (expected ${obj.w})`);
+    const name = obj.name || curName;
+    if (curName) undoStack.push(JSON.stringify(sprites[curName]));
+    sprites[name] = { w: obj.w, h: obj.h, pal: obj.pal, rows: obj.rows };
+    curName = name; refreshAll(); toast(`Applied JSON edits to ${name}`);
+  } catch (err) { toast('JSON error: ' + err.message); }
+};
+
+// Extra actions
+document.getElementById('btnNewSpr').onclick = () => {
+  const name = prompt('New sprite name:', 'custom_prop'); if (!name) return;
+  const clean = name.replace(/[^a-zA-Z0-9_]/g, '_');
+  sprites[clean] = { w: 16, h: 16, pal: { '.': null, a: '#e8b878', b: '#a86d3b', o: '#472a1c' }, rows: Array(16).fill('.'.repeat(16)) };
+  curName = clean; brushKey = 'a'; refreshAll(); toast(`Created blank 16×16 "${clean}"`);
+};
+document.getElementById('btnAddColor').onclick = () => {
+  if (!curName) return;
+  const sp = sprites[curName], hex = document.getElementById('addColorVal').value;
+  for (const ch of KEY_POOL) {
+    if (!(ch in sp.pal)) { sp.pal[ch] = hex; brushKey = ch; refreshAll(); toast(`Added key "${ch}" (${hex})`); return; }
+  }
+};
+document.getElementById('btnFlipH').onclick = () => {
+  if (!curName) return;
+  undoStack.push(JSON.stringify(sprites[curName]));
+  sprites[curName].rows = sprites[curName].rows.map(r => [...r].reverse().join(''));
+  refreshAll(); toast('Flipped horizontally');
+};
+document.getElementById('palPreset').onchange = e => { activePreset = e.target.value; buildPaletteUI(); drawStage(); };
+document.getElementById('btnGrid').onclick = e => { showGrid = !showGrid; e.target.classList.toggle('active', showGrid); drawStage(); };
+
+function wireSeg(id, cb) {
+  document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => {
+    document.querySelectorAll(`#${id} button`).forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); cb(b); drawStage();
+  });
+}
+wireSeg('bgSeg', b => bgMode = b.dataset.bg);
+wireSeg('zoomSeg', b => zoom = +b.dataset.z);
+document.querySelectorAll('#sideSeg button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#sideSeg button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const isZ = b.dataset.tab === 'zones';
+  document.getElementById('spritesPane').style.display = isZ ? 'none' : 'flex';
+  document.getElementById('zonesPane').style.display = isZ ? 'flex' : 'none';
+});
+
+selectDefaultBrush();
+refreshAll();
+</script>
+</body>
+</html>

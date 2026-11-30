@@ -26,7 +26,8 @@ function drawCube(o){const X=o.x*T,Y=o.y*T,who=o.owner,mine=who=='leo',sat=mine?
 function drawPingpong(o){const X=o.x*T,Y=o.y*T,on=(guy.pose&&guy.pose.o===o)||npcs.some(n=>n.id=='gus'&&n.state=='errand'&&n.errand=='pingpong');
   P(X+4,Y+24,2,7,'#333');P(X+42,Y+24,2,7,'#333');P(X+2,Y+3,44,22,'#2f7d5e');P(X+2,Y+3,44,1,'#fff');P(X+2,Y+24,44,1,'#fff');P(X+2,Y+3,1,22,'#fff');P(X+45,Y+3,1,22,'#fff');P(X+2,Y+13,44,1,'rgba(255,255,255,.5)');P(X+23,Y+1,2,26,'#e8e8e8');
   if(on){const bx=X+5+(Math.sin(now*5)+1)/2*36,by=Y+11-Math.abs(Math.sin(now*10))*5;P(bx,by,2,2,'#fff')}else{P(X+7,Y+7,4,4,'#c0392b');P(X+37,Y+16,4,4,'#c0392b')}}
-function drawArcade(o){const X=o.x*T,Y=o.y*T,u=using(o);P(X+2,Y-14,12,30,'#2b2b3a');P(X+2,Y-14,12,4,'#ffd23f');P(X+4,Y-9,8,7,u?['#e04a3a','#2f86c9','#5fae6a'][(now*3|0)%3]:'#1d2b4a');if(u)P(X+5+((now*8|0)%6),Y-6,2,2,'#fff');P(X+3,Y,10,3,'#444');P(X+5,Y+1,1,1,'#e04a3a');P(X+9,Y+1,1,1,'#2f86c9')}
+function drawArcade(o){const X=o.x*T,Y=o.y*T,u=using(o);drawSprite('home_arcade',X,Y-16);
+  if(u){P(X+4,Y-8,8,5,['#e04a3a','#2f86c9','#5fae6a'][(now*3|0)%3]);P(X+5+((now*8|0)%5),Y-7+((now*5|0)%3),2,2,'#fff6cc')}}
 function drawConfTable(o){const X=o.x*T,Y=o.y*T;P(X+2,Y+28,124,3,'rgba(0,0,0,.15)');P(X+2,Y+2,124,26,'#5e3520');P(X+3,Y+3,122,23,'#7d4f31');P(X+3,Y+3,122,2,'#9a6a43');
   for(const px of [16,40,72,100])P(X+px,Y+8,8,6,'#fff');P(X+56,Y+12,3,5,'#8fd0f5');P(X+86,Y+12,3,5,'#8fd0f5');
   if(day&&day.pizzaOut&&!day.pizzaGone){P(X+44,Y+6,16,14,'#e8d9b0');P(X+46,Y+8,12,10,'#e8b04a');P(X+48,Y+10,2,2,'#c0392b');P(X+53,Y+13,2,2,'#c0392b');P(X+64,Y+8,14,12,'#e8d9b0')}}

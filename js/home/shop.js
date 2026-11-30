@@ -27,12 +27,15 @@ function upMult(s,k){const id=s.o&&s.o.id;if(scene!='home'||!id)return 1;
   return 1}
 
 /* new furniture */
-function drawAquarium(o){const X=o.x*T,Y=o.y*T;P(X+1,Y+7,14,9,'#3a2a20');P(X+1,Y+7,14,1,'#5a3b2a');P(X,Y-7,16,14,'#1d5e94');P(X+1,Y-6,14,12,'#3f9fd8');P(X+1,Y-6,14,2,'#7fc8f0');
-  P(X+3,Y,1,6,'#3f9e4f');P(X+12,Y+1,1,5,'#4fb85c');P(X+2+((now*5|0)%10),Y-3,3,2,'#ffb84a');P(X+11-((now*3|0)%8),Y+2,2,1,'#e85a8a');P(X+8,Y-4-((now*6|0)%4),1,1,'#fff')}
-function drawEspresso(o){const X=o.x*T,Y=o.y*T,u=using(o);P(X+3,Y+6,10,9,'#8a5a32');P(X+3,Y+6,10,2,'#a8703f');P(X+4,Y-3,8,9,'#c0c0c0');P(X+5,Y-2,6,2,'#333');P(X+6,Y+2,4,1,'#333');P(X+7,Y+3,2,2,u?'#6b3e1e':'#fff');P(X+11,Y-1,1,1,u?'#e04a3a':'#5a2020')}
-function drawHotTub(o){const X=o.x*T,Y=o.y*T,u=using(o);P(X,Y,32,32,'#a8703f');P(X+1,Y+1,30,30,'#c9965c');P(X+4,Y+4,24,24,'#2f86c9');P(X+5,Y+5,22,22,'#5fd3e8');
-  for(let i=0;i<5;i++)P(X+7+((i*7+now*9)%18),Y+8+((i*5+now*6)%16),2,2,'rgba(255,255,255,.7)');
-  if(u){P(X+12,Y+15,8,4,SKIN);head(X+16,Y+8,'down',true);P(X+5,Y+19,22,8,'#5fd3e8')}}
+function drawAquarium(o){const X=o.x*T,Y=o.y*T;drawSprite('home_aquarium',X,Y-8);
+  P(X+4+((now*5|0)%6),Y-2,3,2,'#ffb84a');P(X+10-((now*3|0)%6),Y+1,2,1,'#f27da3');P(X+8,Y-1-((now*5|0)%3),1,1,'rgba(255,255,255,.85)')}
+function drawEspresso(o){const X=o.x*T,Y=o.y*T,u=using(o);drawSprite('home_espresso',X,Y-8);
+  if(u){P(X+10,Y-3,1,1,'#ff5a4a');P(X+7,Y,1,2,'#5c3118');P(X+10+((now*4|0)%2),Y-5-((now*4|0)%2),1,1,'rgba(255,255,255,.75)')}}
+function drawHotTub(o){const X=o.x*T,Y=o.y*T,u=using(o),c=artCanvas('home_hottub');
+  if(c)G.drawImage(c,0,0,32,19,X,Y,32,19);
+  for(let i=0;i<5;i++)P(X+8+((i*7+now*9)%16),Y+8+((i*5+now*6)%10),2,1,'rgba(255,255,255,.7)');
+  if(u){drawSprite('leo_shower',X+8,Y+3);HEAD=[X+16,Y+4]}
+  if(c)G.drawImage(c,0,19,32,13,X,Y+19,32,13)}
 const EXTRA={
  aquarium:{id:'aquarium',n:'Aquarium',x:13,y:6,w:1,h:1,st:[13,7],draw:drawAquarium,menu:()=>[['Watch the fish',acts.fish]]},
  espresso:{id:'espresso',n:'Espresso machine',x:15,y:9,w:1,h:1,st:[16,9],tall:1,draw:drawEspresso,menu:()=>[pw(['Make an espresso',acts.espresso])]},
