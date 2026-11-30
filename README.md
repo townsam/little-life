@@ -95,3 +95,21 @@ tools/artkit-studio.html browser sprite inspector, zone checklist, and PNG <-> A
 Fonts: [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) and [VT323](https://fonts.google.com/specimen/VT323) from Google Fonts (SIL Open Font License). All pixel art is drawn in code.
 
 © Andrew Towns. All rights reserved.
+
+## Development
+
+The game itself has no dependencies and no build step: open `index.html` in a browser (or serve the folder) and play. The
+npm setup below is only for checks and tests.
+
+```bash
+npm ci                              # once
+npx playwright install chromium     # once, downloads a test browser
+npm run check                       # clashing global names across the game's scripts
+npm test                            # headless playthroughs (about 2 minutes)
+```
+
+All game scripts are classic `<script>` tags that share one global scope, so two files declaring the same top-level name
+breaks the game: a duplicate `let`/`const` stops the second file from loading, and a duplicate `function` silently
+replaces the first. `npm run check` catches that. The tests in `tests/` play through the main loops: booting and drawing
+every place by day and night, saving, the office commute, a lunch rush, a gig, a grocery trip, the mall, and test mode.
+GitHub Actions runs the syntax check, the clash check and the tests on every pull request (`.github/workflows/ci.yml`).
