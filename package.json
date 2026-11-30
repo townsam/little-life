@@ -1,0 +1,14 @@
+{
+  "name": "little-life-dev",
+  "private": true,
+  "description": "Dev tooling for Little Life (the game itself has no dependencies).",
+  "scripts": {
+    "check": "node tools/check-globals.mjs",
+    "test": "playwright test",
+    "ci": "npm run check && npm test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "acorn": "^8.14.0"
+  }
+}
