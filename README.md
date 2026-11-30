@@ -48,6 +48,7 @@ index.html               page markup (game screen, side panel, popup container)
 css/style.css            all styles
 js/core.js               constants, home map, game state, save/load
 js/sprites.js            pixel-art helpers and the character sprite (Leo and NPCs)
+js/artkit.js             cached modular pixel-grid sprites and palette-swap presets
 js/home/furniture.js     home, garage and yard objects: drawing, menus, the garden
 js/home/actions.js       home actions (each action is a list of steps)
 js/sim.js                pathfinding, action queue, needs, free will
@@ -77,6 +78,7 @@ js/objectives.js         the "Next:" hint, the objective arrow and the Hints tog
 js/minigames/driving.js      commute driving game
 js/minigames/workstation.js  GridWorks (spreadsheet + formula engine) and Scribe (typing)
 js/main.js               starts the game loop
+tools/artkit-studio.html browser sprite inspector, zone checklist, and PNG <-> ArtKit converter
 ```
 
 ### Key ideas

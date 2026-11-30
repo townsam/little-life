@@ -69,11 +69,10 @@ function drawElevator(o){const X=o.x*T,Y=o.y*T,f=mallFloor(),off=liftCabOffset(f
   P(X+5,cy+26,22,14,'#3a3a44');const w=Math.round(11*(1-op));P(X+5,cy+26,w,14,'#aab3bb');P(X+27-w,cy+26,w,14,'#aab3bb');if(w)P(X+15,cy+26,2,14,w>9?'#8a9198':'#3a3a44');
   P(X+15,cy-30,2,30,'#555');P(X+12,cy-4,8,3,'#2b2b33');P(X+13,cy-3,6,1,lift?'#7be08a':'#e8c547')}
 function drawDirectory(o){const X=o.x*T,Y=o.y*T;P(X+2,Y-12,12,26,'#2b2b33');P(X+3,Y-11,10,18,'#5fb7f0');for(let i=0;i<7;i++)P(X+4,Y-10+i*2.5,8,1,i%2?'#fff':'#ffd23f');P(X+5,Y+8,6,6,'#3a3a44')}
-function drawMallBench(o){const X=o.x*T,Y=o.y*T;P(X+2,Y+12,28,3,'rgba(0,0,0,.18)');P(X+2,Y+4,28,6,'#b5793f');P(X+2,Y+4,28,1,'#d4955a');P(X+2,Y,28,3,'#8a5a32');P(X+4,Y+10,2,5,'#555');P(X+26,Y+10,2,5,'#555')}
-function drawCart(o){const X=o.x*T,Y=o.y*T,u=using(o);P(X+1,Y+12,30,3,'rgba(0,0,0,.2)');P(X+2,Y-2,28,14,'#c0392b');P(X+2,Y-2,28,3,'#e8564a');for(let i=0;i<4;i++)P(X+3+i*7,Y-10,5,8,i%2?'#fff':'#e04a3a');P(X+2,Y-12,28,3,'#fff');
-  P(X+6,Y+3,6,5,'#c8843a');P(X+18,Y+3,8,5,'#6b3e1e');P(X+4,Y+12,4,4,'#333');P(X+24,Y+12,4,4,'#333');if(u)P(X+20,Y-1-((now*6|0)%3),1,2,'#ddd')}
+function drawMallBench(o){drawSprite('oak_lounge_bench',o.x*T,o.y*T)}
+function drawCart(o){const X=o.x*T,Y=o.y*T;drawSprite('artisan_coffee_cart',X,Y-16);if(using(o))P(X+21,Y-4-((now*6|0)%3),1,2,'rgba(255,250,240,.85)')}
 function drawTelescope(o){const X=o.x*T,Y=o.y*T,u=using(o);P(X+7,Y+4,2,10,'#555');P(X+4,Y+13,8,2,'#444');P(X+3,Y-2,10,6,u?'#5fb7f0':'#2f86c9');P(X+11,Y-1,3,4,'#c9d3da')}
-function drawTree(o){const X=o.x*T,Y=o.y*T;P(X+1,Y+6,14,10,'#8a5a32');P(X+2,Y+7,12,3,'#5e3520');P(X+7,Y-6,2,12,'#6b4226');P(X,Y-20,16,16,'#3f8f3f');P(X+3,Y-24,10,6,'#5fae6a');P(X+2,Y-14,4,3,'#5fae6a')}
+function drawMallTree(o){drawSprite('potted_olive_tree',o.x*T,o.y*T-16)}
 function drawStringLights(o){if(mallFloor()!=7)return;for(let x=1;x<35;x+=1){const y=4*T+6+Math.sin(x*.9)*3;P(x*T+8,y,2,2,dark()>.05?['#ffd23f','#ff9b4e','#fff2a8'][x%3]:'#c9bfa9')}}
 
 /* ---- the lift (elevator) and escalators ---- */
@@ -180,7 +179,7 @@ function buildFloor(f){const O2=SC['mall'+f].objs,F=MALL_FLOORS[f-1];
    {id:'dir'+f,n:'Mall directory',x:26,y:9,w:1,h:1,st:[26,10],tall:1,draw:drawDirectory,menu:()=>[['Read the directory',()=>A('Directory',[go(MO('dir'+f)),{t:'fn',f:openDirectory}])]]});
   const bench=(x,y)=>O2.push({id:`bench${x}_${y}`,n:'Bench',x,y,w:2,h:1,st:[x,y-1],draw:drawMallBench,menu:o=>[['Sit on the bench',()=>mallActs.sit(o)]]});
   if(F.roof){for(const [x,i] of [[3,0],[8,1],[27,2],[32,3]])O2.push({id:'scope'+i,n:'Telescope',x,y:15,w:1,h:1,st:[x,14],draw:drawTelescope,menu:o=>[['Look out over the town',()=>mallActs.scope(o)]]});
-    for(const [x,y] of [[2,6],[33,6],[5,11],[30,11],[17,15],[10,5],[26,5]])O2.push({id:`tree${x}_${y}`,n:'Tree',x,y,w:1,h:1,draw:drawTree});
+    for(const [x,y] of [[2,6],[33,6],[5,11],[30,11],[17,15],[10,5],[26,5]])O2.push({id:`tree${x}_${y}`,n:'Tree',x,y,w:1,h:1,draw:drawMallTree});
     bench(12,15);bench(21,15);bench(4,8);bench(29,8);O2.push({id:'lights',n:'',x:0,y:0,w:0,h:0,flat:1,draw:drawStringLights,noblock:1})}
   else if(F.food){for(const [x,y] of [[3,9],[7,9],[3,13],[7,13],[27,13],[31,13],[28,9],[31,9]])O2.push({id:`ft${x}_${y}`,n:'Table',x,y,w:2,h:1,st:[x,y+1],draw:drawTable,menu:o=>[['Sit at a table',()=>mallActs.sitTable(o)]]});bench(15,15);bench(19,15)}
   else{bench(4,15);bench(9,15);bench(25,15);bench(30,15);for(const x of [1,34])O2.push({id:'mplant'+x,n:'Plant',x,y:5,w:1,h:1,draw:drawPlant})}

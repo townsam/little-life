@@ -25,7 +25,7 @@ const acts={
  grill:()=>{const f=O('fridge'),g=O('grill'),t=O('picnic'),ck=cookSkill(),eat=use(t,{pose:'sitUp',at:[264,257],eat:1,dur:25,fx:{hunger:2.7+ck*.06,fun:.5+ck*.03},start:()=>guy.carry=null});return A('Grill a meal',[go(f),use(f,{open:1,dur:4,end:()=>{guy.carry='groceries';S.money-=12;useVeg(eat)}}),go(g),use(g,{grill:1,dur:22-ck*.8,cskill:.01,fx:{fun:.4},start:()=>guy.carry=null,end:()=>guy.carry='plate'}),go(t),eat,say('Nothing beats a backyard cookout.')])},
  yardSit:()=>{const t=O('picnic');return A('Enjoy the yard',[go(t),use(t,{pose:'sitUp',at:[264,257],dur:30,fx:{fun:.6}})])},
  hammock:()=>{const h=O('hammock');return A('Relax in the hammock',[go(h),use(h,{hide:1,rest:1,dur:50,fx:{energy:.2,fun:.5}})])},
- wash:()=>{const c=O('car');return A('Wash the car',[go(c),use(c,{face:'right',wash:1,dur:15,fx:{fun:.6,hygiene:-.4},end:()=>{S.shine=100}}),say('The car is sparkling.')])},
+ washCar:()=>{const c=O('car');return A('Wash the car',[go(c),use(c,{face:'right',wash:1,dur:15,fx:{fun:.6,hygiene:-.4},end:()=>{S.shine=100}}),say('The car is sparkling.')])},
  carMusic:()=>{const c=O('car');return A('Music in the car',[go(c),use(c,{hide:1,music:1,dur:40,fx:{fun:1},until:()=>S.need.fun>=100})])},
  tinker:()=>{const b=O('bench');return A('Tinker',[go(b),use(b,{tinker:1,dur:45,fx:{fun:1,energy:-.05},until:()=>S.need.fun>=100})])},
  plant:o=>A('Plant veggies',[go(o),use(o,{dur:6,fx:{fun:.3,hygiene:-.4},end:()=>{if(S.money<4){toast('Out of money for seeds.');return}S.money-=4;Object.assign(S.plots[o.i],{s:0,g:0,w:60})}})]),
