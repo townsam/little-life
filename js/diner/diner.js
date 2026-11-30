@@ -12,21 +12,22 @@ function dinerDecor(){
   P(9*T,6*T,5*T,6,'#c0392b');for(let x=9*T;x<14*T;x+=8)P(x,6*T,4,6,'#fff');
   P(15*T,6*T+5,4*T,10,'#2b2b33');pixText('SUNNY SIDE',17*T,6*T+8,'#ffd23f',true);
   P(1*T+4,6*T+6,2*T,8,'#2b2b33');P(1*T+6,6*T+8,2*T-4,1,'#fff');P(1*T+6,6*T+11,2*T-8,1,'#fff');
-  for(let x=9;x<=16;x++){P(x*T+4,10*T+3,8,8,'#c0392b');P(x*T+5,10*T+4,6,2,'#e8564a');P(x*T+7,10*T+11,2,5,'#999')}
-  for(const [x,y] of [[3,12],[7,12],[21,9],[25,9],[21,12],[25,12]]){P(x*T+3,(y-1)*T+3,10,9,'#c0392b');P(x*T+3,(y+1)*T+3,10,9,'#c0392b');P(x*T+4,(y-1)*T+4,8,3,'#e8564a');P(x*T+4,(y+1)*T+4,8,3,'#e8564a')}
+  for(let x=9;x<=16;x++)drawSprite('diner_stool',x*T,10*T);
+  for(const [x,y] of [[3,12],[7,12],[21,9],[25,9],[21,12],[25,12]]){drawSprite('diner_booth_top',x*T,(y-1)*T);drawSprite('diner_booth_bottom',x*T,(y+1)*T)}
   for(const x of [6,9,12,15,18,21,24])P(x*T,17*T+3,1,28,'#e8e8e8')}
 
 /* diner art */
-function drawPrep(o){const X=o.x*T,Y=o.y*T,u=using(o);counter(X,Y,32);P(X+4,Y-5,12,6,'#c8a26b');P(X+5,Y-4,3,2,'#5fae6a');P(X+9,Y-4,3,2,'#e04a3a');if(u||day&&day.prepped){P(X+19,Y-5,4,4,'#5fae6a');P(X+24,Y-5,4,4,'#e04a3a');P(X+19,Y-1,9,1,'#ffd23f')}if(u)P(X+10+((now*10|0)%2)*2,Y-7,1,3,'#ddd')}
-function drawGriddle(o){const X=o.x*T,Y=o.y*T,on=mode=='rush'||using(o);P(X,Y-8,48,24,'#5a5f66');P(X,Y-8,48,2,'#7a8088');P(X+2,Y-6,44,12,'#2b2b2b');P(X+3,Y-5,42,10,on?'#3a3a3a':'#333');
-  if(on){P(X+6,Y-3,8,5,'#7a4a2e');P(X+18,Y-3,8,4,'#b5523b');P(X+30,Y-3,7,6,'#fff');P(X+32,Y-1,3,3,'#ffb84a')}P(X+2,Y+8,44,6,'#4a4f55');for(let i=0;i<4;i++)P(X+6+i*11,Y+10,3,2,on?'#e04a3a':'#2b2b2b')}
-function drawFryer(o){const X=o.x*T,Y=o.y*T;P(X+1,Y-8,14,24,'#8a9198');P(X+2,Y-7,12,8,'#2b2b2b');P(X+3,Y-6,10,6,'#c89a2a');P(X+5,Y-10,6,3,'#666');P(X+2,Y+4,12,10,'#7a8088');P(X+4,Y+6,8,2,'#5a5f66')}
-function drawDishPit(o){const X=o.x*T,Y=o.y*T,u=using(o);counter(X,Y,32);P(X+3,Y-5,26,7,'#9fb3bf');P(X+4,Y-4,24,5,'#7f97a5');P(X+14,Y-9,2,4,'#999');const n=day&&day.dishes!=null?Math.max(0,6-Math.floor(day.dishes/10)):6;for(let i=0;i<n;i++)P(X+5+i*4,Y-4-(i%2),3,3,'#fff');if(u)P(X+8+((now*8|0)%3)*4,Y-7,2,2,'#c8ecff')}
-function drawPass(o){const X=o.x*T,Y=o.y*T,on=mode=='rush'||(day&&day.kind=='diner'&&S.min>=11*60&&S.min<14*60);P(X,Y+2,80,12,'#9aa3ab');P(X,Y+2,80,3,'#c9d3da');for(let i=0;i<4;i++){P(X+8+i*19,Y-6,10,3,'#555');if(on)P(X+9+i*19,Y-3,8,2,'rgba(255,170,60,.7)')}
-  if(on)for(let i=0;i<3;i++){P(X+10+i*22,Y+4,10,5,'#fff');P(X+12+i*22,Y+5,6,3,['#7a4a2e','#ffd23f','#b5523b'][i])}}
-function drawDinerCounter(o){const X=o.x*T,Y=o.y*T;P(X,Y+2,o.w*T,12,'#c0392b');P(X,Y,o.w*T,5,'#e8e2d4');P(X,Y+4,o.w*T,1,'#bdb3a0');P(X,Y+12,o.w*T,2,'#8a2a20');for(let i=0;i<o.w;i++){P(X+i*16+5,Y+6,6,4,'#d8433a')}P(X+20,Y-1,5,3,'#fff');P(X+70,Y-2,4,4,'#c8ecff')}
-function drawDinerTable(o){const X=o.x*T,Y=o.y*T;P(X+3,Y+13,10,3,'rgba(0,0,0,.2)');P(X+7,Y+6,2,8,'#999');P(X+1,Y+1,14,7,'#e8e2d4');P(X+1,Y+1,14,2,'#c9d3da');P(X+3,Y+2,3,2,'#c0392b');P(X+10,Y+2,2,3,'#ffd23f')}
-function drawRegister(o){const X=o.x*T,Y=o.y*T;P(X,Y+2,32,13,'#2b2b33');P(X,Y,32,4,'#e8e2d4');P(X+18,Y-6,10,8,'#7a8088');P(X+19,Y-5,8,3,'#7be08a');P(X+4,Y-3,8,5,'#ffd23f');P(X+5,Y-2,6,1,'#c0392b')}
+function drawPrep(o){const X=o.x*T,Y=o.y*T,u=using(o);drawSprite('diner_prep_counter',X,Y-6);if(u||day&&day.prepped){P(X+18,Y+1,4,3,'#5fae6a');P(X+23,Y+1,4,3,'#e04a3a');P(X+18,Y+4,9,1,'#ffd23f')}if(u)P(X+8+((now*10|0)%2)*2,Y-4,1,3,'#ddd')}
+function drawGriddle(o){const X=o.x*T,Y=o.y*T,on=mode=='rush'||using(o);drawSprite('diner_griddle',X,Y-8);
+  if(on){P(X+8,Y-1,8,4,'#7a4a2e');P(X+20,Y-1,8,3,'#b5523b');P(X+32,Y-2,7,5,'#fff');P(X+34,Y-1,3,3,'#ffb84a');for(let i=0;i<4;i++)P(X+10+i*9,Y+8,2,1,'#e04a3a')}}
+function drawFryer(o){drawSprite('diner_fryer',o.x*T,o.y*T-8)}
+function drawDishPit(o){const X=o.x*T,Y=o.y*T,u=using(o);drawSprite('diner_dish_pit',X,Y-6);const n=day&&day.dishes!=null?Math.max(0,6-Math.floor(day.dishes/10)):6;for(let i=0;i<n;i++){P(X+4,Y+1-i*1,9,1,'#fff');P(X+4,Y+2-i*1,9,1,'#d8dde2')}if(u)P(X+19+((now*8|0)%3)*3,Y-4,2,2,'#c8ecff')}
+function drawPass(o){const X=o.x*T,Y=o.y*T,on=mode=='rush'||(day&&day.kind=='diner'&&S.min>=11*60&&S.min<14*60);drawSprite('diner_pass_window',X,Y-6);
+  if(on){for(let i=0;i<4;i++){const lx=X+10+i*18;P(lx,Y+5,5,2,'#ffd27a');P(lx+1,Y+6,3,1,'#fff2c0');P(lx-1,Y+7,7,2,'rgba(255,170,60,.25)')}
+    for(let i=0;i<3;i++){P(X+11+i*22,Y+7,10,3,'#fff');P(X+13+i*22,Y+6,6,2,['#7a4a2e','#ffd23f','#b5523b'][i])}}}
+function drawDinerCounter(o){const X=o.x*T,Y=o.y*T;for(let i=0;i<o.w;i++)drawSprite('diner_counter_'+(i==0?'l':i==o.w-1?'r':'m'),X+i*T,Y);P(X+20,Y+1,5,3,'#fff');P(X+70,Y,4,4,'#c8ecff')}
+function drawDinerTable(o){drawSprite('diner_table',o.x*T,o.y*T)}
+function drawRegister(o){drawSprite('diner_register',o.x*T,o.y*T-6)}
 
 /* crew */
 const DINER_STAFF=[

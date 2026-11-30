@@ -12,20 +12,15 @@ function groceryDecor(){
   for(let x=1;x<29;x++)if(x<11||x>17)P(x*T,14*T+14,16,2,'rgba(0,0,0,.06)')}
 
 /* art */
-function drawShelf(o){const X=o.x*T,Y=o.y*T,W=o.w*T,h=(o.id.charCodeAt(5)||7)*7;P(X,Y-8,W,22,'#8a9198');P(X,Y-8,W,2,'#b8bfc6');P(X+1,Y+12,W-2,2,'#5a5f66');
-  const C=o.pal||['#e04a3a','#ffd23f','#5fb7f0','#5fae6a','#e8a050','#9b6fc9','#f4f0e6'];
-  for(let r=0;r<3;r++){P(X+1,Y-5+r*6,W-2,1,'#6a7078');for(let i=0;i<W-4;i+=4)P(X+2+i,Y-4+r*6,3,4,C[(i/4+r*3+h)%C.length])}}
-function drawFreezer(o){const X=o.x*T,Y=o.y*T,W=o.w*T;P(X,Y-12,W,28,'#cfd8dc');P(X,Y-12,W,2,'#eef3f5');
-  for(let i=0;i<o.w;i++){P(X+i*16+2,Y-9,12,20,'#9fd3f0');P(X+i*16+3,Y-8,10,18,'#bfe6f8');for(let r=0;r<3;r++)P(X+i*16+4,Y-6+r*6,8,4,['#e04a3a','#ffd23f','#e8a050','#5fb7f0'][(i+r)%4]);P(X+i*16+12,Y-2,1,5,'#7a8088')}
-  P(X,Y+14,W,2,'#9aa3ab')}
-function drawBakery(o){const X=o.x*T,Y=o.y*T,W=o.w*T;counter(X,Y,W);P(X+3,Y-12,W-6,9,'#bfe6f8');P(X+3,Y-12,W-6,1,'#fff');
-  for(let i=0;i<5;i++){P(X+6+i*11,Y-8,8,4,['#c8843a','#e8b86a','#b5793f','#f0a8c4','#c8843a'][i]);P(X+7+i*11,Y-9,6,1,'#e8c890')}}
-function drawProduce(o){const X=o.x*T,Y=o.y*T,W=o.w*T;P(X,Y,W,o.h*T,'#8a5a32');P(X+1,Y+1,W-2,o.h*T-2,'#a8703f');
-  const C=['#5fae6a','#e04a3a','#ff9b4e','#ffd23f','#7a3a8a','#7be08a'];for(let r=0;r<3;r++)for(let c=0;c<3;c++){const bx=X+3+c*15,by=Y+3+r*9;P(bx,by,13,7,'#6b4226');for(let i=0;i<5;i++)P(bx+1+i*2+(r%2),by+1+(i%2)*3,3,3,C[(r*3+c)%6])}}
-function drawSample(o){const X=o.x*T,Y=o.y*T;P(X+2,Y+4,28,9,'#e8e2d4');P(X+2,Y+12,28,2,'#bdb3a0');P(X+8,Y+1,16,5,'#c9d3da');for(let i=0;i<4;i++)P(X+10+i*4,Y+2,2,2,'#e8a050');P(X+4,Y+13,2,3,'#999');P(X+26,Y+13,2,3,'#999')}
-function drawConveyor(o){const X=o.x*T,Y=o.y*T;P(X,Y+2,32,13,'#5a5f66');P(X+2,Y+4,18,6,'#2b2b2b');for(let i=0;i<4;i++)P(X+3+((i*5+now*8)%17),Y+6,1,2,'#555');P(X+21,Y-6,9,8,'#7a8088');P(X+22,Y-5,7,3,o.closed?'#555':'#7be08a');
-  if(o.closed){P(X+4,Y-2,14,6,'#e04a3a');P(X+6,Y,10,1,'#fff')}}
-function drawCarts(o){const X=o.x*T,Y=o.y*T;for(let i=0;i<3;i++){const x=X+2+i*9;P(x,Y+2,10,8,'#c9d3da');P(x+1,Y+3,8,6,'#8a9198');P(x,Y+11,2,2,'#333');P(x+8,Y+11,2,2,'#333')}}
+// Aisle shelving built from tileable segments; each aisle recolours the five product colours (keys 1-5 and shades).
+const SHELF_PALS={};function shelfPal(o){if(!o.pal)return null;const k=o.pal.slice(0,5).join();return SHELF_PALS[k]||(SHELF_PALS[k]=Object.fromEntries(o.pal.slice(0,5).flatMap((c,i)=>[[String(i+1),c],['!@#$%'[i],shade(c,-.38)]])))}
+function drawShelf(o){const X=o.x*T,Y=o.y*T,v=shelfPal(o);for(let i=0;i<o.w;i++)drawSprite('grocery_shelf_'+(i==0?'l':i==o.w-1?'r':'m'),X+i*T,Y-8,v)}
+function drawFreezer(o){const X=o.x*T,Y=o.y*T;for(let i=0;i<o.w;i++)drawSprite('grocery_freezer_'+(i==0?'l':i==o.w-1?'r':'m'),X+i*T,Y-12)}
+function drawBakery(o){drawSprite('grocery_bakery',o.x*T,o.y*T-12)}
+function drawProduce(o){drawSprite('grocery_produce',o.x*T,o.y*T)}
+function drawSample(o){drawSprite('grocery_sample',o.x*T,o.y*T-2)}
+function drawConveyor(o){const X=o.x*T,Y=o.y*T;drawSprite('grocery_checkout',X,Y-6);if(o.closed){P(X+9,Y+6,14,6,'#e04a3a');P(X+9,Y+6,14,1,'#ff7a6a');P(X+11,Y+8,10,1,'#fff');P(X+11,Y+10,7,1,'#fff')}else P(X+19,Y-5,10,4,(now*2|0)%4?'#7be08a':'#5fd37a')}
+function drawCarts(o){drawSprite('grocery_carts',o.x*T,o.y*T-4)}
 
 /* people */
 const GSTAFF=[{id:'benny',name:'Benny',role:'Cashier',look:{skin:'#c68863',hair:'#1a1a1a',hs:'short',s:'#3fa88f',sd:'#2f8a72',p:'#2d2d38'},spot:[18,11,'down']},
