@@ -166,3 +166,12 @@ canvas{touch-action:none;display:block;width:100%;height:auto;aspect-ratio:320/1
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.hud{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
 @media(max-width:600px){.console{border-radius:12px 12px 12px 28px}.toast{font-size:15px;padding:2px 8px}.toasts{left:8px;top:8px;right:8px;gap:4px}.toasts .toast:nth-last-child(n+3){display:none}.work{padding:6px}.wmain{padding:10px;gap:10px}.inbox{grid-template-columns:minmax(0,1fr)!important}.task{font-size:17px;min-height:44px;padding:6px}.wbar{padding:8px 10px}.wbar .btn{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* "? shortcuts" link in the deck and the shortcuts window */
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--acc);cursor:pointer;text-decoration:underline dotted}
+.linkbtn:hover,.linkbtn:focus-visible{color:#fff}
+.keys{padding:12px 16px 16px;display:grid;gap:14px}
+.keys h3{margin:0 0 6px;font-family:'Press Start 2P',monospace;font-size:11px;color:var(--acc);font-weight:400}
+.keys dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}
+.keys dt{white-space:nowrap}.keys dd{margin:0;color:var(--soft)}
+kbd{display:inline-block;min-width:1.6em;padding:0 5px;text-align:center;background:#24142b;border:2px solid var(--edge);border-bottom-width:3px;font:inherit;line-height:1.1;color:var(--ink)}
