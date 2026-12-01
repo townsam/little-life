@@ -31,7 +31,7 @@ function drawCopier(o){if(turned(o))return drawPropAt('office_copier',o);const X
 function drawSupplies(o){if(turned(o))return drawPropAt('office_supply_shelf',o);drawSprite('office_supply_shelf',o.x*T,o.y*T-10)}
 function drawStall(o){drawToilet(o);const X=o.x*T,Y=o.y*T;P(X-1,Y-6,2,20,'#9fb3bf');P(X+15,Y-6,2,20,'#9fb3bf');P(X-1,Y-6,2,1,'#c3d3db');P(X+15,Y-6,2,1,'#c3d3db')}
 function drawOSink(o){if(turned(o))return drawPropAt('office_sinks',o);drawSprite('office_sinks',o.x*T,o.y*T-12)}
-function drawReception(o){if(turned(o))return drawPropAt('office_reception',o);drawSprite('office_reception',o.x*T,o.y*T-6)}
+function drawReception(o){if(turned(o))return drawPropAt('office_reception',o);drawSprite('office_reception',o.x*T,o.y*T-14)}
 function drawTimeclock(o){const X=o.x*T,Y=o.y*T;drawSprite('office_timeclock',X,Y-8);P(X+3,Y-3,5,2,day&&day.punched?'#7be08a':'#2f9e6a')}
 const truckOpen=()=>S.min>=11.5*60&&S.min<13.5*60;
 function drawTruck(o){const X=o.x*T,Y=o.y*T,op=truckOpen();drawSprite('office_food_truck',X,Y-8);
