@@ -30,7 +30,7 @@ function pointLights(){const L=[],add=(x,y,r,c,a)=>L.push([x,y,r,c[0],c[1],c[2],
   if(scene=='office'){add(33*T+8,8*T-4,22,[255,120,220],.5);if(typeof truckOpen!='undefined'&&truckOpen())add(26*T,22*T,40,WARM,.8)}
   if(scene=='diner'){add(17*T,6*T+10,34,[255,120,170],.6);if(mode=='rush'||day&&S.min>=11*60&&S.min<14*60)add(11*T+8,6*T+6,44,[255,170,80],.7)}
   if(scene=='club'){const C=[[255,90,200],[90,200,255],[255,190,80]];for(let i=0;i<3;i++)add((10+i*5)*T+Math.sin(t*1.3+i*2)*28,3*T+Math.cos(t*.9+i)*10,40,C[i],.9);
-    add(25*T,9*T,48,WARM,.7);add(1*T+8,8*T,24,[255,120,200],.6)}
+    add(25*T,9*T,48,WARM,.7);add(26*T,5*T+8,34,[255,93,158],.7);for(const x of [9,13,17,21])add(x*T+8,11*T+2,14,[255,190,110],.5);add(1*T+8,8*T,24,[255,120,200],.6)}
   if(scene=='mall7')for(let x=2;x<35;x+=4)add(x*T,4*T+8,26,[255,200,120],.6);
   return L}
 function renderLighting(cx,cy){const k=nightK();if(!k||!pop.hidden)return; // skip while a full-screen window covers the world
