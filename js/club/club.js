@@ -39,7 +39,7 @@ function drawSinkSide(o){const X=o.x*T,Y=o.y*T;drawSprite('sink_side',X,Y-8,null
 function drawRoundTable(o){const X=o.x*T,Y=o.y*T,f=(now*9|0)%3;drawSprite('club_round_table',X,Y);P(X+7,Y+1+(f==2?1:0),2,f==2?1:2,f?'#ffb84a':'#fff2a8');P(X+7+(f==1?1:0),Y+1,1,1,'#fff6d8')}
 // Playing: the dim glass keys light up in cycling colours.
 const JUKE_LIT=[{1:'#ff5d9e',t:'#ff8fbe',2:'#ffd23f',3:'#fff2a8'},{1:'#5fd3e8',t:'#9fe6f2',2:'#ff5d9e',3:'#ffd0e4'},{1:'#ffd23f',t:'#ffe88a',2:'#5fd3e8',3:'#e8fbff'}];
-function drawJukebox(o){drawSprite('club_jukebox',o.x*T,o.y*T-12,using(o)?JUKE_LIT[(now*4|0)%3]:null)}
+function drawJukebox(o){drawPropAt('club_jukebox',o,using(o)?JUKE_LIT[(now*4|0)%3]:null)}
 function drawMerch(o){drawSprite('club_merch',o.x*T,o.y*T-4)}
 function drawFOH(o){const X=o.x*T,Y=o.y*T-8;drawSprite('club_foh_desk',X,Y);const M=[8,1,10,2],on=day&&(day.live||day.soundcheck||S.min>=19*60);
   if(on)for(let i=0;i<M[2];i++){const l=(Math.sin(now*(7+i%3)+i*1.7)*.5+.5)*(day.live?1:.5);if(l>.3)P(X+M[0]+i,Y+M[1],1,1,l>.85?'#ff5d5d':l>.65?'#ffd23f':'#6ee07a')}}

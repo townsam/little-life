@@ -1,9 +1,11 @@
 // Home, garage and yard furniture: drawing, menus and the garden.
 /* ---------- furniture ---------- */
 function drawBed(o){const X=o.x*T,Y=o.y*T,u=using(o),v=UP('bed')?'bed_plum':null;
+  if(turned(o)){drawPropAt(u?'home_bed_tucked':'home_bed',o,v);if(u){const hx=o.face=='left'?X+o.w*T-23:X+7;drawSprite('leo_head_closed',hx,Y+6,null,o.face=='left');HEAD=[hx+8,Y+7]}return}
   if(u){drawSprite('home_bed_tucked',X,Y,v);drawSprite('leo_head_closed',X+8,Y+6);HEAD=[X+16,Y+7]}
   else drawSprite('home_bed',X,Y,v)}
 function drawDesk(o){const X=o.x*T,Y=o.y*T,u=using(o);
+  if(turned(o)){drawPropAt('home_desk',o);return}
   drawSprite('home_desk',X,Y-12);
   if(u){P(X+17,Y-8,11,7,'#14243a');P(X+17,Y-4,11,3,'#3f9e4f');P(X+18+((now*6|0)%8),Y-6,2,2,'#ffd23f');P(X+25,Y-7,2,3,'#e04a3a')}
   if(UP('pc')){P(X+16,Y,13,1,['#e85a8a','#5fb7f0','#7be08a'][(now*2|0)%3])}}
@@ -11,7 +13,7 @@ function drawWardrobe(o){const X=o.x*T,Y=o.y*T;
   if(using(o))drawSprite('home_wardrobe_open',X-2,Y-16);
   else drawSprite('home_wardrobe',X,Y-16)}
 function drawShower(o){const X=o.x*T,Y=o.y*T,u=using(o),[c1,c2]=UP('shower')?['rgba(150,215,230,.82)','rgba(110,180,200,.88)']:['#d67e96','#b85c77'];
-  drawSprite('home_shower',X,Y-8);
+  drawPropAt('home_shower',o);
   if(u){drawSprite('leo_shower',X+8,Y+1);HEAD=[X+16,Y+2];
     for(let i=0;i<7;i++)P(X+6+i*3.4,Y-3+((now*70+i*13)%22),1,2,'#7fc8f0');
     P(X+1,Y+16,30,14,c1);for(let i=X+4;i<X+31;i+=4)P(i,Y+16,1,14,c2)}}
@@ -31,13 +33,14 @@ function drawPlant(o){const X=o.x*T,Y=o.y*T,u=using(o),v=scene.startsWith('mall'
   drawSprite('potted_houseplant',X,Y-8,v);
   if(u)P(X+6+((now*10|0)%4),Y+4+((now*14|0)%4),1,2,'#7fc8f0')}
 function drawCouch(o){const X=o.x*T,Y=o.y*T,u=using(o),v=UP('couch')?'couch_leather':null,c=artCanvas('home_couch',v);
+  if(turned(o)){drawPropAt('home_couch',o,v);return}
   if(!u||!c){drawSprite('home_couch',X,Y-6,v);return}
   G.drawImage(c,0,0,48,11,X,Y-6,48,11);
   if(u.sit){drawGuy(X+24,Y+10,'up','sitUp',0);if(u.read)P(X+19,Y-7,10,3,'#4f86c9')}
   if(u.nap)lying(X+6,Y-1);
   G.drawImage(c,0,11,48,11,X,Y+5,48,11)}
 function drawGuitar(o){const X=o.x*T,Y=o.y*T;
-  if(!using(o))drawSprite('home_guitar_stand',X,Y-8);
+  if(!using(o))drawPropAt('home_guitar_stand',o);
   else{P(X+3,Y+13,10,2,'rgba(34,24,44,.18)');P(X+4,Y+10,2,4,'#2e3240');P(X+10,Y+10,2,4,'#2e3240');P(X+7,Y+9,2,4,'#484e5e')}}
 function drawStove(o){const X=o.x*T,Y=o.y*T,u=using(o),ck=u&&u.cook;
   drawSprite('home_stove',X,Y-8,UP('stove')?'stove_pro':null);
@@ -49,6 +52,7 @@ function drawFridge(o){const X=o.x*T,Y=o.y*T,u=using(o),sm=UP('fridge')&&scene==
   if(u&&u.open)drawSprite('home_fridge_open',X-6,Y-16,v);
   else{drawSprite('home_fridge',X,Y-16,v);if(sm){P(X+6,Y-9,5,4,'#1d3040');P(X+7,Y-8,3,1,'#7be08a')}}}
 function drawTable(o){const X=o.x*T,Y=o.y*T,u=using(o),v=scene.startsWith('mall')?'table_marble':null;
+  if(turned(o)){drawPropAt('cafe_dining_table',o,v);return}
   drawSprite('cafe_dining_table',X,Y,v);
   P(X+22,Y+2,6,4,'#e8e2d4');P(X+23,Y+1,2,2,'#e04a3a');P(X+25,Y+1,2,2,'#e8b04a');
   if(u&&u.eat){P(X+3,Y+2,10,5,'#fff');P(X+5,Y+3,6,3,'#e8a040');P(X+6,Y+3,2,1,'#6fbf4a');P(X+14,Y+2,1,5,'#cfcfcf')}}
@@ -86,6 +90,7 @@ function drawGrill(o){const X=o.x*T,Y=o.y*T,u=using(o);
     P(X+6+((now*3|0)%3),Y-4-((now*4|0)%3),2,1,'rgba(255,255,255,.55)');
   }else drawSprite('yard_grill',X,Y-8)}
 function drawPicnic(o){const X=o.x*T,Y=o.y*T,u=using(o);
+  if(turned(o)){drawPropAt('yard_picnic',o);return}
   drawSprite('yard_picnic',X,Y-3);
   if(u&&u.eat){P(X+4,Y+3,10,5,'#fff');P(X+6,Y+4,6,3,'#b0522c');P(X+7,Y+4,2,1,'#6fbf4a')}}
 function drawTree(o){drawSprite('yard_tree',o.x*T-8,o.y*T-23)}
@@ -103,7 +108,7 @@ const HOME_OBJS=[
  {id:'bed',n:'Bed',x:1,y:1,w:2,h:3,st:[3,3],draw:drawBed,menu:()=>[['Sleep',acts.sleep],['Take a nap',acts.nap]]},
  {id:'desk',n:'Computer',x:3,y:1,w:2,h:1,st:[4,2],tall:1,draw:drawDesk,menu:()=>[pw(['Play video games',acts.pc]),...(guitarSkill()>=1?[pw(['Write a song',acts.writeSong])]:[]),...jobOffers(),...(S.job?[['Quit job ('+career()[S.job.lvl].t+')',()=>{S.job=null;toast(`${S.name} quit his job.`);return null}]]:[]),pw(hasFriend()?['Video chat with a friend',acts.vchat]:['Browse social media',acts.social]),['Invite a friend over',acts.invite],...(S.bills&&S.bills.length?[pw([`Pay bills online ($${billTotal()})`,acts.paybillsOnline,S.money<billTotal()])]:[])]},
  {id:'wardrobe',n:'Wardrobe',x:5,y:1,w:2,h:1,st:[5,2],tall:1,draw:drawWardrobe,menu:()=>OUT.map((f,i)=>[(i==S.outfit?'Wearing: ':'Change into ')+f.n,()=>acts.dress(i),i==S.outfit])},
- {id:'shower',n:'Shower',x:1,y:7,w:2,h:2,st:[3,8],draw:drawShower,menu:()=>[['Take a shower',acts.shower]]},
+ {id:'shower',n:'Shower',x:1,y:7,w:2,h:2,st:[3,8],face:'right',draw:drawShower,menu:()=>[['Take a shower',acts.shower]]},
  {id:'sink',n:'Sink',x:4,y:7,w:1,h:1,st:[4,8],tall:1,draw:drawSink,menu:()=>[['Wash hands',acts.wash]]},
  {id:'toilet',n:'Toilet',x:6,y:7,w:1,h:1,st:[6,8],draw:drawToilet,menu:()=>[['Use the toilet',acts.toilet]]},
  {id:'shelf',n:'Bookshelf',x:8,y:1,w:1,h:1,st:[8,2],tall:1,draw:drawShelf,menu:()=>[['Read a book',acts.read]]},
@@ -111,7 +116,7 @@ const HOME_OBJS=[
  {id:'plant',n:'Plant',x:13,y:1,w:1,h:1,st:[13,2],draw:drawPlant,menu:o=>[['Water the plant',()=>acts.water(o)]]},
  {id:'couch',n:'Couch',x:10,y:4,w:3,h:1,st:[11,3],draw:drawCouch,menu:()=>[pw(['Watch TV',acts.tv]),['Read a book',acts.read],['Nap on the couch',acts.couchNap]]},
  {id:'plant2',n:'Plant',x:8,y:10,w:1,h:1,st:[9,10],face:'left',draw:drawPlant,menu:o=>[['Water the plant',()=>acts.water(o)]]},
- {id:'guitar',n:'Guitar',x:13,y:10,w:1,h:1,st:[12,10],draw:drawGuitar,menu:()=>[['Play guitar',acts.guitar]]},
+ {id:'guitar',n:'Guitar',x:13,y:10,w:1,h:1,st:[12,10],face:'left',draw:drawGuitar,menu:()=>[['Play guitar',acts.guitar]]},
  {id:'stove',n:'Stove',x:15,y:1,w:1,h:1,st:[15,2],tall:1,draw:drawStove,menu:()=>[pw(buy('Cook a meal',10,acts.meal))]},
  {id:'counter',n:'Counter',x:16,y:1,w:2,h:1,st:[16,2],tall:1,draw:drawCounter,menu:()=>[pw(buy('Cook a meal',10,acts.meal))]},
  {id:'fridge',n:'Fridge',x:18,y:1,w:1,h:1,st:[18,2],tall:1,draw:drawFridge,menu:()=>[S.snacks>0?[`Grab a snack (${S.snacks} left)`,acts.snack]:buy('Grab a snack',3,acts.snack),pw(S.pantry>0?[`Cook a meal (groceries for ${S.pantry})`,acts.meal]:buy('Cook a meal (order groceries)',10,acts.meal)),['Eat leftovers ('+S.left+')',acts.leftovers,!S.left],[S.lunch?'Lunch is packed for work':'Pack a lunch for work (uses a leftover)',acts.pack,!!S.lunch||!S.left]]},

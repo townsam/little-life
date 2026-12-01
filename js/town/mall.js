@@ -69,7 +69,7 @@ function drawElevator(o){const X=o.x*T,Y=o.y*T,f=mallFloor(),off=liftCabOffset(f
   P(X+5,cy+26,22,14,'#3a3a44');const w=Math.round(11*(1-op));P(X+5,cy+26,w,14,'#aab3bb');P(X+27-w,cy+26,w,14,'#aab3bb');if(w)P(X+15,cy+26,2,14,w>9?'#8a9198':'#3a3a44');
   P(X+15,cy-30,2,30,'#555');P(X+12,cy-4,8,3,'#2b2b33');P(X+13,cy-3,6,1,lift?'#7be08a':'#e8c547')}
 function drawDirectory(o){const X=o.x*T,Y=o.y*T;P(X+2,Y-12,12,26,'#2b2b33');P(X+3,Y-11,10,18,'#5fb7f0');for(let i=0;i<7;i++)P(X+4,Y-10+i*2.5,8,1,i%2?'#fff':'#ffd23f');P(X+5,Y+8,6,6,'#3a3a44')}
-function drawMallBench(o){drawSprite('oak_lounge_bench',o.x*T,o.y*T)}
+function drawMallBench(o){drawPropAt('oak_lounge_bench',o)}
 function drawCart(o){const X=o.x*T,Y=o.y*T;drawSprite('artisan_coffee_cart',X,Y-16);if(using(o))P(X+21,Y-4-((now*6|0)%3),1,2,'rgba(255,250,240,.85)')}
 function drawTelescope(o){const X=o.x*T,Y=o.y*T,u=using(o);P(X+7,Y+4,2,10,'#555');P(X+4,Y+13,8,2,'#444');P(X+3,Y-2,10,6,u?'#5fb7f0':'#2f86c9');P(X+11,Y-1,3,4,'#c9d3da')}
 function drawMallTree(o){drawSprite('potted_olive_tree',o.x*T,o.y*T-16)}
@@ -158,7 +158,7 @@ const mallActs={
  coin:()=>{const o=MO('fountain');return A('Toss a coin',[go(o),use(o,{face:'up',dur:3,start:()=>S.money-=1,fx:{fun:2},end:()=>toast(pick(['You make a wish. Plink!','Plink! Somewhere, a wish comes true.','The coin lands on top of a hundred others.']))})])},
  pretzel:()=>{const o=MO('cart');return A('Pretzel and lemonade',[go(o),use(o,{dur:2,end:()=>{S.money-=5;guy.carry='snack'}}),use(o,{face:'down',dur:8,fx:{hunger:2.4,fun:.6},end:()=>guy.carry=null})])},
  coffee:()=>{const o=MO('cart');return A('Coffee',[go(o),use(o,{dur:2,end:()=>{S.money-=3;guy.carry='mug'}}),use(o,{face:'down',dur:5,fx:{energy:1.6,fun:.3,bladder:-1.2},end:()=>guy.carry=null})])},
- sit:o=>A('Sit on the bench',[go(o),use(o,{pose:'sit',face:'down',at:[o.x*T+16,o.y*T+8],dur:15,fx:{energy:.35,fun:.2}})]),
+ sit:o=>A('Sit on the bench',[go(o),use(o,{pose:'sit',face:o.face=='up'?'up':'down',at:[o.x*T+16,o.y*T+8],dur:15,fx:{energy:.35,fun:.2}})]),
  sitTable:o=>A('Sit at a table',[go(o),use(o,{pose:'sitUp',dur:15,fx:{energy:.3,social:.4}})]),
  wc:o=>A('Use the restroom',[go(o),use(o,{hide:1,dur:7,fx:{bladder:16,hygiene:1},until:()=>S.need.bladder>=100})]),
  scope:o=>A('Look through the telescope',[go(o),use(o,{face:'down',dur:8,fx:{fun:1.4},end:()=>toast(pick(['You can see FreshCo Market from here.','Is that your house? It looks tiny.','A train rolls along the river.','You spot the Rusty Anchor sign down by the water.','Clouds drift over Gridline Corp.']))})]),
@@ -177,7 +177,7 @@ function buildFloor(f){const O2=SC['mall'+f].objs,F=MALL_FLOORS[f-1];
   if(f>1)O2.push({id:'escD',n:'Escalator down',x:ESC_D,y:VOID.y,w:2,h:VOID.h,st:[ESC_D,VOID.y-1],flat:1,draw:drawEscalator,menu:()=>[[`Ride down to floor ${f-1}: ${MALL_FLOORS[f-2].n}`,mallActs.down]]});
   O2.push({id:'elev',n:'Glass elevator',x:ELEV[0],y:ELEV[1],w:2,h:2,st:[ELEV[0],ELEV[1]+2],tall:1,draw:drawElevator,menu:liftMenu},
    {id:'dir'+f,n:'Mall directory',x:26,y:9,w:1,h:1,st:[26,10],tall:1,draw:drawDirectory,menu:()=>[['Read the directory',()=>A('Directory',[go(MO('dir'+f)),{t:'fn',f:openDirectory}])]]});
-  const bench=(x,y)=>O2.push({id:`bench${x}_${y}`,n:'Bench',x,y,w:2,h:1,st:[x,y-1],draw:drawMallBench,menu:o=>[['Sit on the bench',()=>mallActs.sit(o)]]});
+  const bench=(x,y)=>O2.push({id:`bench${x}_${y}`,n:'Bench',x,y,w:2,h:1,st:[x,y-1],face:y==15?'up':'down',draw:drawMallBench,menu:o=>[['Sit on the bench',()=>mallActs.sit(o)]]});
   if(F.roof){for(const [x,i] of [[3,0],[8,1],[27,2],[32,3]])O2.push({id:'scope'+i,n:'Telescope',x,y:15,w:1,h:1,st:[x,14],draw:drawTelescope,menu:o=>[['Look out over the town',()=>mallActs.scope(o)]]});
     for(const [x,y] of [[2,6],[33,6],[5,11],[30,11],[17,15],[10,5],[26,5]])O2.push({id:`tree${x}_${y}`,n:'Tree',x,y,w:1,h:1,draw:drawMallTree});
     bench(12,15);bench(21,15);bench(4,8);bench(29,8);O2.push({id:'lights',n:'',x:0,y:0,w:0,h:0,flat:1,draw:drawStringLights,noblock:1})}
