@@ -49,3 +49,18 @@ function hud(){
   const sig=queue.map(a=>a.label+a.auto).join('|');
   if(sig!==qsig){qsig=sig;$('queue').innerHTML=queue.length?queue.map((a,i)=>`<li><span>${esc(a.label)}${a.auto?' <small>(free will)</small>':''}</span><button data-i="${i}" aria-label="Cancel ${esc(a.label)}">×</button></li>`).join(''):`<li><span>Idle</span></li>`}
   $('info').textContent=`Day ${S.day} · ${S.job?career()[S.job.lvl].t+' (performance '+S.job.perf+'%)':'No job yet'} · Wearing: ${OUT[S.outfit].n} · Groceries: ${S.pantry||0} meals${S.snacks?', '+S.snacks+' snacks':''} · Leftovers: ${S.left} · Veggies: ${S.veg}${S.lunch?' · Lunch packed':''} · ${billText()}${S.skill>=1?' · Guitar skill '+Math.floor(guitarSkill()):''}${S.cskill>=1?' · Cooking skill '+Math.floor(cookSkill()):''}${S.fans?' · '+S.fans+' fans':''}`;$('follow').hidden=cam.follow;renderGoal();moneySfx();renderSide()}
+
+// Keyboard shortcuts window: "?" (or the "? shortcuts" link under the screen) opens it, Esc or ? closes it.
+const HELP_KEYS=[['Getting around',[['Click the ground','Walk there'],['Click a thing','See what Leo can do with it'],['Click Leo','Cancel everything he’s doing'],['Drag · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · arrows','Look around'],['<kbd>F</kbd>','Follow Leo again']]],
+  ['Time',[['<kbd>Space</kbd>','Pause / resume'],['<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>','Speed 1× · 2× · 4×']]],
+  ['Menus',[['<kbd>Esc</kbd>','Close the menu or this window'],['<kbd>?</kbd>','Show these shortcuts']]],
+  ['Minigames',[['Commute: <kbd>A</kbd> <kbd>D</kbd> or ← →','Change lanes'],['Gig: <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd>','Hit the notes as they cross the line'],['Lunch rush: <kbd>1</kbd>–<kbd>9</kbd>','Grab ingredients'],['Lunch rush: <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> · <kbd>R</kbd>','Grill · fryer'],['Lunch rush: <kbd>Space</kbd>','Serve the plate']]]];
+let helpPrevSpeed=null;
+function openHelp(){if(mode!='play'||!pop.hidden)return;hideMenu();mode='help';helpPrevSpeed=speed;setSpeed(0);pop.hidden=false;popin.className='desk small';
+  popin.innerHTML=`<div class="wbar"><b>Shortcuts</b><span>The game pauses while this is open.</span><button class="btn primary" id="hclose" style="margin-left:auto">Done</button></div><div class="keys">${HELP_KEYS.map(([h,rows])=>`<section><h3>${h}</h3><dl>${rows.map(([k,d])=>`<dt>${k}</dt><dd>${d}</dd>`).join('')}</dl></section>`).join('')}</div>`;
+  $('hclose').onclick=closeHelp;$('hclose').focus()}
+function closeHelp(){if(mode!='help')return;pop.hidden=true;mode='play';setSpeed(helpPrevSpeed||0);$('helpbtn').focus()}
+$('helpbtn').addEventListener('click',e=>{e.stopPropagation();openHelp()});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+  if(mode=='help'&&(e.key=='Escape'||e.key=='?')){e.preventDefault();closeHelp();return}
+  if(e.key=='?'&&mode=='play'){e.preventDefault();openHelp()}});
