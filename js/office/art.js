@@ -20,7 +20,7 @@ function drawCube(o){const X=o.x*T,Y=o.y*T,who=o.owner,mine=who=='leo',sat=mine?
   if(who){drawSprite('office_monitor',X+18,oy+5);P(X+19,oy+6,10,5,sat?((now*2|0)%2?'#5fb7f0':'#6fc3f0'):'#1d3040');P(X+8,oy+14,7,5,'#fff');P(X+9,oy+15,5,1,'#ccc');P(X+9,oy+17,4,1,'#ccc')}
   if(mine){if(S.deco.plant){P(X+34,oy+12,5,4,'#b5562f');P(X+33,oy+7,7,6,'#4fa94a');P(X+34,oy+7,3,2,'#6fc35f')}if(S.deco.poster){P(X+33,oy+1,9,5,'#e85a8a');P(X+35,oy+2,5,1,'#fff');P(X+35,oy+4,3,1,'#fff')}if(S.deco.mug)P(X+30,oy+16,4,4,'#ffd23f');
     if(day){const n=day.tasks.filter(k=>k.digital&&k.arrived&&!k.done&&!k.printed).length;if(n&&!(guy.pose&&guy.pose.o===o)){const b=Math.round(Math.sin(now*4)*2);P(X+19,Y-15+b,10,7,'#fff');P(X+19,Y-15+b,10,1,'#c9bfa9');P(X+20,Y-14+b,4,2,'#c9bfa9');P(X+24,Y-14+b,4,2,'#c9bfa9');P(X+27,Y-17+b,4,4,'#e04a3a')}}}}
-function drawPingpong(o){const X=o.x*T,Y=o.y*T,on=(guy.pose&&guy.pose.o===o)||npcs.some(n=>n.id=='gus'&&n.state=='errand'&&n.errand=='pingpong');drawSprite('office_pingpong',X,Y);
+function drawPingpong(o){if(turned(o))return drawPropAt('office_pingpong',o);const X=o.x*T,Y=o.y*T,on=(guy.pose&&guy.pose.o===o)||npcs.some(n=>n.id=='gus'&&n.state=='errand'&&n.errand=='pingpong');drawSprite('office_pingpong',X,Y);
   if(on){const bx=X+8+(Math.sin(now*5)+1)/2*32,by=Y+11-Math.abs(Math.sin(now*10))*5;P(bx,by,2,2,'#fff')}else{P(X+5,Y+10,4,4,'#c0392b');P(X+6,Y+14,2,2,'#6b4226');P(X+39,Y+10,4,4,'#c0392b');P(X+40,Y+14,2,2,'#6b4226')}}
 function drawArcade(o){const X=o.x*T,Y=o.y*T,u=using(o);drawSprite('home_arcade',X,Y-16);
   if(u){P(X+4,Y-8,8,5,['#e04a3a','#2f86c9','#5fae6a'][(now*3|0)%3]);P(X+5+((now*8|0)%5),Y-7+((now*5|0)%3),2,2,'#fff6cc')}}
@@ -32,7 +32,7 @@ function drawSupplies(o){if(turned(o))return drawPropAt('office_supply_shelf',o)
 function drawStall(o){drawToilet(o);const X=o.x*T,Y=o.y*T;P(X-1,Y-6,2,20,'#9fb3bf');P(X+15,Y-6,2,20,'#9fb3bf');P(X-1,Y-6,2,1,'#c3d3db');P(X+15,Y-6,2,1,'#c3d3db')}
 function drawOSink(o){if(turned(o))return drawPropAt('office_sinks',o);drawSprite('office_sinks',o.x*T,o.y*T-12)}
 function drawReception(o){if(turned(o))return drawPropAt('office_reception',o);drawSprite('office_reception',o.x*T,o.y*T-14)}
-function drawTimeclock(o){const X=o.x*T,Y=o.y*T;drawSprite('office_timeclock',X,Y-8);P(X+3,Y-3,5,2,day&&day.punched?'#7be08a':'#2f9e6a')}
+function drawTimeclock(o){if(turned(o))return drawPropAt('office_timeclock',o);const X=o.x*T,Y=o.y*T;drawSprite('office_timeclock',X,Y-8);P(X+3,Y-3,5,2,day&&day.punched?'#7be08a':'#2f9e6a')}
 const truckOpen=()=>S.min>=11.5*60&&S.min<13.5*60;
 function drawTruck(o){const X=o.x*T,Y=o.y*T,op=truckOpen();drawSprite('office_food_truck',X,Y-8);
   if(op){P(X+15,Y+11,21,8,'#3a2a20');P(X+15,Y+11,21,1,'#2b1d16');P(X+23,Y+13,6,6,'#d9a57a');P(X+23,Y+12,6,2,'#fff');P(X+24,Y+15,1,1,'#3a2a20');P(X+27,Y+15,1,1,'#3a2a20')}}
