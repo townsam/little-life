@@ -15,18 +15,18 @@ function noise(t,d,v,hp){const a=audio();if(!a||(rg&&rg.mute))return;if(!noiseBu
   const n=a.createBufferSource(),g=a.createGain();n.buffer=noiseBuf;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);let node=n;if(hp){const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;n.connect(f);node=f}node.connect(g).connect(a.destination);n.start(t);n.stop(t+d+.02)}
 const midiF=m=>440*2**((m-69)/12);
 function noteMidi(sg,deg){const sc=sg.minor?[0,3,5,7,10]:[0,2,4,7,9];return sg.root+24+sc[deg%5]+12*Math.floor(deg/5)}
-function schedule(){const sg=rg.song,spb=60/sg.bpm,prog=sg.minor?[0,8,3,10]:[0,7,9,5];
+function schedule(){const sg=rg.song,spb=60/sg.bpm,prog=sg.prog||(sg.minor?[0,8,3,10]:[0,7,9,5]);
   while(rg.nextHalf<=(sg.beats+2)*2&&rg.t0+rg.nextHalf*spb/2<rgClock()+.25){const hb=rg.nextHalf,t=rg.t0+hb*spb/2,beat=hb/2;
     if(beat<0){if(hb%2==0)tone(beat==-1?1320:880,t,.06,'square',.05)}
     else if(beat<sg.beats){const inBar=beat%4;if(hb%2==0){if(inBar==0||inBar==2)tone(60,t,.18,'sine',.25);else noise(t,.12,.12,1200);tone(midiF(sg.root+prog[Math.floor(beat/4)%4]),t,spb*.9,'triangle',.07)}noise(t,.03,.04,7000)}
     rg.nextHalf++}}
 function songTime(){return rgClock()-rg.t0}
-function startSong(i){const lvl=S.job.lvl,title=rg.set[i];rg.idx=i;rg.song=makeChart(title,Math.min(3,lvl+(i==2?.5:0)),(S.songs||[]).includes(title));rg.t0=rgClock()+2.2;rg.nextHalf=-8;rg.phase='play';rg.st={per:0,good:0,miss:0,n:rg.song.notes.length};
+function startSong(i){const lvl=S.job.lvl,title=rg.set[i];rg.idx=i;const df=Math.min(3,lvl+(i==2?.5:0)),sd=S.songData&&S.songData[title];rg.song=sd?chartFromSong(title,df,sd):makeChart(title,df,(S.songs||[]).includes(title));rg.t0=rgClock()+2.2;rg.nextHalf=-8;rg.phase='play';rg.st={per:0,good:0,miss:0,n:rg.song.notes.length};
   if(rg.song.own){rg.crowd=Math.min(100,rg.crowd+8);rg.flash={txt:'An original!',t:1.5}}}
 function judge(lane){if(!rg||rg.phase!='play')return;const t=songTime(),w=rg.win;rg.press[lane]=.12;
   let best=null,bd=9;for(const n of rg.song.notes){if(n.hit||n.lane!=lane)continue;const d=Math.abs(n.s-t);if(d<bd){bd=d;best=n}if(n.s>t+.3)break}
   if(!best||bd>.12+w){rg.crowd=Math.max(0,rg.crowd-.5);return}
-  best.hit=1;const per=bd<=.05+w;tone(midiF(noteMidi(rg.song,best.deg)),rgClock(),.22,'square',.07);
+  best.hit=1;const per=bd<=.05+w;tone(midiF(best.m||noteMidi(rg.song,best.deg)),rgClock(),.22,'square',.07);
   if(per){rg.st.per++;rg.score+=Math.round(100*(1+Math.min(rg.combo,50)/25));rg.crowd=Math.min(100,rg.crowd+2);rg.flash={txt:'Perfect!',t:.4}}else{rg.st.good++;rg.score+=50;rg.crowd=Math.min(100,rg.crowd+1);rg.flash={txt:'Good',t:.4}}
   rg.combo++;rg.max=Math.max(rg.max,rg.combo);rg.sparks.push({x:LANE_X[lane],y:HIT_Y,l:.3,c:LANE_C[lane]})}
 function rgUpdate(dt){if(!rg)return;for(let i=0;i<4;i++)rg.press[i]=Math.max(0,rg.press[i]-dt);rg.sparks.forEach(s=>s.l-=dt);rg.sparks=rg.sparks.filter(s=>s.l>0);if(rg.flash)rg.flash.t-=dt;
