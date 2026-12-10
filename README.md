@@ -33,6 +33,8 @@ Leo has six needs: hunger, energy, fun, hygiene, bladder and social. Money comes
 
 **Friends over:** once you're friends (40+) with a coworker or bandmate, invite them from the computer. They ring the doorbell about half an hour later and hang around the house. Click them to chat, watch TV together, cook dinner or have a cookout for two, or play guitar together (bandmates jam, which raises guitar skill). Good visits raise the friendship. People are busy during their own work hours.
 
+**Phone:** press **P** or the **Phone** button. Friends, bosses, Grandma and the landlord text Leo (shift reminders, bill notices, invitations to hang out), and the button lights up when something's unread. Apps: **Messages** (reply to invitations, send a text once a day per person for a small friendship and social boost), **Calendar** (the week's shifts, gigs and bill due dates), **Contacts** (text someone or invite a friend over while you're home), **Bank** (balance, bills, pay from anywhere) and **Places** (what's open and when). Time stops while the phone is out.
+
 **Shop and bills:** the **Shop** button (at home) sells upgrades (better bed, TV, couch, PC, stove, fridge, shower), new things (aquarium, espresso machine, arcade cabinet, hot tub) and a sports car. Bills arrive in the mailbox every Monday starting in week 2: $300 rent plus utilities, which go up $6 for each thing you own. They're due Thursday. Late bills get a $25 fee, and three days after that the power goes out (no TV, computer or stove) until you pay at the mailbox.
 
 ## Saving
@@ -66,6 +68,7 @@ js/office/sidepanel.js   "Today at Gridline" checklist and coworker list
 js/home/shop.js          shop, upgrades, new furniture, bills and the power shutoff
 js/home/music.js         guitar skill and songwriting
 js/home/friends.js       inviting friends over and doing things together
+js/home/phone.js         the phone: texts, calendar, contacts, bank and places (css/phone.css)
 js/club/club.js          The Rusty Anchor: map, band and crowd, gig-night timeline, club actions
 js/minigames/rhythm.js   rhythm game and Web Audio chiptune engine
 js/minigames/rush.js     lunch-rush cooking game and the cooking skill
