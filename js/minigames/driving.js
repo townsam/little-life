@@ -5,7 +5,7 @@ function startDG(dir){mode='dgame';dg={dir,t:0,len:24,lane:1,x:160,obs:[],crash:
 function steer(e){if(!dg)return;const r=cv.getBoundingClientRect();if(e.clientX-r.left<r.width/2)dg.lane=Math.max(0,dg.lane-1);else dg.lane=Math.min(2,dg.lane+1)}
 function updateDG(dt){const g=dg;if(g.done){g.done-=dt;if(g.done<=0){const late=g.crash*5;if(!g.crash)S.need.fun=clamp(S.need.fun+8);S.need.energy=clamp(S.need.energy+g.cups*5);
       toast(g.crash?`${g.crash} fender-bender${g.crash>1?'s':''}: ${late} minutes late.`:'Smooth drive!');dg=null;g.dir=='to'?arriveAt(late):finishHome(late)}return}
-  g.t+=dt;g.x+=(LANES[g.lane]-g.x)*Math.min(1,dt*12);g.speed=110+g.t*5;g.inv=Math.max(0,g.inv-dt);g.msgT-=dt;g.spawn-=dt;
+  g.t+=dt;g.x+=(LANES[g.lane]-g.x)*Math.min(1,dt*12*wxGrip());g.speed=110+g.t*5;g.inv=Math.max(0,g.inv-dt);g.msgT-=dt;g.spawn-=dt;
   if(g.spawn<=0&&g.t<g.len-2){g.spawn=.5+Math.random()*.55;const r=Math.random();g.obs.push({lane:Math.random()*3|0,y:-34,k:r<.14?'cup':r<.32?'cone':'car',v:r<.32?0:20+Math.random()*30,c:pick(['#2f86c9','#5fae6a','#f2c14e','#9b6fc9','#ececec','#e85a8a'])})}
   for(const o of g.obs){o.y+=(g.speed-o.v)*dt;if(o.hit)continue;const ox=LANES[o.lane],w=o.k=='car'?16:8,h=o.k=='car'?28:8;
     if(Math.abs(ox-g.x)<(w+16)/2-2&&Math.abs((o.y+h/2)-158)<(h+28)/2-2){o.hit=1;if(o.k=='cup'){sfx('coin');g.cups++;g.msg='Coffee!';g.msgT=.8}else if(!g.inv){sfx('bonk');g.crash++;g.inv=1.2;g.msg='Bonk!';g.msgT=.8;S.need.fun=clamp(S.need.fun-3)}}}
@@ -16,7 +16,7 @@ function drawDG(){const g=dg;G=X0;X0.setTransform(1,0,0,1,0,0);const off=(g.t*g.
   P(92,0,4,192,'#cfcac1');P(224,0,4,192,'#cfcac1');P(96,0,128,192,'#4b4b55');P(98,0,2,192,'#fff');P(220,0,2,192,'#fff');
   for(let i=-1;i<7;i++){const y=i*32+off;P(139,y,2,16,'#e8c547');P(179,y,2,16,'#e8c547')}
   for(const o of g.obs){const x=LANES[o.lane];if(o.hit&&o.k=='cup')continue;if(o.k=='car')carV(x,o.y,o.c);else if(o.k=='cone'){P(x-4,o.y+5,8,3,'#ff7b2e');P(x-3,o.y+2,6,3,'#ff9b4e');P(x-1,o.y,2,2,'#fff')}else{P(x-3,o.y,6,8,'#fff');P(x-3,o.y,6,2,'#6b3e1e');P(x+3,o.y+3,2,3,'#fff')}}
-  if(!(g.inv&&(g.t*10|0)%2))carV(g.x,144,carCols()[0]);
+  if(!(g.inv&&(g.t*10|0)%2))carV(g.x,144,carCols()[0]);wxDriveOverlay();
   P(10,8,300,6,'#1a0d20');P(11,9,298*Math.min(1,g.t/g.len),4,'#ffd23f');
   X0.font='8px "Press Start 2P", monospace';X0.fillStyle='#fff';X0.textAlign='left';X0.fillText(`Bonks: ${g.crash}  Coffee: ${g.cups}`,10,28);
   X0.textAlign='center';if(g.t<3)X0.fillText('Left/Right or tap a side to steer',160,52);if(g.msgT>0)X0.fillText(g.msg,160,96);if(g.done)X0.fillText(g.dir=='to'?(tripTo=='work'?'Made it to work!':'Made it!'):'Home sweet home!',160,96);X0.textAlign='left'}

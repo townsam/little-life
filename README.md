@@ -25,6 +25,8 @@ python3 -m http.server 8000
 
 Leo has six needs: hunger, energy, fun, hygiene, bladder and social. Money comes from the job (find one on the bedroom computer). Groceries, seeds, vending snacks and desk decorations cost money.
 
+**Weather and seasons:** a year is four 14-day seasons, starting in spring. Each day has its own weather (sun, clouds, rain, thunderstorms, snow or a heat wave), shown under the clock with the season. Rain and snow only fall outdoors, and grey skies show through the windows. Weather does things: rain waters the garden, winter stops it growing (spring speeds it up), grey days drain fun faster, heat waves make Leo sweaty and tired, standing in the rain gets him soaked, playing in the snow is fun, snow piles up and melts, and wet or icy roads make the commute game slide. In test mode you can force the weather or the season.
+
 **Around town:** click the car and choose **Open the town map** to see every place you can drive to, with opening hours and drive times. **FreshCo Market** (7 AM to 10 PM) is a walkable grocery store: fill your cart from the aisles, freezers, dairy case and produce, then pay at the register. Groceries are cheaper than ordering from home: each meal's worth of groceries lets you cook at home without paying for delivery, snacks stock the fridge, frozen pizza adds leftovers, and with cooking skill 2 you can buy gourmet ingredients for a feast. There's also a bakery café, free samples and a restroom. **Riverside Mall** (10 AM to 9 PM) has seven floors around an open atrium: ride the animated escalators or call the glass elevator for a cross-section ride up the building. Floors: 1 Grand entrance (fountain, coffee cart), 2 Fashion, 3 Tech and music, 4 Home, 5 Food court, 6 Entertainment (cinema and arcade) and 7 the Rooftop (sky garden and telescopes). Most shops open in a later update. The pet store opens soon.
 
 **Test mode:** the **Test mode** button (next to Hints) snapshots your game and lets you roam freely: teleport to any place, mall floor or job site, set or freeze the clock, and needs and money stay topped up. Nothing is saved while it's on, and turning it off restores your game exactly. It starts and ends at home.
@@ -56,6 +58,7 @@ js/home/furniture.js     home, garage and yard objects: drawing, menus, the gard
 js/home/actions.js       home actions (each action is a list of steps)
 js/sim.js                pathfinding, action queue, needs, free will
 js/render.js             particles, sky/night, background tiles, the main draw()
+js/weather.js            seasons, daily weather and forecast, rain/snow/lightning, and what weather does to needs, the garden and driving
 js/ui.js                 click menus, camera, speed controls, side panel
 js/office/jobs.js        careers, the commute, switching scenes
 js/office/art.js         office furniture sprites

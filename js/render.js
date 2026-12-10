@@ -86,10 +86,10 @@ function drawBG(){G=BG;
   P(31,222,51,1,'#78492a');P(31,222,1,52,'#78492a');P(81,222,1,52,'#78492a');P(31,273,51,1,'#78492a');
   G=X0}
 const HOME_WINS=[[2,0],[12,0],[22,0]];let WINS=HOME_WINS;
-function drawWindow(tx,ty){const X=tx*T,Y=ty*T+7,s=sky();P(X+2,Y,12,6,'#f4ead8');P(X+3,Y+1,10,4,s);P(X+8,Y+1,1,4,'#f4ead8');if(s=='#1c2456'){P(X+5,Y+2,1,1,'#fff');P(X+11,Y+1,1,1,'#fff')}else P(X+4,Y+1,2,1,'rgba(255,255,255,.6)')}
+function drawWindow(tx,ty){const X=tx*T,Y=ty*T+7,s=wxSky(sky());P(X+2,Y,12,6,'#f4ead8');P(X+3,Y+1,10,4,s);P(X+8,Y+1,1,4,'#f4ead8');if(s=='#1c2456'){P(X+5,Y+2,1,1,'#fff');P(X+11,Y+1,1,1,'#fff')}else P(X+4,Y+1,2,1,'rgba(255,255,255,.6)')}
 function bubble(x,y,k){P(x-1,y,13,11,'#1a0d20');P(x,y-1,11,13,'#1a0d20');P(x,y+1,11,9,'#fff');P(x+1,y,9,11,'#fff');P(x-2,y+13,2,2,'#fff');P(x-4,y+16,1,1,'#fff');icon(k,x+2,y+2,X0)}
 
-function draw(){G=X0;const cx=Math.round(cam.x),cy=Math.round(cam.y),world=()=>X0.setTransform(1,0,0,1,-cx,-cy);world();X0.drawImage(bg,0,0);
+function draw(){G=X0;const cx=Math.round(cam.x),cy=Math.round(cam.y),world=()=>X0.setTransform(1,0,0,1,-cx,-cy);world();X0.drawImage(bg,0,0);drawWxGround();
   WINS.forEach(w=>drawWindow(w[0],w[1]));
   objs.filter(o=>o.flat).forEach(o=>o.draw(o));
   const list=objs.filter(o=>!o.flat).map(o=>[(o.y+o.h)*T,()=>o.draw(o)]),p=guy.pose;
@@ -98,7 +98,7 @@ function draw(){G=X0;const cx=Math.round(cam.x),cy=Math.round(cam.y),world=()=>X
   list.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]());officeOverlay();if(scene=='club')clubOverlay();if(scene=='diner')dinerOverlay();if(scene.startsWith('mall'))mallOverlay();
   for(const q of parts){if(q.k=='z'){P(q.x,q.y,3,1,'#fff');P(q.x+1,q.y+1,1,1,'#fff');P(q.x,q.y+2,3,1,'#fff')}else if(q.k=='w')P(q.x,q.y,1,2,'#7fc8f0');else if(q.k=='k')P(q.x,q.y,1,1,'#ffb84a');else if(q.k=='g')P(q.x,q.y,3,3,`rgba(130,130,130,${Math.min(.6,q.l*.4)})`);else if(q.k=='n'){P(q.x,q.y,2,2,'#ffd23f');P(q.x+1,q.y-3,1,3,'#ffd23f')}else P(q.x,q.y,q.k=='p'?3:2,q.k=='p'?3:2,`rgba(255,255,255,${Math.min(1,q.l*.7)})`)}
   if(mark){const r=mark.l>.3?5:3;P(mark.x-r,mark.y-1,r*2,2,'#ffd23f');P(mark.x-1,mark.y-r/2-1,2,r+2,'#ffd23f')}
-  renderLighting(cx,cy);X0.setTransform(1,0,0,1,0,0);
+  drawWeather(cx,cy);renderLighting(cx,cy);X0.setTransform(1,0,0,1,0,0);
   if(scene=='office'&&day&&day.drillOn&&(now*3|0)%2){X0.fillStyle='rgba(255,40,40,.14)';X0.fillRect(0,0,320,192)}
   world();
   if(mode=='play'&&!(p&&p.sleep)){const k=NEEDS.map(x=>x.k).sort((a,b)=>S.need[a]-S.need[b])[0];if(S.need[k]<25)bubble(HEAD[0]+6,HEAD[1]-16,k)}

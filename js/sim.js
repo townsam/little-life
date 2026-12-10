@@ -43,8 +43,8 @@ function tick(dt){if(!speed)return;
   workChecks(before);billTick();if(scene=='office')officeTick(gm,before,dt*speed);if(scene=='club')clubTick(gm,before,dt*speed);if(scene=='diner')dinerTick(gm,before,dt*speed);{const pl=placeAt(scene);if(pl)pl.tick(gm,before,dt*speed)}if(scene=='home')homeTick(gm,dt*speed);
   if(before<540&&S.min>=540&&!S.mail){S.mail=true;if(scene=='home')toast('The mail just came.')}phoneTick(before);
   S.shine=Math.max(0,S.shine-.015*gm);
-  for(const p of S.plots)if(p.s>=0&&p.s<4){p.w=Math.max(0,p.w-.07*gm);if(p.w>0){p.g+=gm;if(p.g>=360){p.g=0;p.s++;if(p.s==4)toast('Veggies are ready to harvest!')}}}
-  for(const d of NEEDS)S.need[d.k]=clamp(S.need[d.k]-d.d*gm*(sl?.45:1));
+  wxTick(gm);for(const p of S.plots)if(p.s>=0&&p.s<4){p.w=Math.max(0,p.w-.07*gm);if(p.w>0){p.g+=gm*wxGrow();if(p.g>=360){p.g=0;p.s++;if(p.s==4)toast('Veggies are ready to harvest!')}}}
+  for(const d of NEEDS)S.need[d.k]=clamp(S.need[d.k]-d.d*gm*(sl?.45:1)*wxDecay(d.k));
   move(dt*speed);
   const a=queue[0];if(!a){idle+=gm;if(S.free&&idle>8)auto()}else{idle=0;run(a,gm)}
   events()}

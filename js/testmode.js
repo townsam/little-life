@@ -14,7 +14,7 @@ function teleport(k){hideMenu();pop.hidden=true;queue=[];guy.pose=null;guy.carry
   cam.follow=true;const [cx,cy]=camTarget();cam.x=cx;cam.y=cy;toast(`Teleported to ${TP.find(t=>t[0]==k)[1]}.`)}
 function startTest(){if(testMode)return;if(scene!='home'||mode!='play'){toast('Head home first. Test mode starts and ends at home.');return}
   testSnap={S:JSON.stringify(S),x:guy.x,y:guy.y,dir:guy.dir,speed};testMode=true;testFreeze=false;cancelAll();toast('Test mode on. Nothing is saved until you turn it off, and then everything goes back the way it was.');renderTest()}
-function endTest(){if(!testMode)return;teleport('home');S=JSON.parse(testSnap.S);guy.x=testSnap.x;guy.y=testSnap.y;guy.dir=testSnap.dir;cart=[];testMode=false;testFreeze=false;setSpeed(testSnap.speed||1);testSnap=null;
+function endTest(){if(!testMode)return;wxForce=null;wxForceSeason=null;teleport('home');S=JSON.parse(testSnap.S);guy.x=testSnap.x;guy.y=testSnap.y;guy.dir=testSnap.dir;cart=[];testMode=false;testFreeze=false;setSpeed(testSnap.speed||1);testSnap=null;
   for(const k in EXTRA){const i=HOME_OBJS.indexOf(EXTRA[k]);if(!UP(k)&&i>=0)HOME_OBJS.splice(i,1)}placeExtras();rebuild();toast('Test mode off. Your game is back exactly where you left it.');renderTest()}
 // Called at the top of every sim tick.
 function testTick(){if(!testMode)return;for(const k in S.need)S.need[k]=100;S.money=Math.max(S.money,9999)}
@@ -27,7 +27,11 @@ function renderTest(){$('testbtn').setAttribute('aria-pressed',testMode);$('test
    <label class="tlab">Go to <select id="tpsel">${TP.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select></label><button class="btn primary" id="tpgo">Teleport</button>
    <div class="row tgrid">${[[8,'8 AM'],[10.5,'10:30'],[12,'Noon'],[17,'5 PM'],[19.75,'7:45 PM'],[22,'10 PM']].map(([h,l])=>`<button class="btn" data-h="${h}">${l}</button>`).join('')}</div>
    <div class="row tgrid"><button class="btn" id="tplus">+1 hour</button><button class="btn" id="tday">Next day</button><button class="btn" id="tfreeze" aria-pressed="${testFreeze}">${testFreeze?'Clock frozen':'Freeze clock'}</button></div>
+   <label class="tlab">Weather <select id="twx">${[['','Normal'],...Object.entries(WX)].map(([k,n])=>`<option value="${k}"${(wxForce||'')==k?' selected':''}>${n}</option>`).join('')}</select></label>
+   <label class="tlab">Season <select id="tseason">${[['','Normal'],...SEASONS.map((s,i)=>[i,s.n])].map(([k,n])=>`<option value="${k}"${String(wxForceSeason??'')==String(k)?' selected':''}>${n}</option>`).join('')}</select></label>
    <button class="btn" id="tend">Turn off and restore</button>`;
+  $('twx').onchange=e=>{wxForce=e.target.value||null;toast(`Weather: ${wxForce?WX[wxForce]:'normal'}.`)};
+  $('tseason').onchange=e=>{wxForceSeason=e.target.value===''?null:+e.target.value;toast(`Season: ${wxForceSeason==null?'normal':SEASONS[wxForceSeason].n}.`)};
   $('tpgo').onclick=()=>teleport($('tpsel').value);
   testCard.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>setClock(S.min>=0?+b.dataset.h:0));
   $('tplus').onclick=()=>{S.min+=60;while(S.min>=1440){S.min-=1440;S.day++}toast(`Clock: ${fmtTime(S.min)}`)};
