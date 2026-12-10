@@ -37,8 +37,9 @@ const icons={};NEEDS.forEach(n=>{const c=document.createElement('canvas');c.widt
 $('needs').innerHTML=NEEDS.map(n=>`<div class="need"><img src="${icons[n.k]}" alt=""><span>${n.n}</span><div class="bar" id="b-${n.k}"><i style="background:${n.c}"></i></div><b id="v-${n.k}"></b></div>`).join('');
 const nm=$('name');nm.value=S.name;nm.addEventListener('input',()=>{S.name=nm.value.trim()||'Leo'});
 const fw=$('free');fw.checked=S.free;fw.addEventListener('change',()=>{S.free=fw.checked});
-let armed=0;$('reset').addEventListener('click',e=>{const b=e.currentTarget;if(!armed){armed=1;b.textContent='Sure? Click again';setTimeout(()=>{armed=0;b.textContent='New game'},3000);return}
-  armed=0;b.textContent='New game';HOME_OBJS.filter(o=>o.id=='puddle').forEach(removePuddle);S=fresh();nm.value=S.name;fw.checked=true;queue=[];guy.pose=null;guy.carry=null;guy.path=[];guy.x=3*T+8;guy.y=3*T+12;guy.dir='down';cam.follow=true;mode='play';drive={phase:null};day=null;npcs=[];pop.hidden=true;setScene('home');toast('A fresh start.')});
+// New game: the button opens a dialog (settings.js) that asks for a name, then calls resetGame().
+$('reset').addEventListener('click',e=>{e.stopPropagation();openNewGame()});
+function resetGame(name){HOME_OBJS.filter(o=>o.id=='puddle').forEach(removePuddle);S=fresh();S.name=name||'Leo';nm.value=S.name;fw.checked=true;queue=[];guy.pose=null;guy.carry=null;guy.path=[];guy.x=3*T+8;guy.y=3*T+12;guy.dir='down';cam.follow=true;mode='play';drive={phase:null};day=null;npcs=[];pop.hidden=true;setScene('home');toast(`A fresh start for ${S.name}.`)}
 $('queue').addEventListener('click',e=>{const b=e.target.closest('button');if(b)cancel(+b.dataset.i)});
 let qsig='';
 function hud(){

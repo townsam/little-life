@@ -10,7 +10,7 @@ const BOSSNAME={office:'Your boss',music:'Dee',chef:'Rita'};
 const jobKind=()=>S.job&&S.job.kind||'office',career=()=>CAREERS[jobKind()],JOB=()=>JOBS[jobKind()];
 const DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const dow=()=>(S.day-1)%7,workday=()=>!!S.job&&JOB().days.includes(dow());
-const fmtTime=m=>{const h=Math.floor(m/60)%24,mm=Math.floor(m%60);return `${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+const fmtTime=m=>{const h=Math.floor(m/60)%24,mm=Math.floor(m%60);if(typeof SETTINGS!='undefined'&&SETTINGS.h24)return `${String(h).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;return `${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'AM':'PM'}`};
 const pick=a=>a[Math.random()*a.length|0],shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 let scene='home',drive={phase:null},cut=null,dg=null,day=null,npcs=[],cur=null,app=null,inbox=null;
 const pop=$('pop'),popin=$('popin');

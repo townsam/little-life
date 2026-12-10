@@ -1,0 +1,24 @@
+/* Settings, Saves and New game windows (js/settings.js), plus the larger-text and calmer-visuals options. */
+.setlist{display:grid;gap:8px}
+.setlist h4,.svmeet h4{margin:10px 0 0;font-family:'Press Start 2P',monospace;font-size:11px;font-weight:400;color:#8a2f5f}
+.setlist h4:first-child{margin-top:0}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:2px solid #e2d6c0;padding:6px 10px}
+.setrow span,.setrow label{display:grid}.setrow small{color:#6d5a72;font-size:17px}
+.setrow .btn{min-width:72px;background:#efe6d5;color:#24182a}.setrow .btn[aria-pressed=true]{background:var(--acc)}
+.setrow input[type=range]{width:min(240px,50%);accent-color:#8a2f5f}
+.svslots{display:grid;gap:8px;margin:6px 0 4px}
+.svslot{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;background:#fff;border:2px solid #e2d6c0;padding:8px 10px}
+.svslot.cur{border-color:var(--acc);background:#fff9e0}
+.svslot>b{font-family:'Press Start 2P',monospace;font-size:10px;font-weight:400;color:#8a2f5f}
+.svslot>span:not(.row){display:grid;color:#24182a}.svslot small{color:#6d5a72;font-size:17px}
+.svslot .btn:not(.primary),.svmeet .row label.btn,.svmeet .row .btn:not(.primary){background:#efe6d5;color:#24182a}
+@media(max-width:600px){.svslot{grid-template-columns:1fr}.svslot>.row{justify-content:flex-start}}
+/* Larger text */
+body.bigtext{font-size:23px}
+body.bigtext .toast{font-size:22px}
+body.bigtext .menu button{font-size:23px}
+body.bigtext .btn{font-size:21px}
+body.bigtext .sub{font-size:20px}
+body.bigtext .clock{font-size:17px}
+/* Calmer visuals */
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
