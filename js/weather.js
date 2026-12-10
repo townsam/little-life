@@ -21,7 +21,7 @@ function wxNow(){const d=Object.assign({},wxDay(S.day));if(wxForceSeason!=null)d
   if(wxForce){d.kind=wxForce;d.from=0;d.to=24;if(wxForce=='snow')d.hi=Math.min(d.hi,30);if(wxForce=='heat')d.hi=Math.max(d.hi,92)}
   const h=hour(),wet=['rain','storm','snow'].includes(d.kind);d.falling=wet&&h>=d.from&&h<d.to;d.grey=wet||d.kind=='cloud';return d}
 const wxRaining=()=>{const w=wxNow();return w.falling&&w.kind!='snow'},wxSnowing=()=>{const w=wxNow();return w.falling&&w.kind=='snow'};
-const wxLabel=w=>w.kind=='rain'||w.kind=='storm'||w.kind=='snow'?`${WX[w.kind]} ${fmtTime(w.from*60).replace(':00','')}–${fmtTime(w.to*60%1440).replace(':00','')}`:WX[w.kind];
+const wxLabel=w=>w.kind=='rain'||w.kind=='storm'||w.kind=='snow'?`${WX[w.kind]} ${fmtTime(w.from*60).replace(/:00(?= [AP]M)/,'')}–${fmtTime(w.to*60%1440).replace(/:00(?= [AP]M)/,'')}`:WX[w.kind];
 
 /* ---------- gameplay ---------- */
 // Multiplier on how fast each need drops.
