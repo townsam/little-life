@@ -52,7 +52,7 @@ function rgDraw(){if(!rg||!RG)return;const g0=G;G=RG;const t=rg.phase=='play'?so
   if(rg.phase=='ready'){P(40,50,240,90,'rgba(26,13,32,.92)');RG.fillStyle='#ffd23f';RG.fillText('Tonight’s set',160,72);RG.fillStyle='#fff';rg.set.forEach((s,i)=>RG.fillText(`${i+1}. ${s}`.slice(0,28),160,92+i*14))}
   RG.textAlign='left';G=g0}
 function openGig(){mode='gig';day.live=1;const own=(S.songs||[]).slice(-1),pool=shuffle(SONGBOOK.filter(s=>!own.includes(s))),set=[...own,...pool].slice(0,3);if(own.length){set.push(set.shift())}
-  rg={set,idx:0,phase:'ready',score:0,combo:0,max:0,crowd:50+(day.late?-10:0)+Math.min(15,(S.fans||0)/10),press:[0,0,0,0],sparks:[],done:[],mute:false,
+  rg={set,idx:0,phase:'ready',score:0,combo:0,max:0,crowd:50+(day.late?-10:0)+holidayCrowd()+Math.min(15,(S.fans||0)/10),press:[0,0,0,0],sparks:[],done:[],mute:false,
     win:Math.min(.04,guitarSkill()*.004)+(day.soundcheck?.012:0)+(day.warm?.008:0)};
   pop.hidden=false;popin.className='desk';
   popin.innerHTML=`<div class="wbar"><b>Live at the Rusty Anchor</b><span>${esc(S.name)} · ${career()[S.job.lvl].t}</span><button class="btn" id="rmute">Sound on</button><button class="btn" id="rauto">Autopilot the set</button></div>

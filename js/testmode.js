@@ -29,7 +29,9 @@ function renderTest(){$('testbtn').setAttribute('aria-pressed',testMode);$('test
    <div class="row tgrid"><button class="btn" id="tplus">+1 hour</button><button class="btn" id="tday">Next day</button><button class="btn" id="tfreeze" aria-pressed="${testFreeze}">${testFreeze?'Clock frozen':'Freeze clock'}</button></div>
    <label class="tlab">Weather <select id="twx">${[['','Normal'],...Object.entries(WX)].map(([k,n])=>`<option value="${k}"${(wxForce||'')==k?' selected':''}>${n}</option>`).join('')}</select></label>
    <label class="tlab">Season <select id="tseason">${[['','Normal'],...SEASONS.map((s,i)=>[i,s.n])].map(([k,n])=>`<option value="${k}"${String(wxForceSeason??'')==String(k)?' selected':''}>${n}</option>`).join('')}</select></label>
+   <label class="tlab">Jump to a holiday <select id="thol"><option value="">Pick one…</option>${HOLIDAYS.map(h=>`<option value="${h.id}">${h.n}</option>`).join('')}</select></label>
    <button class="btn" id="tend">Turn off and restore</button>`;
+  $('thol').onchange=e=>{const h=HOLIDAYS.find(x=>x.id==e.target.value);if(!h)return;let d=S.day;while(!(seasonOf(d)==h.se&&seasonDay(d)==h.d))d++;S.day=d;S.min=Math.max(S.min,8*60);toast(`It’s ${h.n} (day ${d}).`);e.target.value=''};
   $('twx').onchange=e=>{wxForce=e.target.value||null;toast(`Weather: ${wxForce?WX[wxForce]:'normal'}.`)};
   $('tseason').onchange=e=>{wxForceSeason=e.target.value===''?null:+e.target.value;toast(`Season: ${wxForceSeason==null?'normal':SEASONS[wxForceSeason].n}.`)};
   $('tpgo').onclick=()=>teleport($('tpsel').value);

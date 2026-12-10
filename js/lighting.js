@@ -19,7 +19,7 @@ function interiorLight(){if(scene=='home'){if(S.powerOff)return 0;const p=guy.po
 // Point lights for this frame: [x, y, radius, r, g, b, strength]
 function pointLights(){const L=[],add=(x,y,r,c,a)=>L.push([x,y,r,c[0],c[1],c[2],a]),WARM=[255,214,130],p=guy.pose,o=id=>objs.find(v=>v.id==id),t=now;
   for(const v of objs)if(v.lamp)add(v.x*T+8,v.y*T+4,58,WARM,1);
-  if(scene=='home'&&!S.powerOff){
+  if(scene=='home'&&!S.powerOff){holidayLights(add);
     if(p&&p.tv)add(11*T,2*T,46,[120,160,255],.8);
     if(p&&p.o&&p.o.id=='desk')add(4*T,1*T,30,[140,190,255],.7);
     if(p&&p.cook)add(15*T+8,1*T,34,[255,150,60],.8);
