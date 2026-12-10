@@ -9,10 +9,10 @@ function makeChart(title,diff,own){const r=prng(hashStr(title)),bpm=96+Math.floo
   return{title,bpm,root,minor,beats,notes,own}}
 function audio(){if(actx===null){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){actx=false}}if(actx&&actx.state=='suspended')actx.resume();return actx||null}
 const rgClock=()=>actx?actx.currentTime:performance.now()/1000;
-function tone(f,t,d,type='square',v=.06){const a=audio();if(!a||(rg&&rg.mute))return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function tone(f,t,d,type='square',v=.06){const a=audio();if(!a||(rg&&rg.mute))return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(outBus(a));o.start(t);o.stop(t+d+.02)}
 let noiseBuf=null;
 function noise(t,d,v,hp){const a=audio();if(!a||(rg&&rg.mute))return;if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate*.5,a.sampleRate);const ch=noiseBuf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1}
-  const n=a.createBufferSource(),g=a.createGain();n.buffer=noiseBuf;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);let node=n;if(hp){const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;n.connect(f);node=f}node.connect(g).connect(a.destination);n.start(t);n.stop(t+d+.02)}
+  const n=a.createBufferSource(),g=a.createGain();n.buffer=noiseBuf;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);let node=n;if(hp){const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=hp;n.connect(f);node=f}node.connect(g).connect(outBus(a));n.start(t);n.stop(t+d+.02)}
 const midiF=m=>440*2**((m-69)/12);
 function noteMidi(sg,deg){const sc=sg.minor?[0,3,5,7,10]:[0,2,4,7,9];return sg.root+24+sc[deg%5]+12*Math.floor(deg/5)}
 function schedule(){const sg=rg.song,spb=60/sg.bpm,prog=sg.prog||(sg.minor?[0,8,3,10]:[0,7,9,5]);

@@ -41,7 +41,9 @@ Leo has six needs: hunger, energy, fun, hygiene, bladder and social. Money comes
 
 ## Saving
 
-The game autosaves to your browser (localStorage) every few seconds. The office day isn't saved, so closing the game mid-shift counts as walking out (−5 performance), and the browser warns you first.
+The game autosaves to your browser (localStorage) every few seconds. There are **three save slots** (the **Saves** button). You can load another slot, start a new game in an empty one, delete old ones, **download a backup** file of the current slot, or load a backup into it. **New game** asks what to name your character. Slots can only be switched from home, outside test mode and outside a work shift.
+
+**Settings** (the button by Test mode): sound effects, music, master volume, hints, pause when the tab is hidden, a 24-hour clock, larger text, and calmer visuals (no lightning flashes or blinking buttons). Settings are shared by all slots. The office day isn't saved, so closing the game mid-shift counts as walking out (−5 performance), and the browser warns you first.
 
 ## Project layout
 
@@ -81,6 +83,7 @@ js/town/town.js          places around town, the town map and the shared trip pl
 js/town/grocery.js       FreshCo Market: aisles, cart and checkout, shoppers and staff
 js/town/mall.js          Riverside Mall: seven floors, atrium, escalators, glass elevator ride, crowds
 js/testmode.js           test mode: snapshot and restore, teleport, clock controls
+js/settings.js           Settings window, save slots with backup/restore, and the New game dialog (css/settings.css)
 js/sound.js              sound effects and the background music themes
 js/objectives.js         the "Next:" hint, the objective arrow and the Hints toggle
 js/minigames/driving.js      commute driving game

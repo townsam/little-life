@@ -1,6 +1,6 @@
 // Start the game: initial scene, autosave and the frame loop.
 setSpeed(1);setScene('home');
-setInterval(()=>{try{localStorage.setItem(KEY,testMode?testSnap.S:JSON.stringify(S))}catch(e){}},5000);
+setInterval(()=>{try{if(!testMode)S.savedAt=Date.now();localStorage.setItem(KEY,testMode?testSnap.S:JSON.stringify(S))}catch(e){}},5000);
 let last=performance.now(),ht=0;
 function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;now+=dt;
   if(mode=='play'){tick(dt);if(speed)spawn()}else updateDrive(dt);
