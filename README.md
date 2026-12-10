@@ -33,6 +33,8 @@ Leo has six needs: hunger, energy, fun, hygiene, bladder and social. Money comes
 
 **Friends over:** once you're friends (40+) with a coworker or bandmate, invite them from the computer. They ring the doorbell about half an hour later and hang around the house. Click them to chat, watch TV together, cook dinner or have a cookout for two, or play guitar together (bandmates jam, which raises guitar skill). Good visits raise the friendship. People are busy during their own work hours.
 
+**Weather and seasons:** a year is four 14-day seasons, starting in spring. Each day has its own weather (sun, clouds, rain, thunderstorms, snow or a heat wave), shown under the clock with the season. Rain and snow only fall outdoors, and grey skies show through the windows. Weather does things: rain waters the garden, winter stops it growing (spring speeds it up), grey days drain fun faster, heat waves make Leo sweaty and tired, standing in the rain gets him soaked, playing in the snow is fun, snow piles up and melts, and wet or icy roads make the commute game slide. In test mode you can force the weather or the season.
+
 **Shop and bills:** the **Shop** button (at home) sells upgrades (better bed, TV, couch, PC, stove, fridge, shower), new things (aquarium, espresso machine, arcade cabinet, hot tub) and a sports car. Bills arrive in the mailbox every Monday starting in week 2: $300 rent plus utilities, which go up $6 for each thing you own. They're due Thursday. Late bills get a $25 fee, and three days after that the power goes out (no TV, computer or stove) until you pay at the mailbox.
 
 ## Saving
@@ -54,6 +56,7 @@ js/home/furniture.js     home, garage and yard objects: drawing, menus, the gard
 js/home/actions.js       home actions (each action is a list of steps)
 js/sim.js                pathfinding, action queue, needs, free will
 js/render.js             particles, sky/night, background tiles, the main draw()
+js/weather.js            seasons, daily weather and forecast, rain/snow/lightning, and what weather does to needs, the garden and driving
 js/ui.js                 click menus, camera, speed controls, side panel
 js/office/jobs.js        careers, the commute, switching scenes
 js/office/art.js         office furniture sprites
