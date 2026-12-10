@@ -41,7 +41,7 @@ function tick(dt){if(!speed)return;
   const sl=guy.pose&&guy.pose.sleep,gm=dt*2*speed*(sl?4:1);
   testTick();const before=S.min;if(!(testMode&&testFreeze))S.min+=gm;while(S.min>=1440){S.min-=1440;S.day++}
   workChecks(before);billTick();if(scene=='office')officeTick(gm,before,dt*speed);if(scene=='club')clubTick(gm,before,dt*speed);if(scene=='diner')dinerTick(gm,before,dt*speed);{const pl=placeAt(scene);if(pl)pl.tick(gm,before,dt*speed)}if(scene=='home')homeTick(gm,dt*speed);
-  if(before<540&&S.min>=540&&!S.mail){S.mail=true;if(scene=='home')toast('The mail just came.')}
+  if(before<540&&S.min>=540&&!S.mail){S.mail=true;if(scene=='home')toast('The mail just came.')}phoneTick(before);
   S.shine=Math.max(0,S.shine-.015*gm);
   for(const p of S.plots)if(p.s>=0&&p.s<4){p.w=Math.max(0,p.w-.07*gm);if(p.w>0){p.g+=gm;if(p.g>=360){p.g=0;p.s++;if(p.s==4)toast('Veggies are ready to harvest!')}}}
   for(const d of NEEDS)S.need[d.k]=clamp(S.need[d.k]-d.d*gm*(sl?.45:1));

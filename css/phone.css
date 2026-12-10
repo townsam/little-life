@@ -1,0 +1,51 @@
+/* Leo's phone (js/home/phone.js): a chunky pocket phone with a bright screen, opened over the game. */
+.desk.phonewrap{width:auto;background:none;border:0;box-shadow:none;display:grid;justify-items:center;gap:10px;overflow:visible}
+.phone{width:min(360px,94vw);height:min(640px,82vh);display:flex;flex-direction:column;background:#1d1424;border:3px solid var(--edge);border-radius:28px;padding:12px 10px 8px;box-shadow:6px 6px 0 var(--edge),inset 0 2px 0 rgba(255,255,255,.12)}
+.pstat{display:flex;justify-content:space-between;align-items:center;padding:0 10px 6px;color:var(--soft);font-size:17px}
+.pbat{width:22px;height:11px;border:2px solid var(--soft);position:relative}.pbat i{position:absolute;inset:1px 4px 1px 1px;background:#7be08a}
+.pbat::after{content:'';position:absolute;right:-5px;top:2px;width:3px;height:4px;background:var(--soft)}
+.ptop{display:flex;align-items:center;gap:8px;background:#f6ecd9;color:#24182a;padding:6px 8px;border-radius:14px 14px 0 0;border-bottom:2px solid #e2d6c0}
+.ptop b{font-family:'Press Start 2P',monospace;font-size:11px;font-weight:400}
+.pback{font:inherit;font-size:30px;line-height:1;background:none;border:0;color:#8a2f5f;cursor:pointer;min-width:36px;min-height:36px}
+.pscr{flex:1;overflow:auto;background:#fbf7ee;color:#24182a;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.ptop+.pscr{border-radius:0 0 14px 14px}
+.pnav{display:flex;justify-content:center;padding-top:8px}
+.phomeb{width:54px;height:14px;border-radius:8px;background:#3a2342;border:2px solid var(--soft);cursor:pointer}
+.phomeb:focus-visible,.pback:focus-visible,.papp:focus-visible,.prow:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pclose{font-size:18px}
+.papps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;padding:8px 0}
+.papp{display:grid;justify-items:center;gap:4px;background:none;border:0;font:inherit;font-size:18px;color:#24182a;cursor:pointer}
+.pic{position:relative;width:56px;height:56px;display:grid;place-items:center;border:3px solid var(--edge);border-radius:14px;box-shadow:3px 3px 0 var(--edge);font-size:28px;color:#24182a;font-family:'Press Start 2P',monospace}
+.papp:hover .pic{transform:translateY(-2px)}
+.pbadge{position:absolute;right:-8px;top:-8px;min-width:22px;height:22px;border-radius:11px;background:#e04a3a;color:#fff;font:14px/18px 'Press Start 2P',monospace;font-style:normal;border:2px solid var(--edge);padding:0 3px}
+.phint{margin:auto 0 0;text-align:center;color:#8a7a8f;font-size:16px}
+.pempty{color:#6d5a72;text-align:center;margin-top:30px}
+.plist{display:grid;gap:6px}
+.prow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid #e2d6c0;border-radius:10px;padding:6px 8px;font:inherit;color:inherit;cursor:pointer;min-height:48px}
+.prow:hover{border-color:#c9b48c}
+.prow span{display:grid}.prow b{font-weight:400;font-size:20px}
+.prow small{color:#6d5a72;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow em{font-style:normal;color:#8a7a8f;font-size:15px}
+.pdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e04a3a}
+.pav{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);color:#fff;font-family:'Press Start 2P',monospace;font-size:12px;text-shadow:1px 1px 0 var(--edge)}
+.pthread{display:flex;flex-direction:column;gap:6px;overflow:auto;flex:1}
+.pmsg{max-width:82%;align-self:flex-start;background:#e9e1f0;border-radius:12px 12px 12px 2px;padding:5px 10px;font-size:19px;line-height:1.15}
+.pmsg.me{align-self:flex-end;background:#ffd23f;border-radius:12px 12px 2px 12px}
+.pmsg small{display:block;color:#7a6a80;font-size:14px}
+.pacts{display:flex;flex-wrap:wrap;gap:8px}.pacts .btn{font-size:17px;min-height:38px}
+.pacts .btn:not(.primary){background:#fff;color:#24182a}
+.pcard{display:grid;justify-items:center;gap:4px;text-align:center}.pcard .pav{width:64px;height:64px;font-size:22px}
+.pcard h4{margin:4px 0 0;font-family:'Press Start 2P',monospace;font-size:13px;font-weight:400}.pcard p{margin:0;color:#6d5a72}
+.pcard .bar{width:70%;height:10px;background:#e2d6c0}.pcard .bar i{display:block;height:100%}
+.pcard .pacts{justify-content:center;margin-top:8px}
+.pnote{color:#6d5a72;font-size:17px;margin:0}.pnote.warn{color:#b8352a}
+.pcal{display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:start;background:#fff;border:2px solid #e2d6c0;border-radius:10px;padding:6px 8px}
+.pcal.today{border-color:#ffd23f;background:#fff9e0}
+.pcal b{font-weight:400;display:grid}.pcal b small{color:#8a7a8f;font-size:15px}
+.pcal span{display:grid;gap:2px}.pcal i{font-style:normal;font-size:17px;border-left:4px solid var(--c);padding-left:6px}
+.pbank{display:grid;gap:6px}.pbank p{margin:0}.pbank h4{margin:0;font-family:'Press Start 2P',monospace;font-size:22px;font-weight:400;color:#2f8a3e}
+.pbank h5{margin:8px 0 0;font-family:'Press Start 2P',monospace;font-size:10px;font-weight:400;color:#8a2f5f}
+.pbill{display:grid;grid-template-columns:1fr auto;background:#fff;border:2px solid #e2d6c0;border-radius:10px;padding:4px 8px}.pbill small{color:#6d5a72}
+.pplace{background:#fff;border:2px solid #e2d6c0;border-radius:10px;padding:4px 8px;display:grid}.pplace b{font-weight:400}.pplace small{color:#6d5a72;font-size:16px}
+#phonebtn.ping{background:var(--acc);color:#2a1830;animation:ping 1.2s steps(2) infinite}
+@keyframes ping{50%{box-shadow:2px 2px 0 var(--edge),0 0 0 3px rgba(255,210,63,.45)}}
