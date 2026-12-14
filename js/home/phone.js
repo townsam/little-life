@@ -66,6 +66,8 @@ function phAnswer(m,yes){m.answered=1;const p=phPerson(m.from);if(yes)phInvite(p
 let phView={app:'home'},phPrevSpeed=null;
 // Extra apps other features can add: {id, n (label), c (icon colour), ch (icon letter), show(), render()}
 const PH_EXTRA=[];function phoneApp(a){PH_EXTRA.push(a)}
+// Extra buttons on a contact's page: functions p => [label, onClick, disabled] or null.
+const PH_PERSON_EXTRA=[];
 const phApps=()=>[{id:'msgs',n:'Messages',c:'#5fd36a',ch:'✉'},{id:'cal',n:'Calendar',c:'#e04a3a',ch:String(S.day%100)},{id:'people',n:'Contacts',c:'#5fb7f0',ch:'☺'},{id:'bank',n:'Bank',c:'#ffd23f',ch:'$'},{id:'places',n:'Places',c:'#9b6fc9',ch:'⌖'},...PH_EXTRA.filter(a=>!a.show||a.show())];
 const ago=t=>{const d=absMin()-t;return d<1?'now':d<60?`${Math.floor(d)}m`:d<1440?`${Math.floor(d/60)}h`:`${Math.floor(d/1440)}d`};
 const av=p=>`<span class="pav" style="background:${p.look&&p.look.s||'#888'}">${esc(p.name[0])}</span>`;
@@ -90,7 +92,7 @@ function renderPhone(){const P=phState();popin.className='desk phonewrap';const 
   else if(a=='person'){const p=phPerson(phView.id),r=S.rel[p.id],friend=PEOPLE().includes(p),why=friend?cantVisit(p):'n/a',busy=friend||p.boss?busyNow(p):'';title=p.name;
     body=`<div class="pcard">${av(p)}<h4>${esc(p.name)}</h4><p>${esc(p.role)}</p>${r!=null&&!p.boss?`<p>${relLabel(p.id)}</p><div class="bar"><i style="width:${r}%;background:#b28cff"></i></div>`:''}${busy?`<p class="pnote">Right now: ${esc(busy)}</p>`:''}
      <div class="pacts">${p.id=='landlord'?'':`<button class="btn" data-text="${p.id}"${P.texted[p.id]===S.day?' disabled':''}>${P.texted[p.id]===S.day?'Texted today':'Send a text'}</button>`}
-     ${friend?`<button class="btn primary" data-invite="${p.id}"${why?' disabled':''}>Invite over${why?` (${esc(why)})`:''}</button>`:''}<button class="btn" data-thread="${p.id}">Messages</button></div></div>`}
+     ${friend?`<button class="btn primary" data-invite="${p.id}"${why?' disabled':''}>Invite over${why?` (${esc(why)})`:''}</button>`:''}${PH_PERSON_EXTRA.map((f,i)=>{const x=f(p);return x?`<button class="btn" data-px="${i}"${x[2]?' disabled':''}>${esc(x[0])}</button>`:''}).join('')}<button class="btn" data-thread="${p.id}">Messages</button></div></div>`}
   else if(a=='bank'){const t=billTotal(),J=S.job?career()[S.job.lvl]:null;title='Bank';
     body=`<div class="pbank"><p>Checking</p><h4>$${S.money}</h4>${J?`<p class="pnote">${esc(J.t)} · $${J.pay}${JOBS[jobKind()].unit}</p>`:'<p class="pnote">No job yet. Apply on the bedroom computer.</p>'}
      <h5>Bills</h5>${(S.bills||[]).length?S.bills.map(b=>`<div class="pbill"><span>Rent + utilities${b.late?' (late fee)':''}</span><b>$${b.amt}</b><small>${S.day>b.due?'Overdue':'Due '+(b.due==S.day?'today':DOW[(b.due-1)%7])}</small></div>`).join('')+
@@ -106,6 +108,7 @@ function renderPhone(){const P=phState();popin.className='desk phonewrap';const 
   q('[data-thread]').forEach(b=>b.onclick=()=>phGo({app:'thread',id:b.dataset.thread}));
   q('[data-who]').forEach(b=>b.onclick=()=>phGo({app:'person',id:b.dataset.who}));
   q('[data-text]').forEach(b=>b.onclick=()=>{phText(phPerson(b.dataset.text));phGo({app:'thread',id:b.dataset.text})});
+  q('[data-px]').forEach(b=>b.onclick=()=>{const x=PH_PERSON_EXTRA[+b.dataset.px](phPerson(phView.id));if(x)x[1]();phGo({app:'thread',id:phView.id})});
   q('[data-invite]').forEach(b=>b.onclick=()=>{const p=phPerson(b.dataset.invite);phInvite(p);phGo({app:'thread',id:p.id})});
   q('[data-yes]').forEach(b=>b.onclick=()=>{const list=P.texts.filter(m=>m.from==phView.id&&!m.me);phAnswer(list[list.length-1],b.dataset.yes=='1');renderPhone()});
   const pay=$('phpay');if(pay)pay.onclick=()=>{payBills();renderPhone()};
@@ -116,7 +119,7 @@ function renderPhone(){const P=phState();popin.className='desk phonewrap';const 
 // What's on the calendar for a given day: [colour, label] pairs. Other features can add to CAL_EXTRA.
 const CAL_EXTRA=[];
 function calendarFor(d,w){const ev=[];
-  if(S.job&&JOBS[jobKind()].days.includes(w)){const k=jobKind(),J=JOBS[k];ev.push(['#5fb7f0',k=='music'?`Gig at ${J.place}, call time 7 PM`:`${J.place}, ${fmtTime(J.start)}`])}
+  if(S.job&&JOBS[jobKind()].days.includes(w)&&!jobOff(d)){const k=jobKind(),J=JOBS[k];ev.push(['#5fb7f0',k=='music'?`Gig at ${J.place}, call time 7 PM`:`${J.place}, ${fmtTime(J.start)}`])}
   for(const b of S.bills||[])if(b.due==d)ev.push(['#e04a3a',`Bills due: $${b.amt}`]);
   if(w==0&&d>=8&&!(S.bills||[]).length&&S.lastBill!==d)ev.push(['#ffd23f','Bills arrive']);
   for(const f of CAL_EXTRA){const e=f(d,w);if(e)ev.push(e)}

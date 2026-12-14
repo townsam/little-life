@@ -9,7 +9,7 @@ const JOBS={office:{place:'Gridline Corp',days:[0,1,2,3,4],start:9*60,open:7*60,
 const BOSSNAME={office:'Your boss',music:'Dee',chef:'Rita'};
 const jobKind=()=>S.job&&S.job.kind||'office',career=()=>CAREERS[jobKind()],JOB=()=>JOBS[jobKind()];
 const DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-const dow=()=>(S.day-1)%7,workday=()=>!!S.job&&JOB().days.includes(dow());
+const dow=()=>(S.day-1)%7,workday=()=>!!S.job&&JOB().days.includes(dow())&&!jobOff(S.day);
 const fmtTime=m=>{const h=Math.floor(m/60)%24,mm=Math.floor(m%60);if(typeof SETTINGS!='undefined'&&SETTINGS.h24)return `${String(h).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;return `${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'AM':'PM'}`};
 const pick=a=>a[Math.random()*a.length|0],shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 let scene='home',drive={phase:null},cut=null,dg=null,day=null,npcs=[],cur=null,app=null,inbox=null;
@@ -27,7 +27,7 @@ function carWorkItems(){
   const no=l=>[[l,()=>null,true]];
   if(!S.job)return no('Drive to work (find a job on the computer first)');
   const J=JOB(),w=jobKind()=='music'?'Drive to the gig':'Drive to work';
-  if(!workday())return no(w+(jobKind()=='music'?' (no gig tonight)':' (no work today)'));
+  if(!workday())return no(w+(jobOff(S.day)?` (closed: ${jobOff(S.day)})`:jobKind()=='music'?' (no gig tonight)':' (no work today)'));
   if(S.worked===S.day)return no(w+' (already went today)');
   if(S.min<J.open)return no(`${w} (leave after ${fmtTime(J.open)})`);
   if(S.min>J.close)return no(w+' (too late today)');
